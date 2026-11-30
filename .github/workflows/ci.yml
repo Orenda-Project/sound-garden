@@ -9,6 +9,9 @@ jobs:
         with: { node-version: 20, cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      # engine_compat.py (imported by check_ph_keys.py) imports playwright at module level; these
+      # checks never launch a browser, so the Python package alone is enough (no chromium download).
+      - run: pip install playwright==1.62.0
       - run: npm ci
       - run: npm run build
       - run: node tools/size_budget.mjs
