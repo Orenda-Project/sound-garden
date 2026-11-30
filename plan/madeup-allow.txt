@@ -1,0 +1,67 @@
+# Made-up words that also appear in the English word list (tools/data/english-words.txt). One word per line; '#' starts a comment.
+# Checked by tools/check_decodable.py. Add a word here only after looking at it: a child must not take it for an English word they know.
+
+# Reviewed 2026-11-30: surnames, given names, place names, abbreviations, foreign words and CMUdict quirks (not words a child knows).
+ast
+blain
+blair
+cid
+dack
+dass
+dax
+dov
+farb
+ferrer
+floy
+fraim
+freet
+glew
+grine
+hink
+knop
+mave
+mig
+nad
+nam
+nash
+nie
+pas
+plake
+pog
+sas
+shap
+shreck
+sloat
+snape
+snay
+sneed
+sok
+sta
+starn
+strine
+sturn
+thomp
+thon
+thur
+tis
+trane
+treu
+trost
+tull
+vin
+zag
+zang
+zern
+zink
+
+# PENDING: real English words still used as made-up words (Sound Garden audit, 2026-11). Each needs a replacement made-up word, and none
+# has an audio clip yet. Delete the line when the replacement lands; the check then guards it.
+#   grape  (L3.04 pseudo list; it is correctly a real word in L3.01)  -> grame   needs clip w:grame
+#   wince  (L3.07 check + blend)                                       -> plince  needs clip w:plince
+#   blight (L3.17 blend, L3.18 mastery 'Alien words')                  -> glight  needs clip w:glight
+#   fess   (L1.10 blend + check, "fess up")                            -> dess    needs clip w:dess
+# (each new word also needs its option-set clips: the word and its three foils, as in engine/content/options*.json)
+grape
+wince
+blight
+fess

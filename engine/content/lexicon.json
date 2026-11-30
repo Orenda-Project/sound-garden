@@ -2241,13 +2241,19 @@
   ],
   "p": [
    "t",
-   "o",
+   "u",
    "n"
   ],
-  "ipa": "tˈɑn",
-  "kind": "real",
+  "ipa": "tˈʌn",
+  "kind": "heart",
   "lessons": [
-   "L1.07"
+   "L2.05"
+  ],
+  "vow": [
+   1
+  ],
+  "heartIdx": [
+   1
   ]
  },
  "gup": {
@@ -3423,18 +3429,16 @@
   "w": "tall",
   "g": [
    "t",
-   "a",
-   "ll"
+   "all"
   ],
   "p": [
    "t",
-   "a",
-   "l"
+   "ao-l"
   ],
-  "ipa": "tˈæl",
+  "ipa": "tˈɔl",
   "kind": "real",
   "lessons": [
-   "L1.10"
+   "L4.07"
   ]
  },
  "hill": {
@@ -3887,13 +3891,20 @@
   ],
   "p": [
    "f",
-   "u",
+   "uh",
    "l"
   ],
-  "ipa": "fˈʌl",
-  "kind": "real",
+  "ipa": "fˈʊl",
+  "kind": "heart",
   "lessons": [
-   "L1.10"
+   "L2.07",
+   "L2.14"
+  ],
+  "vow": [
+   1
+  ],
+  "heartIdx": [
+   1
   ]
  },
  "they": {
@@ -4470,23 +4481,22 @@
  "chunk": {
   "w": "chunk",
   "g": [
-   "c",
-   "h",
+   "ch",
    "u",
-   "n",
-   "k"
+   "nk"
   ],
   "p": [
-   "k",
-   "h",
+   "ch",
    "u",
-   "n",
-   "k"
+   "ng-k"
   ],
-  "ipa": "khˈʌnk",
+  "ipa": "ʧˈʌŋk",
   "kind": "real",
   "lessons": [
-   "L1.12"
+   "L2.05"
+  ],
+  "vow": [
+   1
   ]
  },
  "yes": {
