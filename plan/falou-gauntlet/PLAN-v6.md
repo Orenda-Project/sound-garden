@@ -36,7 +36,7 @@ Names: **Sound Out decision (N)** = entry N in `~/Documents/free_work/sound-out/
 |---|---|
 | AI listening (Cactus Whistle in the browser) is the main spoken path and moves into M2 with My turn | Owner decision today |
 | W0 becomes a **gate** with pass numbers and two written fallbacks | Lead ruling 4 |
-| The helper is fed by what the AI heard; listening, diagnosis and next practice run without a second person | Lead ruling 2 |
+| The helper is fed by what the AI heard once a second source confirms it (v6.1); listening and next practice run without a second person | Lead ruling 2 |
 | "Listen with me" (a person) is an optional extra and the fallback (no mic, model fails, spike fails); the classroom keeps it as the teacher's check | Lead ruling 3 |
 | New evidence kind `ai`, with weights | Lead ruling 1 |
 | Accent guard for the machine: misreadings on merged sound pairs are not counted | Lead ruling 8 |
@@ -44,6 +44,7 @@ Names: **Sound Out decision (N)** = entry N in `~/Documents/free_work/sound-out/
 | The plan is organised as **profile → agent → report**, inside the existing milestones; no new milestone | Owner, today |
 | Summary, order, sizes, model table, Falou table, "Where we still lose", owner questions and "Start here" updated to agree | Lead ruling 7 |
 | M1a and M1b: **no change** | Lead ruling 7 |
+| **v6.1 — after the listening critic** | A critic found the machine cannot yet be trusted alone on a child with a local accent. Machine hearing is now provisional evidence (3.5); the adult gets an "It was right" control; nothing relies on the machine hearing vowels, th or v/w; the W0 gate is stronger (4 to 6 children, hand-labelled natural errors, 200+ readings, rules written first); W0 size 1 to 2 |
 
 ---
 
@@ -59,30 +60,32 @@ Names: **Sound Out decision (N)** = entry N in `~/Documents/free_work/sound-out/
 
 **What the learner will feel**
 - No sign-up, no paywall, no typing for learners. Landing: Play and Install. Then "Who is reading?" (A child / Older child (9+) / A grown-up). Then the first lesson.
-- From M2, if W0 passes: after a blend or a story line the learner taps the microphone and reads aloud. The app listens on the device. If it hears the word, the letters light up and a warm line plays. If it hears a likely misreading, the teacher says the word sound by sound and asks the learner to try again; after two tries it moves on and remembers that sound for help. If it cannot hear clearly, it never counts against the learner: it plays the teacher's word and offers "I said it right".
+- From M2, if W0 passes: after a blend or a story line the learner taps the microphone and reads aloud. The app listens on the device. If it hears the word, the letters light up and a warm line plays. If it hears a likely misreading, the teacher says the word sound by sound and asks the learner to try again; after two tries it moves on and keeps a quiet note. A note from the machine alone never starts practice or reaches the grown-up: a tap, a tile or the same misreading on another day must agree (3.5). If it cannot hear clearly, it never counts against the learner: it plays the teacher's word and offers "I said it right".
 - Nothing ever turns red or says "wrong".
 - At most 2 new sounds a day (one exception above). The end-of-lesson screen names the next three lessons.
-- From M4, "I can read some" places a learner at their level. From M6b, sounds the agent found shaky come back as "flowers to water": about 2 minutes of teaching [estimate, untested], chosen from what the AI heard.
+- From M4, "I can read some" places a learner at their level. From M6b, sounds the agent found shaky come back as "flowers to water": about 2 minutes of teaching [estimate, untested], chosen from confirmed mix-ups (taps, tiles, or what the AI heard once a second source agrees).
 
 **What the grown-up will see**
 - A grown-up learner taps "A grown-up" (exists today).
-- The grown-up area (press and hold the grown-up icon: at 0.5 s "For grown-ups. Keep holding.", opens at 3 s, from M5) shows the report: for each sound, "heard by the app", "built", "tapped", and two or three plain sentences, e.g. "Amna read 14 words to the app this week. 'a' and 'i' are still mixing in the middle of words. Tomorrow starts with those two."
+- The grown-up area (press and hold the grown-up icon: at 0.5 s "For grown-ups. Keep holding.", opens at 3 s, from M5) shows the report: for each sound, "heard by the app", "built", "tapped", and two or three plain sentences, e.g. "Amna read 14 words to the app this week. In her taps and tiles, 'a' and 'i' are still mixing in the middle of words. Tomorrow starts with those two."
 - The adult can see, export and delete the whole profile.
+- Anything the app heard by machine appears here only once a second source agrees, and carries a small "It was right" button on the sound's card and on its report sentence; pressing it removes that evidence and lowers trust in machine hearing for that sound for that child (3.5).
+- **What the machine can honestly diagnose at Level 1 today:** whether the whole word was read, and a few consonant swaps (for example b/p). It cannot yet diagnose vowel mix-ups (a/i, for example), th or v/w, because the accent list is unconfirmed. Those mix-ups can come only from taps and tiles.
 - "Listen with me" with a person is an optional extra (M7).
 
 **Order**
 
 | # | Milestone | Depth | Part | Exit in one line |
 |---|---|---|---|---|
-| — | **W0 gate** (run now, during M1a) | spike | — | Decides whether M2 includes AI listening on phones, on Chromebooks only, or not at all |
+| — | **W0 gate** (run now, during M1a) | spike | — | From hand-labelled readings of 4 to 6 children, decides whether M2 includes AI listening on phones, on Chromebooks only, or not at all |
 | M1a | CI, offline cache, size gate, facts, one source folder | specified | — | unchanged from v5 |
 | M1b | What people see first | specified | — | unchanged from v5 |
 | M2 | **Speak, listen and close** | specified | profile starts; agent "during" | My turn per the rule; AI listening per the W0 result; every turn closes |
 | M3a to M3c | Weakness record | specified | **profile** | the per-sound record, safe database upgrade, local day, day rule, next-day warm-up |
 | M4 | Placement (opt-in) + first 20-word check | direction | profile | places at the first point under 90% |
-| M5 | Thin grown-up view | direction | **report** | counts by sound, evidence kinds apart, two or three sentences |
+| M5 | Thin grown-up view | direction | **report** | counts by sound, evidence kinds apart, two or three sentences; machine items only once confirmed, each with "It was right" |
 | M6a | Stories checked, questions | direction | profile (reading) | extended checker, 220 questions |
-| M6b | Helper | direction | **agent** | teaching chosen from what the AI heard |
+| M6b | Helper | direction | **agent** | teaching chosen from confirmed mix-ups |
 | M7 | Listen with me (optional extra and fallback) | direction | profile | person-heard evidence, accent guard |
 | M8 | One-phone classroom | direction | counts only | many learners on one phone |
 | M9 | Full report + 28-day repeat | direction | report | reasons, next step, before and after |
@@ -95,7 +98,7 @@ Names: **Sound Out decision (N)** = entry N in `~/Documents/free_work/sound-out/
 
 | W0 result | What ships |
 |---|---|
-| **Passes on the phone and the Chromebook** | The order above. AI listening is in M2 for everyone with a microphone. |
+| **Passes on the phone and the Chromebook** (each device against the written rules in section 9) | The order above. AI listening is in M2 for everyone with a microphone. |
 | **Fails on the phone, passes on the Chromebook** | AI listening ships in M2 **on Chromebooks and laptops only** (detected by ChromeOS or a desktop browser and at least 4 GB `navigator.deviceMemory`). On phones, My turn stays a self-tap and "Listen with me" moves back to v5's place as the phone's spoken check, before the helper. |
 | **Fails on both** | The plan falls back to v5's order: My turn as a self-tap in M2, the helper fed by taps, tiles and (optional) a person, and AI listening returns only as a later spike. |
 
@@ -114,8 +117,8 @@ Only fields the app can really fill. No guesses about personality, no labels abo
 | Sounds met, with the day each was taught | M3b-1 (backfill), M3c | lessons passed | keeps the day rule; picks the next-day warm-up |
 | Per sound: right and total first tries, by kind (`ai`, `tiles`, `tap`, `heard` by a person, `self`) | M2 (`ai`, `self`, buffered), M3b-2 (all) | answers | decides "not met / still growing / knows it"; picks helper sounds |
 | Per sound: real words and made-up words apart | M3b-2 | answers | spots "may be remembering words" |
-| Mix-ups: target sound and the sound heard or picked instead, with position (first, middle, last) and date | M2 (AI heard), M3b-2 (taps) | `ai` misreadings, foil picks | picks the contrast pair in the helper; writes the adult's sentence |
-| "To help with" list: sounds the AI heard misread twice in one turn | M2 | `ai` | first candidates for flowers to water |
+| Mix-ups: target sound and the sound heard or picked instead, with position (first, middle, last), date and whether confirmed | M2 (AI heard), M3b-2 (taps) | `ai` misreadings (provisional until confirmed, 3.5), foil picks and tile misses | picks the contrast pair in the helper and writes the adult's sentence, from confirmed mix-ups only |
+| "To help with" list: sounds with a confirmed mix-up (a machine-heard misreading plus a tap or tile miss on that sound, or the same misreading on a different local day, 3.5) | M2 | `ai` plus a second source | first candidates for flowers to water |
 | Speed: median answer time per sound; time from tap to speech | M3b-2 | `rt` on answers | a right but slow sound gets one more review |
 | Listening: words read to the app, heard clearly, unclear | M2 | `ai` | if unclear 3 times in a row, switches the rest of the sitting to self-tap (noise); reports it |
 | My turn use: takes, "Not now" | M2 | `self` | stops offering on a day after "Not now" |
@@ -134,7 +137,7 @@ Only fields the app can really fill. No guesses about personality, no labels abo
 |---|---|---|
 | **Before a sitting** | picks the warm-up (most recent earlier day's new items, M3c); decides whether a new sound is allowed today (day rule); picks up to 3 helper sounds (M6b) | same rules; a small language model may choose among the pre-built helper pieces for those sounds |
 | **During** | listens (AI, M2); answers each turn (warm close, sound-by-sound retry, or "I couldn't hear clearly"); after a misread, the teacher's repair (exists); after 3 unclear in a row, switches to self-tap for the sitting | same |
-| **After** | updates the profile (`learner.js`, M3b-2); sets tomorrow's plan (warm-up, flowers); writes two or three plain sentences for the adult **from fixed templates** (M5, M9) | a small language model may write the adult's sentences from the profile (checked by the banned-word scan); **any text a child will read must pass the decodability check on the device first, or a pre-built piece is used** |
+| **After** | updates the profile (`learner.js`, M3b-2); sets tomorrow's plan (warm-up, flowers); writes two or three plain sentences for the adult **from fixed templates, from confirmed evidence only** (M5, M9) | a small language model may write the adult's sentences from the profile (checked by the banned-word scan); **any text a child will read must pass the decodability check on the device first, or a pre-built piece is used** |
 
 Honest split: on phones the "agent" is rules and templates, not a model that reasons. The only model on the phone is the listener (Whistle). A language model runs only on the big-screen tier, if its spikes pass.
 
@@ -195,8 +198,8 @@ The 313 / 334 figures count targets whose misreadings also have a **recorded cli
 | What the app hears | What the learner sees and hears | Evidence |
 |---|---|---|
 | The expected word | letters light one by one with their sounds; "I heard you read it." (Track A: Sprig cheers); the word plays once | `ai` positive on every sound of the word |
-| A listed misreading (first try) | no red, no "wrong"; the teacher says the word sound by sound (`repairSay`); "Try again." | `ai` negative on **the changed sound only**; positive on the others; the mix-up saved with its position |
-| A listed misreading again (second try) | the teacher says the word once more; "We'll practise this one again."; next | second try is recorded, weight 0 (it was helped); the changed sound goes on the "to help with" list |
+| A listed misreading (first try) | no red, no "wrong"; the teacher says the word sound by sound (`repairSay`); "Try again." | a **provisional** note on the changed sound only (3.5); positive on the others; the mix-up saved with its position, marked provisional |
+| A listed misreading again (second try) | the teacher says the word once more; "We'll practise this one again."; next | second try is recorded, weight 0 (it was helped); the note stays provisional; the sound goes on "to help with" only once confirmed (3.5) |
 | Nothing usable (silence, noise, a word not on the list, empty transcript) | "I couldn't hear that clearly." The teacher's word plays; buttons "I said it right" and "Again" | **no evidence**; "I said it right" is a self-tap (`self`, never moves a sound) |
 | Three unclear turns in a row | "It's noisy here. Let's just say them." My turn is a self-tap for the rest of the sitting | none |
 
@@ -210,9 +213,16 @@ Result time: the app shows the answer within 1.5 s of the end of speech on the p
 ### 3.4 Accent guard for the machine
 Until a native Urdu speaker has confirmed the list, **sound pairs that local accents commonly merge are not counted as misreadings**: such misreadings are removed from the keyword list, so hearing them falls under "nothing usable" (no evidence, no "try again"). The interim list comes from `english-reading-course/course/level-0/urdu-speakers.md`: th and t, th and d, v and w, short vowel contrasts (bit/bet/bat), an added vowel before a cluster. Tap and tile evidence on those sounds counts as normal. When the native speaker confirms or edits the list, pairs not on it are counted again.
 
-### 3.5 Evidence weights for `ai`
+**What this leaves the machine at Level 1.** Level 1 words are mostly consonant, vowel, consonant, and the middle vowel is where most mix-ups fall. So the machine can honestly say only whether the whole word was read, and a few consonant swaps that are on the foil list and not on the accent list (for example b/p). It cannot say that a vowel, th or v/w mix-up was heard, so no sentence, template, example or exit test may rely on it; those mix-ups come from taps and tiles.
+
+### 3.5 Machine hearing is provisional; evidence weights for `ai`
+
+**The rule (stated once; it applies everywhere machine evidence is used: profile, "to help with", helper, report, S2).** A misreading heard by the model is *provisional*. By itself it never marks a sound "still growing", never starts a drill ("to help with", flowers to water, helper steps) and never appears in the grown-up's report. It becomes *confirmed* only with a second source: (a) a tap or tile miss on the same sound, or (b) the same misreading heard again on a different local day. Until then it stays a quiet note on the device. A heard correct word is not affected by this rule.
+
+**"It was right" control.** In the grown-up area (M5), on the card of any sound and on any report sentence that rests on machine hearing, there is a small "It was right" button. Pressing it deletes the machine misreading notes for that item and lowers trust in machine hearing for that sound for that child: the first press halves `aiTrust` for that sound, the second sets it to 0 (machine hearing ignored for that sound, for that child only). It never touches tap or tile evidence; an item that was also confirmed by a tap or tile miss stays, now resting on that evidence alone.
+
 - Guess (machine accepts a misread as right) starts at the false-accept rate measured in W0 (at most 0.1 by the gate); slip (machine misses a right reading) starts at the miss rate measured in W0. Both are tuned again on the S2 replay.
-- A heard misreading is evidence against the changed sound only. A heard correct word is positive evidence for every sound. Unclear audio is no evidence. Second tries carry no weight.
+- A heard misreading is a provisional note against the changed sound only: weight 0 until confirmed, then full weight times `aiTrust`. A heard correct word is positive evidence for every sound. Unclear audio is no evidence. Second tries carry no weight.
 - `ai` counts toward "knows it" like a tile build (rule 5.3.2) only when the turn was a made-up word or a word the learner had not seen that day.
 
 ---
@@ -234,17 +244,18 @@ Until a native Urdu speaker has confirmed the list, **sound pairs that local acc
 | Red X on fail | teacher's sound-by-sound retry | better |
 | Situations, videos | 110 stories, 55 adult texts; no video | worse |
 | Streak | garden only grows; progress line | better for children |
-| Weak-word list | the agent's "to help with" list fed by what it heard, then the helper | aim: better; untested |
+| Weak-word list | the agent's "to help with" list fed by confirmed mix-ups (machine hearing plus a second source), then the helper | aim: better; untested |
 | Cloud recognition | on-device, single-threaded, no audio leaves | better on privacy; slower |
 
 ### Where we still lose, and why we accept it
 
 | We lose on | To whom | Why we accept it now |
 |---|---|---|
-| Machine accuracy on children's and accented speech is unknown; W0 uses only 2 children | Amira (claims custom models) | W0 is a gate; the 18 of 20 bar is the lead's choice, not a measured norm; S2 re-checks on real logs |
-| False accepts: the app may praise a misread word (earlier spike: "cake" heard as "take") | — | misreadings are in the keyword list to reduce this; W0 caps false accepts at 2 of 20; praise is kind, not a score |
+| Machine accuracy on children's and accented speech is unknown; W0 tests 4 to 6 children, not a community | Amira (claims custom models) | W0 is a gate with hand-labelled natural errors and rules written first; its 90% and 10% bars are the lead's choice, not measured norms; S2 re-checks on real logs |
+| False accepts: the app may praise a misread word (earlier spike: "cake" heard as "take") | — | misreadings are in the keyword list to reduce this; W0 caps false accepts at 10% of hand-labelled misreadings (lead's bar); praise is kind, not a score |
 | Sound-level checking (which sound inside a word was said wrongly) | Amira | we only know which listed one-sound misreading was heard; isolated sounds are not checked; a phoneme model is a later, unproven Chromebook spike |
-| Vowel and th/v-w mix-ups are not counted by the machine until a native speaker confirms the accent list | — | protects against marking an accent as a mistake; taps and tiles still count these sounds |
+| What the machine can diagnose at Level 1 is small: whether the whole word was read, and a few consonant swaps (for example b/p). It cannot diagnose vowel, th or v/w mix-ups while the accent list is unconfirmed | — | protects against marking an accent as a mistake; taps and tiles still show these mix-ups, and the report says so |
+| The machine may mishear a right consonant as a swap (a false mix-up) | — | a machine misreading is provisional, needs a second source before it counts, and the adult has "It was right" (3.5) |
 | Retention and variety (tap, build, read aloud; no video, no game) | Falou | two cheap proposals: a Sound it out bonus round, and a story-time shelf of existing stories and passages |
 | Adult content (same Level 1 words; 55 adult texts) | Falou | no budget for new adult content |
 | Interface language (English labels and prompts; browser prompts in English) | — | icons and spoken labels; Urdu after native review |
@@ -284,7 +295,7 @@ Until a native Urdu speaker has confirmed the list, **sound pairs that local acc
 Only first tries carry evidence. All guess formulas assume random guessing; S2 tunes them. Position guard: 14 of the last 20 taps in one place and accuracy under 60% → tap weight 0 for the session (misses position bias at 60% or more).
 
 ### 5.3 Rules
-1. "Still growing": at least 5 first tries with evidence on that sound, on at least 2 local days, and (BKT below 0.6, or a full-weight `ai` or `heard` misread of that sound on 2 different days).
+1. "Still growing": at least 5 first tries with evidence on that sound, on at least 2 local days, and (BKT below 0.6, or a full-weight `heard` misread of that sound on 2 different days, or a confirmed `ai` misread of that sound, 3.5).
 2. "Knows it": a next-day pass and at least one right first try that is a made-up word, a tile build with guess below 0.5, an `ai` read of a made-up or not-yet-seen-today word, or a full-weight person-heard read.
 3. Real and made-up counted apart. `x` and `qu` one skill each.
 
@@ -347,12 +358,12 @@ Owed first: River voice budget; without it the new lines ship text-only with an 
 | `myturn.js` (self-tap version) | as v5: permission check (`navigator.permissions`), stream on screen open, record on tap (4 s ceiling, first 150 ms skipped), tracks stopped, teacher clip then `playBlob`, "I said it right" / "Again"; all errors → "Say it out loud" with no error shown; cleanup on leave, `visibilitychange`, zero-byte `onstop`; never store the blob |
 | **`listen.js` (AI listening)** | loads Whistle (WASM, single-threaded) from `sg-model-whistle` after the pre-screen OK (3.3); resamples the take to 16 kHz mono; builds the keyword list (3.1, accent guard 3.4); returns `{heard: "expected" | "misreading" | "unclear", word, changedPos, ms}`; `myturn.js` shows 3.2. The take is dropped after the turn unless the adult opted in to "keep recordings for testing" (grown-up area), in which case it is stored in IndexedDB store `recordings` on the device only |
 | `tools/count_misreading_pool.py` | prints three counts: targets with any one-sound misreading (machine), and the two clip-based counts (313 / 334) |
-| Profile writes | `ai` and `self` events held in memory and written once M3b-2 exists (until then, the "to help with" list is kept in `progress.toHelp`) |
+| Profile writes | `ai` and `self` events held in memory and written once M3b-2 exists (until then, machine misreadings are kept as provisional notes in `progress.aiNotes` with their local day; a note joins `progress.toHelp` only when the same misreading is heard on a different local day or a tap or tile miss exists on that sound, 3.5) |
 | Driver | extend an engine-compat `drive_*.py`; a fake listener returns `expected`, `misreading`, `unclear` on cue |
 
 **New spoken lines (M2):** pre-screen (2 versions, with the download line), "You listened to yourself. Well done.", "Say it out loud", "I said it right", "Again", "Not now", "Next:", "I heard you read it.", "Try again.", "We'll practise this one again.", "I couldn't hear that clearly.", "It's noisy here. Let's just say them." (14).
 
-**Exit (pass/fail):** fake media in three states (granted, denied, no device): every screen reaches its next button; no audio in IndexedDB (except the opt-in store when on), Cache Storage or the network log; with the fake listener: `expected` → letters lit and positive event; `misreading` → `repairSay` runs, negative event on the changed sound only; second misreading → word on `toHelp`; `unclear` → no evidence event, self-tap offered; accent-list misreading → treated as `unclear`; DOM checks for every 5.1 row; My turn appears in L1.02 sitting A and L2.05, not in L1.01, L2.14 or check sittings; AI listening never runs after `meet`; progress line as v5. **Person checks:** on the named phone (and the Chromebook) a child reads 10 words with listening on; the result shows within 1.5 s; no crash.
+**Exit (pass/fail):** fake media in three states (granted, denied, no device): every screen reaches its next button; no audio in IndexedDB (except the opt-in store when on), Cache Storage or the network log; with the fake listener: `expected` → letters lit and positive event; `misreading` → `repairSay` runs, provisional note on the changed sound only; a misreading heard once (or twice in one turn) → note only: not on `toHelp`, in no adult-facing count; the same misreading on a later local day (fake clock) → confirmed, sound on `toHelp`; a misreading plus a tap or tile miss on that sound → confirmed; `unclear` → no evidence event, self-tap offered; accent-list misreading → treated as `unclear`; DOM checks for every 5.1 row; My turn appears in L1.02 sitting A and L2.05, not in L1.01, L2.14 or check sittings; AI listening never runs after `meet`; progress line as v5. **Person checks:** on the named phone (and the Chromebook) a child reads 10 words with listening on; the result shows within 1.5 s; no crash.
 
 ### M3a to M3c. Weakness record (the profile, part 1) — as v5, with `ai`
 
@@ -361,7 +372,7 @@ Owed first: River voice budget; without it the new lines ship text-only with an 
 ```
 { id: "<pid>|<skill>", pid, skill, skillSchema: 1,
   ai: {n, k}, tap: {n, k}, tiles: {n, k}, heard: {n, k}, heardWeak: {n, k}, self: {n},
-  real: {n, k}, madeUp: {n, k}, mixups: [{with, pos, day}], toHelp: bool, rtMedian,
+  real: {n, k}, madeUp: {n, k}, mixups: [{with, pos, day, src, confirmed}], aiTrust: 1, toHelp: bool, rtMedian,
   days: [...], pL, prior, taughtDay, retrievedDay, migrated }
 ```
   `tools/check_db_version.py` compares with `origin/master`; hot-fix deploy story as v5; export and delete of the whole profile in the grown-up area (one JSON file).
@@ -369,7 +380,7 @@ Owed first: River voice budget; without it the new lines ship text-only with an 
 - **M3b-3** hooks for `choice()` screens, l1oral, l1review, l1mastery, levelcheck, attack, check, blend; `tests/graded_marks.json` signed by the owner.
 - **M3c** `localDay()` at the three UTC sites; day rule in `path.js states()`; next-day warm-up from the most recent earlier day with new items; tests with `timezoneId: 'Asia/Karachi'`.
 
-Exit tests: as v5, plus: every `ai` event from M2 is flushed into `events` and counted in the right skill; a misreading event changes only the changed sound's record.
+Exit tests: as v5, plus: every `ai` event from M2 is flushed into `events` and counted in the right skill; a misreading event changes only the changed sound's record; a provisional note changes no skill state, no `toHelp` and no report line; an "It was right" press removes the note and lowers `aiTrust` on that sound only.
 
 ---
 
@@ -378,12 +389,12 @@ Exit tests: as v5, plus: every `ai` event from M2 is flushed into `events` and c
 Each gets its own build spec and critic pass when it starts.
 
 - **M4 Placement and the first 20-word check:** as v5; where AI listening is on, the decoding ladder also asks the learner to read 5 words per tier aloud (unclear = skipped, never failed).
-- **M5 Thin grown-up view (the report, part 1):** letter cards with counts by kind (app heard, built, tapped; person-heard if used); the "to help with" sounds; two or three sentences from fixed templates (e.g. "{name} read {n} words to the app this week." / "'{a}' and '{i}' are still mixing in the {middle} of words." / "Tomorrow starts with those."); export and delete buttons; banned-word scan; golden files for 10 fixtures.
+- **M5 Thin grown-up view (the report, part 1):** letter cards with counts by kind (app heard, built, tapped; person-heard if used); the "to help with" sounds; two or three sentences from fixed templates (e.g. "{name} read {n} words to the app this week." / "'{a}' and '{i}' are still mixing in the {middle} of words." only when taps or tiles show it / "'{b}' and '{p}' sounded mixed up when {name} read aloud." only for a confirmed machine-heard consonant pair that is not on the accent list / "Tomorrow starts with those."); an "It was right" button on the card and sentence of anything that rests on machine hearing (3.5); export and delete buttons; banned-word scan; golden files for 10 fixtures, including one where pressing "It was right" removes the sentence and one with a machine-only note that shows nothing.
 - **M6a Stories checked, questions:** as v5 (extended `check_decodable.py`, 220 questions, read-to-me, off-ramp). Story events (opened, finished, read-to-me, questions) go into the profile.
-- **M6b Helper (the agent, grown):** chooses sounds from the profile (AI-heard mix-ups first, then taps and tiles). Steps: (a) sound + one cue; (b) the contrast pair the AI actually heard (from `mixups`); (c) build 2 words; (d) read them **aloud to the app** (AI listening; self-tap where off) plus one unseen word; (e) optional story (thin sounds: 3 checked sentences until M10); (f) step back on a later day if (b) or (d) is missed on 2 days. "What helped" recorded: the next-day result after each step mix. About 2 minutes [estimate, untested]. Exit: as v5, plus a fixture whose AI mix-ups are a/i gets the a/i pair 10 of 10.
+- **M6b Helper (the agent, grown):** chooses sounds from the profile (confirmed mix-ups first: taps, tiles, or machine hearing confirmed per 3.5; never a machine-only note). Steps: (a) sound + one cue; (b) the confirmed contrast pair (from `mixups`); (c) build 2 words; (d) read them **aloud to the app** (AI listening; self-tap where off; what it hears is again provisional) plus one unseen word; (e) optional story (thin sounds: 3 checked sentences until M10); (f) step back on a later day if (b) or (d) is missed on 2 days. "What helped" recorded: the next-day result after each step mix. About 2 minutes [estimate, untested]. Exit: as v5, plus a fixture whose tap and tile mix-ups are a/i gets the a/i pair 10 of 10; a fixture with one machine-only b/p note gets no drill; the same note on a second local day gets the b/p pair.
 - **M7 Listen with me (optional extra and fallback):** as v5 (person, misreading ear buttons, accent guard, practice), offered in the grown-up area; it becomes the phone's main spoken check only under W0's "fails on the phone" row. Size reduced from 4 to 3.
 - **M8 One-phone classroom:** as v5: whole-class screen (one item at a time, very large, the phone's speaker plays the teacher, the class repeats, "Next"); per-child check = Listen with me by the teacher, 5 children a day in rotation (45 × 3 = 135 judgments, about 15 minutes, is too many) [estimate]; AI listening is not used for the class check (a noisy room, many voices); counts only for any organisation; `check_finch.py` amendment for the teacher's optional nicknames.
-- **M9 Full report and 28-day repeat:** reasons from mix-ups and positions; "what helped"; next step (Advance / Practise / Re-teach); the 20-word before-and-after with "This shows change, not what caused it."
+- **M9 Full report and 28-day repeat:** reasons from confirmed mix-ups and positions; "what helped"; next step (Advance / Practise / Re-teach); the 20-word before-and-after with "This shows change, not what caused it."
 - **M10 Stories for thin sounds:** as v5.
 - **M11 Pattern pages (a bet):** as v5 (worker change for an offline page under `/sounds/`).
 - **M12a Phoneme model on Chromebooks (later spike, unproven):** a larger phoneme-level model (for example a wav2vec2 phoneme model [memory, size and browser fit unverified]) tries direct sound-level checking on the Chromebook only. Never marks wrong; feeds `ai` evidence only if S11 passes. Expected to fail on precision (report 05).
@@ -415,14 +426,15 @@ Each gets its own build spec and critic pass when it starts.
 
 | # | Spike | Pass | If it fails | Needs |
 |---|---|---|---|---|
-| **W0 (gate)** | On the owner's Chromebook **and** a cheap Android phone. First Whistle's own browser demo, then the same model in a 30-line page on our Pages site (single-thread). **At least two children**, 20 course words each (L1, L2 and some made-up words), using the keyword lists of section 3.1; each child also reads 20 deliberate misreadings (a listed one-sound misreading, said on purpose with an adult's help). Recordings kept on the device for this test only, with consent | at least **18 of 20** correct readings accepted [lead's bar, not measured]; at most **2 of 20** deliberate misreadings accepted as correct; result within **1.5 s** of the end of speech on the phone; **no crash** in the session; record `crossOriginIsolated`, load time and unclear count | section 0 fallback rows | both devices, two children, 45 minutes, consent |
+| **W0a (quick first look)** | The earlier version: on both devices, 2 children, 20 course words each, plus 20 deliberate misreadings each (said on purpose with an adult's help) | at least 18 of 20 correct readings accepted; at most 2 of 20 misreadings accepted | stop early; do not run W0 | both devices, two children, 45 minutes. **A quick look only: it can stop us early, it never passes the gate (acted misreadings are clearer than real ones)** |
+| **W0 (gate)** | On the owner's Chromebook **and** a cheap Android phone, on **our own page** (the 30-line single-thread page on our Pages site; Whistle's own demo is only a warm-up). **4 to 6 children** aged 5 to 7 each read a fixed list of at least 40 words on each device (L1, L2 and some made-up words, using the keyword lists of 3.1): **at least 200 readings in total on each device**. Their **natural reading errors** are kept, not only acted ones. The clips stay on the device, and one person who cannot see the machine's output hand-labels every clip: right, which sound is wrong, or unclear; the machine's answers are then compared with the labels offline. **The pass rules are written in `docs/spikes/W0.md` before the first child reads.** Recordings kept for this test only, with consent | on each device, over the hand-labelled readings: at least **90%** of correct readings accepted and at most **10%** of misreadings accepted as correct (**both are the lead's chosen bars, not measured**); results also printed per child and per sound pair; result within **1.5 s** of the end of speech on the phone; **no crash**; record `crossOriginIsolated`, load time and the unclear count (the written rules set its limit) | section 0 fallback rows | both devices, 4 to 6 children, about 2 hours plus labelling, consent |
 | BS3 (start early, 7 days) | storage persistence and quota on the Chromebook | as v5 | M12b dropped | Chromebook |
 | S0 | named phone baseline | as v5 | split the content chunk | phone |
 | S9 | silence and room noise: 100 clips | at most 2 accepted as any listed word | raise the confidence threshold; re-run W0 | none |
 | S10 | value of the misreading list | false accepts fall at least 30% vs the expected word alone | expected word only | W0 data |
 | BS1, BS2, BS4 | Chrome built-in; small open model; licences | as v5 | M12b reduced or dropped | Chromebook |
 | S1 | event writes on the phone | as v5 | batch writes | S0 |
-| S2 | replay on real logs (now including `ai` events) after the M3c playtest | as v5; plus: `ai`-heard mix-ups agree with tile results on the same sounds on at least 7 of 10 [estimate bar] | counters only; retune | logs on the owner's machine |
+| S2 | replay on real logs (now including `ai` events) after the M3c playtest | as v5; plus: `ai`-heard mix-ups agree with tile results on at least 7 of 10 of the consonant pairs the machine may hear [estimate bar] (vowels, th and v/w cannot be tested this way) | counters only; retune | logs on the owner's machine |
 | S2b | person vs reading teacher (only if M7 is used as a fallback) | as v5 | heard weight cut | consent, a teacher |
 | S3, S4, S5, S6, BS6, S12 | as v5 | as v5 | as v5 | as v5 |
 | S11 | phoneme model on the Chromebook (M12a) | precision at least 85% on a confusion (expected fail) | stays off | W0 data |
@@ -433,7 +445,7 @@ Each gets its own build spec and critic pass when it starts.
 
 **Needs approval** (unchanged): any Rumi link or class code; Winter School materials or our stories for WSP; M8 or QR cards in a Taleemabad class (programme owner + safeguarding); any message to a teacher (fresh go, pull only); class counts to any organisation (cells under 10 "<10"); the Winter School letter order is a question for its owner.
 
-**Will not do:** paywall, ads, accounts, login; red, shake, "Oops", "wrong"; speech as a gate; a machine saying a child is wrong; isolated sounds judged by the machine; audio sent off the device or stored without opt-in; cloud recognition or the Web Speech API; a language model on phones; child-facing model text without the decodability check; new art; streak loss and usage pushes; a non-River voice without the owner's blind listen; moving the app off `#/play`; analytics; `coi-serviceworker`; re-syncing from Sound Out.
+**Will not do:** paywall, ads, accounts, login; red, shake, "Oops", "wrong"; speech as a gate; a machine saying a child is wrong; a report sentence or a drill that rests on machine hearing alone; isolated sounds judged by the machine; audio sent off the device or stored without opt-in; cloud recognition or the Web Speech API; a language model on phones; child-facing model text without the decodability check; new art; streak loss and usage pushes; a non-River voice without the owner's blind listen; moving the app off `#/play`; analytics; `coi-serviceworker`; re-syncing from Sound Out.
 
 ---
 
@@ -442,7 +454,7 @@ Each gets its own build spec and critic pass when it starts.
 | Owed | Needed before |
 |---|---|
 | Test phone and Chromebook named (`docs/test-phone.md`, `docs/test-chromebook.md`) | **W0** |
-| **Two children (with consent) for 45 minutes of W0, on both devices** | **W0, which decides M2** |
+| **4 to 6 children (with consent) for about 2 hours of W0 on both devices (the quick look uses two of them for 45 minutes), and one person to hand-label the clips** | **W0, which decides M2** |
 | River voice budget (4 lines M1b, 14 lines M2, then about 26k characters through M7) and the ElevenLabs terms | M1b |
 | Sign off the 30-word golden list and the graded-marks list | M3a, M3b-3 |
 | Playtest: 3 days in a row after M3c; one session each for M2, M4, M6b, M8 | each "done" |
@@ -460,7 +472,7 @@ Each gets its own build spec and critic pass when it starts.
 | # | Question | Recommended answer |
 |---|---|---|
 | 1 | Which phone and which Chromebook are the test devices? | The cheapest Android in the house and your Chromebook; fill the two `docs/` files. |
-| 2 | Which two children read for W0 (45 minutes), and can your children play 3 days in a row after M3c? | Your two children; recorded with their agreement, kept on the device, deleted after. |
+| 2 | Which 4 to 6 children read for W0, who hand-labels the clips, and can your children play 3 days in a row after M3c? | Your own two children for the quick look, then enough more, with their parents' agreement, to reach 4 to 6; recorded with agreement, kept on the device, deleted after; a person who is not the builder labels (a native Urdu speaker if you can find one). |
 | 3 | River budget now: 18 lines for M1b and M2, then about 26k characters? | Yes; at Sound Out decision (65)'s rate ($0.10 to $0.30 per 1k characters, unverified) about $3 to $8 in total. |
 | 4 | If W0 fails on the phone but passes on the Chromebook, ship listening on Chromebooks only? | Yes; phones keep My turn and the optional person until a better phone result. |
 | 5 | Until a native speaker confirms the accent list, should the app ignore misreadings on vowels, th and v/w (so it never marks an accent), even though that hides real vowel mix-ups from the machine? | Yes; taps and tiles still catch them; find the native speaker soon. |
@@ -472,7 +484,7 @@ Each gets its own build spec and critic pass when it starts.
 
 | Milestone | Size | Change from v5 |
 |---|---|---|
-| W0 gate | 1 | was part of big-screen spikes |
+| W0 gate | 2 | was 1 in v6, part of big-screen spikes in v5: 4 to 6 children, hand-labelling and the offline replay add a session |
 | M1a | 3 | — |
 | M1b | 3 | — |
 | M2 | 7 | +2 (AI listening moved here from M12a) |
@@ -487,26 +499,26 @@ Each gets its own build spec and critic pass when it starts.
 | M10 | 3 | — |
 | M11 | 3 | — |
 | Phone spikes | 4 | — |
-| **Phone tier** | **about 57** | +2 |
+| **Phone tier** | **about 58** | +3 |
 | Big-screen spikes | 2 | −1 (W0 moved out) |
 | M12a (phoneme spike) | 2 | −1 |
 | M12b | 5 to 7 | — |
-| **With big-screen tier** | **about 66** | unchanged |
+| **With big-screen tier** | **about 67** | +1 |
 
-The profile, agent and report framing adds no size: they are the weakness record, the helper and the report already planned. The phone tier grows by about 2 sessions because AI listening moved from the big-screen tier into M2.
+v6.1: W0 grows from 1 to 2 sessions (more children, hand-labelling). The "It was right" button and the confirmation rule fit inside M3b and M5 and add no size. The profile, agent and report framing adds no size: they are the weakness record, the helper and the report already planned. The phone tier grows by about 2 sessions because AI listening moved from the big-screen tier into M2.
 
 ---
 
 ## 14. Start here (for whoever picks this up next)
 
 **First five things to do, in order**
-1. **Run the W0 gate** with two children on the owner's Chromebook and a cheap Android: Whistle's own demo first, then our 30-line single-thread page; write the numbers into `docs/spikes/W0.md`. It decides which version of M2 is built.
+1. **Run the W0 quick look** (two children, 45 minutes), then **the W0 gate**: 4 to 6 children on the owner's Chromebook and a cheap Android, on our own 30-line single-thread page, every clip hand-labelled, pass rules written in `docs/spikes/W0.md` before the first child reads; write the numbers there. It decides which version of M2 is built.
 2. **Start BS3** on the Chromebook the same day (7 days).
 3. **Finish M1a** (a builder is on it from the v5 text, which is unchanged here).
 4. **Build M1b**, starting with the wrong-pick change and the "Oops" label at `path.css:25`.
-5. **Write M2's build spec** from the W0 result: the self-tap My turn, `playBlob()`, and (if W0 passed) `listen.js` with the keyword lists and the accent guard; get a critic pass.
+5. **Write M2's build spec** from the W0 result: the self-tap My turn, `playBlob()`, and (if W0 passed) `listen.js` with the keyword lists, the accent guard and the provisional-note rule (3.5); get a critic pass.
 
 **Three owner answers that unblock the most**
-1. **Two children and the two devices for W0 (Q1, Q2):** without them AI listening cannot be decided.
+1. **4 to 6 children, a person to label the clips, and the two devices for W0 (Q1, Q2):** without them AI listening cannot be decided.
 2. **The River voice budget and the ElevenLabs terms (Q3):** M1b and M2 need 18 new spoken lines.
 3. **The accent-list rule (Q5) and a native speaker:** it decides what the machine may count as a mix-up.
