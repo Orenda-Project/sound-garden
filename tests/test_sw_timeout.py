@@ -1,25 +1,52 @@
-"""Network first must not hang the app: when the server accepts index.html and *.json requests and never answers (a bad mobile connection),
-#/play still renders from the cache within 5 s (3.5 s wait, then the copy). Second case: offline."""
+"""Fix 3: a returning child's first paint never waits for the network. The cached page is served at once and refreshed in the background.
+Dead link (requests accepted, never answered), slow-but-alive link (2.5 s), offline: #/play renders from the cache in well under a second.
+And a changed page reaches the device: one online visit refreshes the copy, the next load runs the new build."""
 import time
-from conftest import open_app, cache_keys, wait_until
-
-APP = '.splash-play, .whocard, .hatch-seed, .home'
+from conftest import open_app, cache_keys, wait_until, APP
 
 
 def hung(path): return path.endswith('/') or path.endswith('.html') or path.endswith('.json') or path.endswith('.webmanifest')
 
 
-def test_play_renders_when_pages_and_json_hang(ctx, site, builds):
+def returning_child(ctx, site, builds):
     site.root = builds['a']
     pg = open_app(ctx, site)
     pg.evaluate('navigator.serviceWorker.ready.then(() => 1)')
-    wait_until(lambda: 'sg-code-a' in cache_keys(pg), 20, 'code cached')
+    wait_until(lambda: 'sound-garden-code-a' in cache_keys(pg), 20, 'code cached')
     pg.close()
-    site.hang = hung
+    q = ctx.new_page(); q.goto(site.url + '?fast=1#/play'); q.wait_for_selector(APP); q.close()   # a controlled visit: the worker has the page copy
+
+
+def timed_render(ctx, site):
     q = ctx.new_page(); t = time.time()
-    q.goto(site.url + '?fast=1#/play', wait_until='commit')   # the page document is the hanging request: the worker answers from its copy after 3.5 s
+    q.goto(site.url + '?fast=1#/play', wait_until='commit')
     q.wait_for_selector(APP, timeout=5000)
-    assert time.time() - t < 5, 'rendered within 5 s'
+    dt = time.time() - t; q.close(); return dt
+
+
+def test_dead_link(ctx, site, builds):
+    returning_child(ctx, site, builds)
+    site.hang = hung
+    assert timed_render(ctx, site) < 1.0
+
+
+def test_slow_but_alive_link(ctx, site, builds):
+    returning_child(ctx, site, builds)
+    site.delay = lambda p: 2.5 if hung(p) else 0
+    assert timed_render(ctx, site) < 1.0
+
+
+def test_offline(ctx, site, builds):
+    returning_child(ctx, site, builds)
+    ctx.set_offline(True)
+    assert timed_render(ctx, site) < 1.0
+
+
+def test_a_changed_page_reaches_the_device_on_the_next_load(ctx, site, builds):
+    returning_child(ctx, site, builds)
+    site.root = builds['bmark']                  # deploy: index.html now carries window.__build
+    q = ctx.new_page(); q.goto(site.url + '?fast=1#/play'); q.wait_for_selector(APP)   # this visit shows the copy and refreshes it
+    wait_until(lambda: q.evaluate("caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sound-garden-code-')).map(k => caches.open(k).then(c => c.matchAll()).then(rs => Promise.all(rs.map(r => r.url.endsWith('index.html') || r.url.includes('?fast=1') ? r.clone().text() : '')))))).then(x => JSON.stringify(x).includes('bmark'))"), 20, 'copy refreshed in the background')
     q.close()
-    ctx.set_offline(True); site.hang = None
-    r = ctx.new_page(); r.goto(site.url + '?fast=1#/play'); r.wait_for_selector(APP, timeout=10000)
+    r = ctx.new_page(); r.goto(site.url + '?fast=1#/play'); r.wait_for_selector(APP)
+    assert r.evaluate('window.__build') == 'bmark', 'the next load runs the new page'
