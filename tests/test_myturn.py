@@ -1,0 +1,420 @@
+"""My turn with a microphone (engine/app/src/myturn/), in a real Chromium with its FAKE microphone fed from audio files.
+
+What these tests prove: the WIRING. The fake microphone plays one of the course's own word clips (tests/fixtures/mic/sat.wav is the clip of "sat"; rat.wav is
+the clip of "rat"), the app records it, decodes it, runs the real Whistle model on it in the browser, and the screens do what they should. They do NOT prove
+accuracy on children: the input is clean text-to-speech, not a child. How well Whistle hears real children is measured elsewhere (the listening spike).
+
+Screens used: sitting L1.04:A:C (warm-up, then "Blend it": the first word is "sat") and L1.02:A:A (hear the sound s: its "Your turn" beat).
+"""
+import json, time, pathlib
+import pytest
+from playwright.sync_api import Error as PWError
+from conftest import ROOT, Site, wait_until
+import engine_compat, _onb   # noqa: F401  (tools/engine-compat/tools is on sys.path from conftest)
+
+MIC = ROOT / 'tests/fixtures/mic'
+FAKE = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+WORD_SITTING, SOUND_SITTING = 'L1.04:A:C', 'L1.02:A:A'
+CACHE = 'sound-garden-whistle-v1'
+
+
+def fake_args(wav):
+    return FAKE + (['--use-file-for-fake-audio-capture=' + str(MIC / wav) + '%noloop'] if wav else [])
+
+
+class App:
+    """One browser with a chosen fake microphone, one page, one first-run child profile."""
+    def __init__(self, pw, site, wav='sat.wav', args=None, ctx_args=None, init_script=None, flags='listen=1'):
+        self.b = pw.chromium.launch(args=args if args is not None else fake_args(wav))
+        self.ctx = self.b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', **(ctx_args or {}))
+        if init_script: self.ctx.add_init_script(init_script)
+        self.site, self.flags = site, flags
+        self.requests, self.errors = [], []
+        self.pg = self.new_page()
+
+    def new_page(self):
+        pg = self.ctx.new_page(); pg.set_default_timeout(20000)
+        pg.on('request', lambda r: self.requests.append((r.method, r.url)))
+        pg.on('pageerror', lambda e: self.errors.append(str(e)))
+        pg.on('console', lambda m: print('CONSOLE', m.type, m.text[:300]) if m.type in ('error', 'warning') else None)
+        return pg
+
+    def open(self, pg=None, first_run=True):
+        pg = pg or self.pg
+        pg.goto(self.site.url + '?fast=1' + ('&' + self.flags if self.flags else '') + '#/play')
+        if first_run:
+            _onb.pass_splash(pg)
+            pg.wait_for_selector('.whocard')
+            pg.evaluate("t => { window.__engine.quickStart(t); }", 'A')
+            pg.wait_for_selector('.sitting', timeout=25000)
+        else:                                   # a profile exists already: Home (after the splash, if there is one)
+            pg.wait_for_selector('.home, .splash-play, .hatch-seed', timeout=25000)
+            if pg.locator('.splash-play, .hatch-seed').count(): _onb.pass_splash(pg)
+            pg.wait_for_selector('.home', timeout=25000)
+        return pg
+
+    def sitting(self, key, pg=None):
+        (pg or self.pg).evaluate("k => { window.__engine.app.sitting(k); }", key)
+
+    def close(self): self.b.close()
+
+    def trace(self, *types, pg=None):
+        return (pg or self.pg).evaluate("t => window.__engine.trace.filter(e => t.includes(e.type))", list(types))
+
+    def turns(self, pg=None): return [e for e in self.trace('my-turn', pg=pg)]
+
+    def steps(self, pg=None): return [e.get('step') for e in self.turns(pg)]
+
+    def wait_step(self, step, secs=30, pg=None):
+        try:
+            return wait_until(lambda: next((e for e in self.turns(pg) if e.get('step') == step), None), secs, f"my-turn step {step}; got {self.steps(pg)}")
+        except AssertionError:
+            tail = (pg or self.pg).evaluate("window.__engine.trace.slice(-12).map(e => JSON.stringify(e))")
+            print('TRACE TAIL', *tail, sep='\n  ')
+            print('DOM', (pg or self.pg).evaluate("(document.querySelector('.mt')||document.body).outerHTML.slice(0, 600)"))
+            raise
+
+
+def advance(pg, until, secs=60):
+    """Click through whatever is on screen (warm-up picks, Next arrows, the letter tiles of Blend it) until `until` (a selector) is on the page."""
+    end = time.time() + secs
+    while time.time() < end:
+        if pg.locator(until).count(): return
+        try:
+            if pg.locator('.options.three .opt').count() and pg.locator('.lettercard.small').count():
+                letter = pg.inner_text('.lettercard.small').strip()
+                pg.locator(f".options.three .opt[data-sound='{letter}'] .opt-pick").first.click(timeout=3000)
+            elif pg.locator('.printed.tiles .g.next').count(): pg.locator('.printed.tiles .g.next').first.click(timeout=3000)
+            elif pg.locator('.foot .next:not([disabled])').count(): pg.locator('.foot .next:not([disabled])').first.click(timeout=3000)
+        except PWError:
+            pass                                   # the screen changed under the click (an animation, a re-render): look again
+        time.sleep(0.25)
+    raise AssertionError(f'never reached {until}; screen: {pg.evaluate("document.body.innerText.slice(0, 200)")!r}')
+
+
+def say(pg, secs=2.4):
+    """Tap the microphone, wait while the fake microphone plays its file, tap Done."""
+    pg.click('.mt-mic'); pg.wait_for_selector('.mt[data-state=listening]')
+    time.sleep(secs)
+    pg.click('.mt-stop')
+
+
+def to_word_turn(app, wait_listener=True):
+    pg = app.open(); app.sitting(WORD_SITTING)
+    advance(pg, '.mt, .saidit')
+    if wait_listener and pg.locator('.mt').count():
+        app.wait_step('loaded', 90)
+    return pg
+
+
+def audio_keys_after(app, step, pg=None):
+    tr = (pg or app.pg).evaluate("window.__engine.trace")
+    i = next(k for k, e in enumerate(tr) if e.get('type') == 'my-turn' and e.get('step') == step)
+    return [e['key'] for e in tr[i:] if e.get('type') == 'audio']
+
+
+def cache_names(pg): return pg.evaluate('caches.keys()')
+
+
+@pytest.fixture
+def site(builds):
+    s = Site(builds['a']); yield s; s.close()
+
+
+@pytest.fixture
+def make(pw, site):
+    apps = []
+    def f(*a, **k):
+        app = App(pw, site, *a, **k); apps.append(app); return app
+    yield f
+    for a in apps: a.close()
+
+
+# ---------------------------------------------------------------------------------------------------------------- a whole word, with the listener
+
+def test_word_confirmed(make):
+    app = make('sat.wav'); pg = to_word_turn(app)
+    say(pg)
+    end = app.wait_step('end')
+    heard = app.trace('heard')[0]
+    assert heard['result'] == 'expected' and heard['text'].lower().strip('.!?" ') == 'sat', heard      # the real model, in the page, heard the word
+    assert end['outcome'] == 'confirmed'
+    # the order the learner experiences: the teacher's clip, then their own recording, then the verdict
+    assert audio_keys_after(app, 'stop')[0] == 'w:sat'
+    assert pg.evaluate("window.__engine.trace.some(e => e.type === 'praise')"), 'a warm close'
+    pg.wait_for_selector('.options', timeout=20000)    # the lesson goes on to the next step by itself
+    assert pg.locator('.mt').count() == 0
+    # only this site was asked for anything, and nothing was posted anywhere
+    from urllib.parse import urlparse
+    assert {urlparse(u).hostname for _, u in app.requests if u.startswith('http')} == {'localhost'}
+    assert not [r for r in app.requests if r[0] not in ('GET', 'HEAD', 'OPTIONS')]
+    # the model sits in its own named cache; the recording is nowhere
+    names = cache_names(pg)
+    assert CACHE in names and 'sg-v1' in names and all(n in ('sg-v1', CACHE) or n.startswith('sound-garden-code-') for n in names), names
+    assert sorted(p.rsplit('/', 1)[1] for p in pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.map(r => r.url))", CACHE)) == ['cactus.js', 'cactus.wasm', 'whistle.cact']
+    assert not any('whistle' in p for p in pg.evaluate("caches.open('sg-v1').then(c => c.keys()).then(k => k.map(r => r.url))"))
+    assert not any('whistle' in p for n in names if n.startswith('sound-garden-code-') for p in pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.map(r => r.url))", n))
+    stores = pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = async () => { const d = r.result, out = {};
+      for (const n of d.objectStoreNames) out[n] = await new Promise(ok => { const q = d.transaction(n).objectStore(n).getAll(); q.onsuccess = () => ok(JSON.stringify(q.result)); }); res(out); }; })""")
+    assert 'blob' not in json.dumps(stores).lower() and 'audio/webm' not in json.dumps(stores).lower(), 'no recording in IndexedDB'
+    print('listener load ms:', app.wait_step('loaded')['ms'], ' heard in ms:', heard['ms'])
+    assert not app.errors, app.errors
+
+
+def test_word_not_confirmed_never_says_wrong(make):
+    app = make('rat.wav'); pg = to_word_turn(app)                  # the learner says "rat" where "sat" was asked
+    say(pg)
+    app.wait_step('choose')
+    heard = app.trace('heard')[0]
+    assert heard['result'] == 'other' and 'rat' in heard['text'].lower(), heard
+    assert pg.locator('.wrong, .oops, .miss, .x-mark').count() == 0
+    text = pg.inner_text('.mt').lower()
+    assert 'wrong' not in text and 'incorrect' not in text and 'not right' not in text and 'mistake' not in text
+    assert pg.locator('.mt-right').is_visible() and pg.locator('.mt-again').is_visible()
+    assert pg.inner_text('.mt-again').strip() == 'Try again'
+    # the teacher says the word sound by sound (k, a, t), then the word
+    keys = audio_keys_after(app, 'stop')
+    assert keys[0] == 'w:sat' and keys[1:5] == ['ph:s', 'ph:a', 'ph:t', 'w:sat'], keys
+    assert not [e for e in app.trace('praise') if e['t'] > heard['t']], 'no praise after a word that was not confirmed'
+    # one more try is offered; "I said it right" closes the turn with a self-report, no machine mark
+    pg.click('.mt-again'); pg.wait_for_selector('.mt[data-state=ready]')
+    assert 'again' in app.steps()
+    say(pg, 1.2)                                                       # the fake file has played out: silence now
+    wait_until(lambda: len(app.trace('heard')) == 2, 30, 'second answer')
+    pg.wait_for_selector('.mt[data-state=choose]')
+    assert app.trace('heard')[1]['result'] in ('nothing', 'other')
+    assert pg.locator('.mt-again').is_hidden() and pg.locator('.mt-right').is_visible(), 'only one more try'
+    pg.click('.mt-right')
+    assert app.wait_step('end')['outcome'] == 'self'
+    pg.wait_for_selector('.options')
+
+
+def test_word_nothing_usable(make):
+    app = make('silence.wav'); pg = to_word_turn(app)
+    say(pg, 1.0)
+    app.wait_step('choose')
+    heard = app.trace('heard')[0]
+    assert heard['result'] == 'nothing' and heard['why'] == 'quiet', heard      # silence is not even sent to the model
+    assert pg.locator('.mt-right').is_visible()
+    pg.click('.mt-right'); assert app.wait_step('end')['outcome'] == 'self'
+
+
+# ---------------------------------------------------------------------------------------------------------------- fallbacks: never a dead end
+
+def finish_with_self_tap(app, pg):
+    """The old screen is back: its own "I said it" button finishes the word and the lesson goes on."""
+    pg.wait_for_selector('.saidit', state='visible')
+    pg.click('.saidit')
+    pg.wait_for_selector('.options', timeout=20000)
+
+
+def fallback_case(make, reason=None, **kw):
+    app = make(**kw)
+    pg = to_word_turn(app, wait_listener=False)
+    pg.click('.mt-mic')
+    got = app.wait_step('fallback', 40)
+    if reason: assert got['reason'] == reason, got
+    assert 'fine' in pg.inner_text('.mt').lower()
+    finish_with_self_tap(app, pg)
+    assert app.wait_step('end')['outcome'] == 'fallback'
+
+
+def test_fallback_permission_refused_by_the_browser(make):
+    fallback_case(make, args=['--use-fake-device-for-media-stream', '--deny-permission-prompts'])     # headless Chromium answers "not supported"
+
+
+def test_fallback_permission_denied(make):
+    fallback_case(make, 'denied', init_script="navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError'));")
+
+
+def test_fallback_no_microphone(make):
+    fallback_case(make, 'nomic', init_script="navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('none', 'NotFoundError'));")
+
+
+def test_fallback_permission_prompt_never_answered(make):
+    fallback_case(make, 'nomic', init_script="navigator.mediaDevices.getUserMedia = () => new Promise(() => {});")      # the child is not left waiting
+
+
+def test_no_mediarecorder_still_works_from_raw_samples(make):
+    app = make('sat.wav', init_script='delete window.MediaRecorder;')
+    pg = to_word_turn(app)
+    say(pg)
+    assert app.wait_step('end')['outcome'] == 'confirmed'
+    assert app.wait_step('stop')['bytes'] > 0
+
+
+def test_fallback_nothing_to_record_with(make):
+    app = make('sat.wav', init_script='delete window.MediaRecorder; delete window.AudioContext; delete window.webkitAudioContext;')
+    pg = app.open(); app.sitting(WORD_SITTING); advance(pg, '.saidit')
+    assert pg.locator('.mt').count() == 0 and pg.locator('.saidit').is_visible()
+    assert app.turns()[0]['step'] == 'unsupported' and app.turns()[0]['reason'] == 'norecorder'
+    pg.click('.saidit'); pg.wait_for_selector('.options')
+
+
+def test_old_recorder_path_still_hears_and_never_blocks(make):
+    """A browser that cannot hand over samples but has MediaRecorder: a compressed take, decoded for the listener. The result may differ (Opus changes
+    the sound: a clean word can come back as another one), so only the wiring is asserted: the turn reaches an answer and then a choice or a confirmation."""
+    app = make('sat.wav', init_script="AudioContext.prototype.createMediaStreamSource = function () { throw new Error('no samples here'); };")
+    pg = to_word_turn(app)
+    say(pg)
+    wait_until(lambda: app.trace('heard'), 30, 'an answer')
+    assert app.trace('heard')[0]['result'] in ('expected', 'other', 'nothing', 'skipped')
+    pg.wait_for_selector('.mt[data-state=choose], .mt[data-state=confirmed], .options')
+
+
+def test_fallback_whatsapp_in_app_browser(make):
+    ua = 'Mozilla/5.0 (Linux; Android 11; SM-A105F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 WA4A/2.24.9.1'
+    app = make('sat.wav', ctx_args={'user_agent': ua})
+    pg = app.open(); app.sitting(WORD_SITTING); advance(pg, '.saidit')
+    assert pg.locator('.mt').count() == 0
+    assert app.turns()[0]['reason'] == 'inapp'
+    pg.click('.saidit'); pg.wait_for_selector('.options')
+
+
+def test_fallback_model_fails_to_load(make):
+    app = make('sat.wav')
+    app.ctx.route('**/whistle/whistle.cact', lambda r: r.fulfill(status=200, body=b'\0' * 5000))   # arrives, but is not the model
+    pg = to_word_turn(app, wait_listener=False)
+    app.wait_step('load-failed', 60)
+    assert CACHE not in cache_names(pg) or pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.length)", CACHE) < 3
+    say(pg)
+    app.wait_step('choose')
+    heard = app.trace('heard')[0]
+    assert heard['result'] == 'skipped' and heard['why'] == 'nomodel', heard
+    # "hear yourself and choose": own voice played after the teacher's clip, then I said it right / Again
+    assert pg.locator('.mt-right').is_visible() and pg.locator('.mt-again').is_visible()
+    pg.click('.mt-right'); assert app.wait_step('end')['outcome'] == 'self'
+    pg.wait_for_selector('.options')
+
+
+def test_fallback_device_too_slow(make):
+    app = make('sat.wav', flags='listen=1&listenlimit=1')           # a 1 ms limit: any device is "too slow"
+    pg = to_word_turn(app)
+    say(pg)
+    app.wait_step('choose')
+    heard = app.trace('heard')[0]
+    assert heard['result'] == 'skipped' and heard['why'] == 'slow', heard
+    assert pg.locator('.mt-right').is_visible()
+    pg.click('.mt-right'); assert app.wait_step('end')['outcome'] == 'self'
+
+
+# ---------------------------------------------------------------------------------------------------------------- single sounds: hear yourself, no machine judgement
+
+def test_sound_turn_hear_yourself_and_choose(make):
+    app = make('sat.wav')
+    pg = app.open(); app.sitting(SOUND_SITTING)
+    pg.evaluate("""() => { window.__played = []; const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__played.push(this.src.slice(0, 5)); return p.call(this); }; }""")
+    advance(pg, '.mt')
+    say(pg, 1.2)
+    app.wait_step('choose')
+    assert pg.locator('.mt-right').is_visible() and pg.locator('.mt-again').is_visible()
+    assert 'blob:' in pg.evaluate('window.__played'), 'the learner hears their own recording'
+    # after the teacher's own sound
+    assert audio_keys_after(app, 'stop')[0].startswith('ph:s')
+    # no machine judgement and no model for a single sound: nothing was asked of Whistle, nothing downloaded
+    assert not app.trace('heard')
+    assert not any('/whistle/' in u for _, u in app.requests)
+    assert CACHE not in cache_names(pg)
+    pg.click('.mt-right'); assert app.wait_step('end')['outcome'] == 'self'
+    assert pg.evaluate("window.__engine.trace.some(e => e.type === 'say-tick')")
+    pg.click('.foot .next')                                              # Next was on screen all the time; the lesson goes on to the next beat
+    pg.wait_for_selector('.sm-pick, .sm-opt', timeout=20000)
+
+
+def test_sound_turn_without_microphone_keeps_the_old_buttons(make):
+    app = make(init_script="navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('none', 'NotFoundError'));")
+    pg = app.open(); app.sitting(SOUND_SITTING); advance(pg, '.mt')
+    pg.click('.mt-mic'); app.wait_step('fallback')
+    assert pg.locator('.sm-tick').is_visible() and pg.locator('.sm-again').is_visible()
+    pg.click('.sm-tick')
+    pg.click('.foot .next')                                              # and Next was there all the time
+    pg.wait_for_selector('.sm-pick, .sm-opt', timeout=20000)
+
+
+# ---------------------------------------------------------------------------------------------------------------- the switch
+
+def test_switch_off_is_today(make, builds):
+    app = make('sat.wav', flags='')                                       # no ?listen flag, nothing stored
+    pg = app.open(); app.sitting(SOUND_SITTING)
+    advance(pg, '.sm-pill')
+    assert pg.locator('.mt').count() == 0 and pg.locator('.sm-tick').is_visible() and pg.locator('.sm-again').is_visible()
+    pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    app.sitting(WORD_SITTING); advance(pg, '.saidit')
+    assert pg.locator('.mt').count() == 0 and pg.locator('.saidit').is_visible()
+    pg.click('.saidit'); pg.wait_for_selector('.options')
+    assert not app.turns() and not app.trace('heard'), 'the feature left no trace'
+    # nothing new was downloaded: no listening file, no listening code, no listening cache, no microphone asked for
+    man = json.load(open(builds['a'] / 'asset-manifest.json'))
+    chunk = '/' + man['engine/app/src/myturn/index.js']['file']
+    urls = [u for _, u in app.requests]
+    assert not [u for u in urls if '/whistle/' in u], 'no listening file was requested'
+    assert not [u for u in urls if u.endswith(chunk)], 'the listening code was not even loaded'
+    assert CACHE not in cache_names(pg)
+    assert pg.evaluate("navigator.permissions.query({name: 'microphone'}).then(s => s.state)") == 'prompt'
+
+
+def test_listen_zero_beats_a_stored_switch(make):
+    app = make('sat.wav', flags='listen=0')
+    pg = app.open()
+    pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: 'myTurnListen', value: true }); t.oncomplete = () => res(1); }; })""")
+    app.sitting(WORD_SITTING); advance(pg, '.saidit')
+    assert pg.locator('.mt').count() == 0
+
+
+def test_grownup_switch_downloads_with_progress_and_can_be_deleted(make):
+    app = make('sat.wav', flags='')
+    pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    pg.evaluate("() => { window.__engine.app.privacyInfo(); }"); pg.wait_for_selector('.privacy')
+    assert 'does not use the internet' in pg.inner_text('.priv-notdo')
+    assert not pg.locator('#listen-on').is_checked()
+    assert CACHE not in cache_names(pg) and not [1 for _, u in app.requests if '/whistle/' in u]
+    pg.evaluate("""() => { window.__prog = []; new MutationObserver(() => { const p = document.querySelector('.lis-box progress'); if (p) window.__prog.push(p.value); }).observe(document.body, { subtree: true, attributes: true, childList: true }); }""")
+    pg.click('label[for=listen-on]')
+    pg.wait_for_selector('.lis-box progress', timeout=10000)
+    wait_until(lambda: 'kept on this device' in pg.inner_text('.lis-box'), 90, 'download to finish')
+    assert pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.length)", CACHE) == 3
+    assert 'Listening is on' in pg.inner_text('.priv-notdo') and 'does not use the internet' not in pg.inner_text('.priv-notdo')
+    # stored: a new page (no flag) has listening on
+    pg.click('label[for=listen-on]')
+    wait_until(lambda: 'Listening is off' in pg.inner_text('.lis-box'), 10, 'off message')
+    assert pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.length)", CACHE) == 3, 'turning it off keeps the files'
+    pg.click('.lis-box .btn.ghost')                                       # Delete the download
+    wait_until(lambda: CACHE not in cache_names(pg), 10, 'cache deleted')
+    assert 'does not use the internet' in pg.inner_text('.priv-notdo')
+
+
+def test_download_failure_is_clear_and_retry_works(make):
+    app = make('sat.wav', flags='')
+    pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    app.ctx.route('**/whistle/whistle.cact', lambda r: r.abort())
+    pg.evaluate("() => { window.__engine.app.privacyInfo(); }"); pg.wait_for_selector('.privacy')
+    pg.click('label[for=listen-on]')
+    pg.wait_for_selector('.lis-box .btn.primary', timeout=60000)
+    assert 'try again' in pg.inner_text('.lis-box').lower() and 'internet' in pg.inner_text('.lis-box').lower()
+    assert CACHE not in cache_names(pg) or pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.length)", CACHE) < 3
+    app.ctx.unroute('**/whistle/whistle.cact')
+    pg.click('.lis-box .btn.primary')
+    wait_until(lambda: 'kept on this device' in pg.inner_text('.lis-box'), 90, 'retry to finish')
+
+
+# ---------------------------------------------------------------------------------------------------------------- offline after the first load
+
+def test_works_offline_after_first_load(make):
+    app = make('sat.wav')
+    pg = to_word_turn(app)                                               # online: the files are fetched once and the model loads
+    pg.evaluate('navigator.serviceWorker.ready.then(() => 1)')
+    wait_until(lambda: pg.evaluate("caches.keys().then(k => k.some(n => n.startsWith('sound-garden-code-')))"), 30, 'app code cached')
+    assert pg.evaluate("n => caches.open(n).then(c => c.keys()).then(k => k.length)", CACHE) == 3
+    app.ctx.set_offline(True)
+    before = len(app.requests)
+    q = app.new_page(); app.open(q, first_run=False)                     # a new page, no network at all
+    app.sitting(WORD_SITTING, q); advance(q, '.mt')
+    app.wait_step('loaded', 60, pg=q)                                    # the model came out of the cache
+    say(q)
+    wait_until(lambda: app.trace('heard', pg=q), 30, 'an answer from the model, offline')
+    heard = app.trace('heard', pg=q)[0]
+    # the model ran from the cache and returned a transcript. (Whether the fake microphone's copy of the clip is heard as exactly "sat" varies a little
+    # from run to run, so this test checks that the model answered, not which word it chose; test_word_confirmed checks the word.)
+    assert heard['result'] in ('expected', 'other') and heard['text'] and heard['ms'] is not None, heard
+    assert not [1 for m, u in app.requests[before:] if '/whistle/' in u], 'offline: no request for the listening files was needed'
+    assert not app.errors, app.errors

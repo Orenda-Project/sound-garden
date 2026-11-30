@@ -1,0 +1,21 @@
+/* My turn with a microphone (myturn/turn.js). Only loaded once listening is switched on. Uses the app's own tokens; nothing here is red. */
+.mt { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin: 4px 0; }
+.mt .mt-mic, .mt .mt-stop { margin: 4px auto; }
+.mt .mt-stop { display: flex; width: 100%; max-width: 360px; height: 64px; font-size: 26px; gap: 10px; background: linear-gradient(var(--good-hi), var(--good)); color: var(--tap-ink); animation: pulse 1s ease-in-out infinite; }
+.mt .mt-wave { margin: 0; height: 22px; opacity: .35; }
+.mt[data-state='listening'] .mt-wave { opacity: 1; }
+.mt[data-state='listening'] .mt-wave i { animation: smbar .7s ease-in-out infinite alternate; opacity: .9; }
+.mt .mt-wave i:nth-child(2) { animation-delay: .1s; } .mt .mt-wave i:nth-child(3) { animation-delay: .2s; } .mt .mt-wave i:nth-child(4) { animation-delay: .3s; } .mt .mt-wave i:nth-child(5) { animation-delay: .4s; }
+.mt .mt-status { min-height: 1.4em; margin: 0; text-align: center; font-size: 1rem; color: var(--muted); }
+.mt[data-state='confirmed'] .mt-status { color: var(--good-text); font-weight: 600; }
+.mt .mt-row { margin: 6px 0 2px; }
+.mt .mt-right, .mt .mt-again { min-height: 60px; }
+.mt .mt-right .bi svg, .mt .mt-again .bi svg { width: 26px; height: 26px; }
+@media (prefers-reduced-motion: reduce) { .mt .mt-stop, .mt[data-state='listening'] .mt-wave i { animation: none; } }
+
+/* the grown-up setting (myturn/toggle.js) */
+.lis-box { text-align: left; margin: 4px 0 10px; }
+.lis-box progress { width: 100%; height: 14px; accent-color: var(--primary); }
+.lis-box .lis-msg { margin: 4px 0; font-size: .95rem; }
+.lis-box .lis-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+.lis-box .lis-row .btn { min-height: 48px; padding: 10px 20px; font-size: 1.05rem; }

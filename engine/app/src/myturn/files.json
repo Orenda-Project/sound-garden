@@ -1,0 +1,22 @@
+{
+ "cache": "sound-garden-whistle-v1",
+ "folder": "whistle/",
+ "note": "Source of truth for the listening files in public/whistle/. tools/check_whistle.py fails if a file differs from this list.",
+ "files": [
+  {
+   "name": "whistle.cact",
+   "size": 16919407,
+   "sha256": "b6e02f048568ac5d01a2042556c658061e699acbc0aa2a1439f52f3d461dffeb"
+  },
+  {
+   "name": "cactus.wasm",
+   "size": 1409412,
+   "sha256": "97e7cd983709da956bd9a9baf53ca452d4c82c78a128ca04ec5676310e554b39"
+  },
+  {
+   "name": "cactus.js",
+   "size": 62319,
+   "sha256": "5c86183d227d5a4a82f7cc80079fff3d85543841c7086a357953218a4a7f0912"
+  }
+ ]
+}

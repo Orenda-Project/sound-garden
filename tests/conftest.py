@@ -14,6 +14,7 @@ def build(out: pathlib.Path, build_id: str):
     env = dict(os.environ, SG_BUILD_ID=build_id)
     subprocess.run(['npx', 'vite', 'build', '--outDir', str(out), '--emptyOutDir'], cwd=ROOT, env=env, check=True, capture_output=True)
     shutil.rmtree(out / 'audio'); os.symlink(ROOT / 'public/audio', out / 'audio')
+    shutil.rmtree(out / 'whistle'); os.symlink(ROOT / 'public/whistle', out / 'whistle')   # the 18 MB listening files: linked, not copied
 
 
 @pytest.fixture(scope='session')
@@ -105,12 +106,17 @@ def site(builds):
 
 
 @pytest.fixture(scope='session')
-def browser():
+def pw():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
+        yield p
+
+
+@pytest.fixture(scope='session')
+def browser(pw):
+    b = pw.chromium.launch()
+    yield b
+    b.close()
 
 
 @pytest.fixture

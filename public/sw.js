@@ -9,6 +9,7 @@
 //  - the page shell is served from this build's own copy and never overwritten; JSON is shown from the copy and refreshed in the background.
 //  - only this site's own caches are ever deleted: names starting sound-garden-code-. Other sites share this origin; their caches are never touched.
 //  - the app can ask for the core clips (sounds, instructions) to be fetched ahead, a few MB, once
+//  - /whistle/ (the optional listening model) is not handled here at all: the page keeps those files in its own cache, sound-garden-whistle-v1 (not sg-v1, not sound-garden-code-*, so cleanup never touches it)
 const BUILD = '__SG_BUILD__';
 const MEDIA = 'sg-v1';
 const CODE_PREFIX = 'sound-garden-code-';
@@ -57,6 +58,7 @@ async function codeHit(url) {
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (u.pathname.includes('/whistle/')) return;   // the listening files (18 MB) are fetched and kept by the page itself, in sound-garden-whistle-v1, only after a grown-up turns listening on: never cached here
   const media = MEDIA_RE.test(u.pathname);
   if (media || ASSET_RE.test(u.pathname)) {
     e.respondWith((async () => {

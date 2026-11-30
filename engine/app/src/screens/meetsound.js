@@ -10,6 +10,7 @@ import { play, wait, mark, isFast } from '../audio.js';
 import { h, icon, btn, speaker, picture, hasPicture } from '../ui.js';
 import { g2p, audioIndex } from '../content.js';
 import { teacher } from '../teacher.js';
+import { listenOn } from '../myturn/flag.js';   // My turn with a microphone: off by default, loaded only when switched on
 import { hear } from './hear.js';
 import LINES from '../../../content/teacher_lines.json';
 import '../meetsound.css';
@@ -110,10 +111,13 @@ export async function meetSound(ctx, letter) {
         return true;
       };
       again.addEventListener('click', () => turn());
+      const row = h('div', { class: 'row' }, tick, again);
       s.append(h('h2', {}, 'Your turn'), h('div', { class: 'sm-big', 'aria-hidden': 'true' }, letter), wave, pill,
-        h('p', { class: 'prompt sm-sub' }, 'Say it out loud. No “uh” at the end.'), h('div', { class: 'row' }, tick, again),
+        h('p', { class: 'prompt sm-sub' }, 'Say it out loud. No “uh” at the end.'), row,
         cue ? h('div', { class: 'cue sm-cue' }, h('span', { class: 'sm-lips', html: LIPS }), h('span', {}, cue)) : null);
-      narrate = () => ctx.instruct('ui:yourTurn', { stim: turn, nudge: 'ui:idleSay' });
+      // switch on: the learner records, then hears the teacher's clip and their own voice (myturn/); the app still never judges a single sound
+      const mine = (await listenOn()) ? (await import('../myturn/index.js')).mountSound(ctx, s, { pid, pill, row, teach: pure }) : null;
+      narrate = () => ctx.instruct('ui:yourTurn', { stim: mine ? pure : turn, nudge: 'ui:idleSay' });
     } else {   // pick
       const cards = [{ g: letter, ok: true }, { g: foil, ok: false }].sort(() => Math.random() - .5);
       const row = h('div', { class: 'sm-pick', role: 'group', 'aria-label': 'Which letter makes the sound?' });
