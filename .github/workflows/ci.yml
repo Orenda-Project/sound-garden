@@ -9,9 +9,10 @@ jobs:
         with: { node-version: 20, cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      # engine_compat.py (imported by check_ph_keys.py) imports playwright at module level; these
-      # checks never launch a browser, so the Python package alone is enough (no chromium download).
-      - run: pip install playwright==1.62.0
+      # engine_compat.py (imported by check_ph_keys.py) imports playwright at module level. That check never launches a
+      # browser; check_offline.py and the service-worker tests do, so chromium is installed too.
+      - run: pip install playwright==1.62.0 pytest==9.0.3
+      - run: python3 -m playwright install --with-deps chromium
       - run: npm ci
       - run: npm run build
       - run: node tools/size_budget.mjs
@@ -20,3 +21,8 @@ jobs:
       - run: python3 tools/engine-compat/tools/check_ph_keys.py
       - run: python3 tools/engine-compat/tools/check_practice_links.py
       - run: npx vitest run
+      - run: python3 tools/facts.py --check
+      - run: test ! -d engine-overlay
+      - run: python3 tools/check_sw_stamp.py
+      - run: python3 tools/check_offline.py
+      - run: python3 -m pytest tests -v

@@ -4,6 +4,7 @@
 // the grown-ups sum closes, a guide topic goes to the guide list, everything else goes Home; on Home the Back button leaves to the landing page.
 import { ART } from './router.js';
 import { enable as appCssOn } from './appcss.js';
+import { screen as swScreen } from './swupdate.js';
 let booted = null, deepUsed = false;
 
 function parse(rest) {
@@ -36,7 +37,8 @@ export async function mount(root, rest) {
   if (!booted) {
     booted = true;
     so.app.onScreen = (el) => {
-      if (ART) return;                                  // artifact frame: the address never changes
+      if (ART) return;
+      swScreen(el.classList.contains('scene-home') || el.classList.contains('b-home'));   // Home: a waiting service worker may take over here                                  // artifact frame: the address never changes
       try { history.replaceState(history.state, '', urlFor(el)); } catch { /* file: or sandboxed frames */ }
     };
     // the engine's sitting keys look like L2.04:A:D; the lesson id is the URL part
