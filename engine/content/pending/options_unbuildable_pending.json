@@ -1,0 +1,718 @@
+{
+ "pudding": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "bushy": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "fully": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pushing": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pulling": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pushed": {
+  "lesson": "L3.15.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "love": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "glove": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "month": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "mother": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "brother": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "other": {
+  "lesson": "L3.15.2",
+  "reason": "no consonant onset"
+ },
+ "nothing": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cover": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "front": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "wonder": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "move": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "prove": {
+  "lesson": "L3.15.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "want": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "watch": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "swan": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "swap": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "wasp": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "squad": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "squash": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "squat": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "swam": {
+  "lesson": "L4.02.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "wamp": {
+  "lesson": "L4.02.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "swant": {
+  "lesson": "L4.02.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "squap": {
+  "lesson": "L4.02.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "wapt": {
+  "lesson": "L4.02.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "swad": {
+  "lesson": "L4.02.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "year": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "clear": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "beard": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "steer": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "fierce": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "nearly": {
+  "lesson": "L4.04.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "early": {
+  "lesson": "L4.04.1",
+  "reason": "no consonant onset"
+ },
+ "earn": {
+  "lesson": "L4.04.1",
+  "reason": "no consonant onset"
+ },
+ "spleer": {
+  "lesson": "L4.04.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "pure": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cure": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "purely": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cured": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "lured": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "tours": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "detour": {
+  "lesson": "L4.04.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "endure": {
+  "lesson": "L4.04.2",
+  "reason": "no consonant onset"
+ },
+ "gure": {
+  "lesson": "L4.04.2",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "wure": {
+  "lesson": "L4.04.2",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "obey": {
+  "lesson": "L4.08.1",
+  "reason": "no consonant onset"
+ },
+ "prey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "eight": {
+  "lesson": "L4.08.1",
+  "reason": "no consonant onset"
+ },
+ "honey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "donkey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "monkey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "hockey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "valley": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "chimney": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "kidney": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "jockey": {
+  "lesson": "L4.08.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "eighty": {
+  "lesson": "L4.08.1",
+  "reason": "no consonant onset"
+ },
+ "twey": {
+  "lesson": "L4.08.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "gleigh": {
+  "lesson": "L4.08.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "castle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "whistle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "hustle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "bustle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "thistle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "nestle": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "listen": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "glisten": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "fasten": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "often": {
+  "lesson": "L4.10.1",
+  "reason": "no consonant onset"
+ },
+ "soften": {
+  "lesson": "L4.10.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "out": {
+  "lesson": "L4.10.2",
+  "reason": "no consonant onset"
+ },
+ "loud": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cloud": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "group": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "you": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "country": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "couple": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "double": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "trouble": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "touchy": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "shoulder": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "boulder": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "round": {
+  "lesson": "L4.10.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "although": {
+  "lesson": "L4.10.3",
+  "reason": "no consonant onset"
+ },
+ "cough": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "thought": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "brought": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "ought": {
+  "lesson": "L4.10.3",
+  "reason": "no consonant onset"
+ },
+ "drought": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "trough": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "daughter": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "naughty": {
+  "lesson": "L4.10.3",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "measure": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pleasure": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "treasure": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "vision": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "division": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "leisure": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "fusion": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "version": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "beige": {
+  "lesson": "L4.11.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "about": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "ago": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "away": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "alone": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "asleep": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "banana": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "sofa": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "salad": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "lemon": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "melon": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pencil": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "button": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cotton": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "lesson": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "wagon": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "ribbon": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "robin": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "seven": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "open": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "problem": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "animal": {
+  "lesson": "L4.12.1",
+  "reason": "no consonant onset"
+ },
+ "pilot": {
+  "lesson": "L4.12.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "zemma": {
+  "lesson": "L4.12.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "pidon": {
+  "lesson": "L4.12.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "bunam": {
+  "lesson": "L4.12.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "kelab": {
+  "lesson": "L4.12.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "sabon": {
+  "lesson": "L4.12.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "fastest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "tallest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "smallest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "oldest": {
+  "lesson": "L4.13.1",
+  "reason": "no consonant onset"
+ },
+ "coldest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "kindest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "biggest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "hottest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "saddest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "thinnest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "nicest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "latest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "largest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "widest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "happiest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "funniest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "easiest": {
+  "lesson": "L4.13.1",
+  "reason": "no consonant onset"
+ },
+ "nest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "forest": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "taller": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "bigger": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "nicer": {
+  "lesson": "L4.13.1",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "stimpest": {
+  "lesson": "L4.13.1",
+  "reason": "no made-up 2x2 respelling"
+ },
+ "reddish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "greenish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "bluish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "pinkish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "selfish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "foolish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "sheepish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "bookish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "childish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "boyish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "snobbish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "finish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "punish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "polish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "vanish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "publish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "radish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "garnish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "furnish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "perish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "cherish": {
+  "lesson": "L4.13.2",
+  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
+ },
+ "stampish": {
+  "lesson": "L4.13.2",
+  "reason": "no made-up 2x2 respelling"
+ }
+}
