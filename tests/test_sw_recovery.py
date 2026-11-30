@@ -4,11 +4,9 @@ the boot watchdog in the entry code (src/swupdate.js, started by src/main.js) of
 nothing is reloaded under either window."""
 from conftest import open_app, cache_keys, wait_until, SwWatch, APP
 
-FAST_WATCHDOG = 'window.__sgWatchdogMs = 2500'   # the real value is 15 s
 
 
 def test_broken_build_is_replaced_without_closing_windows(ctx, site, builds):
-    ctx.add_init_script(FAST_WATCHDOG)
     site.root = builds['broken']
     watch = SwWatch(ctx)
     pg = ctx.new_page(); pg.goto(site.url + '?fast=1#/play')
@@ -22,7 +20,7 @@ def test_broken_build_is_replaced_without_closing_windows(ctx, site, builds):
     site.root = builds['b']                      # the fixed build, with its own fixed worker
     pg.evaluate('navigator.serviceWorker.getRegistration().then(r => r.update())')
     watch.wait(lambda w: w.has('installed'), 30, 'fixed build waiting')
-    wait_until(lambda: marker_gone(pg), 30, 'the watchdog took the fixed worker live (page reloaded)')   # one window, never closed
+    wait_until(lambda: marker_gone(pg), 45, 'the 15 s watchdog took the fixed worker live (page reloaded)')   # one window, never closed
     pg.wait_for_selector(APP, timeout=20000)
     wait_until(lambda: 'sound-garden-code-broken' not in cache_keys(pg) and 'sound-garden-code-b' in cache_keys(pg), 20, 'only the fixed build remains')
 

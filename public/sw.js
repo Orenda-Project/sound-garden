@@ -6,7 +6,7 @@
 //    is closed, or when a page asks for it (src/swupdate.js) at a moment it can reload straight after.
 //  - taking over deletes nothing. Old code is cleared only when a page that runs the new code says so ({type:'cleanup'}), and until then old hashed
 //    chunks are still served from the old caches, so a page that is still on old code keeps working.
-//  - pages and JSON: the copy is shown at once and refreshed in the background (the next load runs the new page). With no copy, the network.
+//  - the page shell is served from this build's own copy and never overwritten; JSON is shown from the copy and refreshed in the background.
 //  - only this site's own caches are ever deleted: names starting sound-garden-code-. Other sites share this origin; their caches are never touched.
 //  - the app can ask for the core clips (sounds, instructions) to be fetched ahead, a few MB, once
 const BUILD = '__SG_BUILD__';
@@ -39,6 +39,8 @@ self.addEventListener('install', (e) => {
 
 // cleanup, asked for by a page that runs the new code: drop older code caches (ours only), then take old code out of sg-v1 in batches of 50
 async function cleanup() {
+  // another window may still be running old code (a child who left Home during a takeover): leave its chunks alone while more than the asking window is open
+  if ((await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).length > 1) return;
   if (self.registration.waiting || self.registration.installing) return;   // a newer build is on its way: its cache must not be mistaken for an old one
   for (const k of await caches.keys()) if (k.startsWith(CODE_PREFIX) && k !== CODE) await caches.delete(k);
   const c = await caches.open(MEDIA), reqs = await c.keys();
@@ -67,11 +69,21 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
-  // pages, json, manifest: show the copy at once and refresh it in the background; with no copy, wait for the network
+  // The page shell (navigations, index.html): the copy made by this build's own install, at once, and never overwritten. A new shell arrives only with
+  // its own worker's all-or-nothing precache, so the page shown always has its chunks cached. (The build id changes whenever index.html does.)
+  const shell = r.mode === 'navigate' || /\/$|\.html$/.test(u.pathname);
+  if (shell) {
+    e.respondWith((async () => {
+      const c = await caches.open(CODE);
+      const home = u.pathname === new URL('./', self.registration.scope).pathname || u.pathname.endsWith('/index.html');   // the app's own page, any query
+      return (await c.match(r)) || (home && await c.match('./index.html')) || fetch(r.url).catch(() => Response.error());
+    })());
+    return;
+  }
+  // json, manifest: show the copy at once and refresh it in the background; with no copy, wait for the network
   let finished; e.waitUntil(new Promise((done) => { finished = done; }));
   e.respondWith((async () => {
-    const c = await caches.open(CODE);
-    const copy = (await c.match(r)) || (r.mode === 'navigate' ? await c.match('./index.html') : undefined);
+    const c = await caches.open(CODE), copy = await c.match(r);
     const net = fetch(r.url, { cache: 'no-cache' }).then(async (res) => { if (res.ok) await c.put(r, res.clone()); return res; });
     net.then(finished, finished);
     return copy || net.catch(() => Response.error());

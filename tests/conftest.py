@@ -40,21 +40,35 @@ def builds(tmp_path_factory):
     broken = base / 'broken'; shutil.copytree(a, broken, symlinks=True)
     man = json.load(open(broken / 'asset-manifest.json')); eng = broken / man['engine/app/src/main.js']['file']
     eng.write_text('throw new Error("broken build");\n' + eng.read_text())
-    # different content must mean a different hashed name, as in a real build: rename the chunk and every chunk that names it, until nothing else does
-    todo, renamed = [eng], {}
+    rehash(broken, eng, 'broken'); set_build_id(broken, 'a', 'broken')
+    # a new build whose entry chunk (and so every chunk that names it) has new hashed names, plus one new lazy file: a real "next deploy"
+    bnew = base / 'bnew'; shutil.copytree(b, bnew, symlinks=True)
+    man = json.load(open(bnew / 'asset-manifest.json')); entry = bnew / man['index.html']['file']
+    entry.write_text(entry.read_text() + '\n/* next deploy */')
+    (bnew / 'assets/zz-new-lazy.js').write_text('export default 2;')
+    man['zz-new-lazy'] = {'file': 'assets/zz-new-lazy.js', 'isDynamicEntry': True}; json.dump(man, open(bnew / 'asset-manifest.json', 'w'))
+    rehash(bnew, entry, 'bnew'); set_build_id(bnew, 'b', 'bnew')
+    return {'a': a, 'b': b, 'old': old, 'alazy': alazy, 'bmark': bmark, 'bextra': bextra, 'broken': broken, 'bnew': bnew}
+
+
+def rehash(dist, chunk, tag):
+    """Different content must mean a different hashed name, as in a real build: rename `chunk` and every chunk that names it, until nothing else does."""
+    todo, renamed = [chunk], {}
     while todo:
-        f = todo.pop(); new = f.name.replace('-', '-broken-', 1); renamed[f.name] = new; f.rename(f.with_name(new))
-        for g in (broken / 'assets').glob('*.js'):
+        f = todo.pop(); new = f.name.replace('-', f'-{tag}-', 1); renamed[f.name] = new; f.rename(f.with_name(new))
+        for g in (dist / 'assets').glob('*.js'):
             t = g.read_text()
             if f.name in t:
                 g.write_text(t.replace(f.name, new))
-                if g.name not in renamed and g.name != new and g not in todo and not g.name.startswith('main-broken') and 'broken-' not in g.name: todo.append(g)
-    for f in [broken / 'asset-manifest.json', broken / 'index.html']:
+                if g.name not in renamed and f'-{tag}-' not in g.name and g not in todo: todo.append(g)
+    for f in [dist / 'asset-manifest.json', dist / 'index.html']:
         t = f.read_text()
         for was, now in renamed.items(): t = t.replace(was, now)
         f.write_text(t)
-    sw = (broken / 'sw.js'); sw.write_text(sw.read_text().replace("const BUILD = 'a';", "const BUILD = 'broken';"))
-    return {'a': a, 'b': b, 'old': old, 'alazy': alazy, 'bmark': bmark, 'bextra': bextra, 'broken': broken}
+
+
+def set_build_id(dist, was, now):
+    sw = dist / 'sw.js'; sw.write_text(sw.read_text().replace(f"const BUILD = '{was}';", f"const BUILD = '{now}';"))
 
 
 class Site:
@@ -157,3 +171,8 @@ def close_all_and_take_over(ctx, site, watch):
     watch.wait(lambda w: not w.has('installed') and w.has('activated'), 30, 'the waiting worker to activate with every window closed')
     pg = ctx.new_page(); pg.goto(site.url + '?fast=1#/play')
     return pg
+
+
+def clear_http_cache(ctx, pg):
+    """Empty the browser's HTTP cache (a device a few minutes later: Pages sends max-age=600). Only the service worker caches are left."""
+    ctx.new_cdp_session(pg).send('Network.clearBrowserCache')

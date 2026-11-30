@@ -1,7 +1,7 @@
 """Fix 2: the child leaves Home while the takeover is in flight. The page then holds old code under the new worker. It must keep working (old lazy
 chunks still served), must not be reloaded in the middle of the lesson, and moves to the new code at the next Home."""
 import _onb
-from conftest import open_app, cache_keys, wait_until, SwWatch, APP
+from conftest import open_app, cache_keys, wait_until, SwWatch, APP, clear_http_cache
 
 
 def test_takeover_while_in_a_lesson_keeps_old_chunks_until_next_home(ctx, site, builds):
@@ -22,6 +22,7 @@ def test_takeover_while_in_a_lesson_keeps_old_chunks_until_next_home(ctx, site, 
 
     assert pg.evaluate('window.__marker') == 42, 'no reload in the middle of the lesson'
     assert pg.locator('.sitting').count() == 1
+    clear_http_cache(ctx, watch.page)            # so the answer can only come from the worker, not from the browser's own cache
     st = pg.evaluate("fetch('assets/zz-old-lazy.js').then(r => r.status)")
     assert st == 200, 'an old lazy chunk, gone from the server, is still served to the old page'
 

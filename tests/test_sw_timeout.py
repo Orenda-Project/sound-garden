@@ -2,7 +2,7 @@
 Dead link (requests accepted, never answered), slow-but-alive link (2.5 s), offline: #/play renders from the cache in well under a second.
 And a changed page reaches the device: one online visit refreshes the copy, the next load runs the new build."""
 import time
-from conftest import open_app, cache_keys, wait_until, APP
+from conftest import open_app, cache_keys, wait_until, APP, SwWatch, close_all_and_take_over
 
 
 def hung(path): return path.endswith('/') or path.endswith('.html') or path.endswith('.json') or path.endswith('.webmanifest')
@@ -42,11 +42,13 @@ def test_offline(ctx, site, builds):
     assert timed_render(ctx, site) < 1.0
 
 
-def test_a_changed_page_reaches_the_device_on_the_next_load(ctx, site, builds):
+def test_a_changed_page_reaches_the_device_with_its_worker(ctx, site, builds):
+    """The shell is never refreshed on its own: the new page arrives with its worker's precache (the build id changes with index.html)."""
+    watch = SwWatch(ctx)
     returning_child(ctx, site, builds)
     site.root = builds['bmark']                  # deploy: index.html now carries window.__build
-    q = ctx.new_page(); q.goto(site.url + '?fast=1#/play'); q.wait_for_selector(APP)   # this visit shows the copy and refreshes it
-    wait_until(lambda: q.evaluate("caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sound-garden-code-')).map(k => caches.open(k).then(c => c.matchAll()).then(rs => Promise.all(rs.map(r => r.url.endsWith('index.html') || r.url.includes('?fast=1') ? r.clone().text() : '')))))).then(x => JSON.stringify(x).includes('bmark'))"), 20, 'copy refreshed in the background')
-    q.close()
-    r = ctx.new_page(); r.goto(site.url + '?fast=1#/play'); r.wait_for_selector(APP)
-    assert r.evaluate('window.__build') == 'bmark', 'the next load runs the new page'
+    q = ctx.new_page(); q.goto(site.url + '?fast=1#/play'); q.wait_for_selector(APP)
+    assert q.evaluate('window.__build') is None, 'this visit still shows the copy made by the running build'
+    watch.wait(lambda w: w.has('installed'), 30, 'the new build installed')
+    r = close_all_and_take_over(ctx, site, watch); r.wait_for_selector(APP)
+    assert r.evaluate('window.__build') == 'bmark', 'after the takeover the next load runs the new page'

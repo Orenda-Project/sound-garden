@@ -57,5 +57,5 @@ export function boot(reg) {
   setTimeout(() => {                             // watchdog: the lesson app never showed a screen
     if (shown) return;
     safe = true; reg?.update().catch(() => {}); offer();
-  }, window.__sgWatchdogMs || 15000);
+  }, 15000);
 }
