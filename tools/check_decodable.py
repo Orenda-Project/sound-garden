@@ -13,6 +13,7 @@ for f in sorted(glob.glob(str(C / 'levels/L*.json'))):
     lessons += b['lessons']
 lessons.sort(key=lambda l: [int(x) for x in l['id'][1:].split('.')])
 bad, taught, checked = [], set(), 0
+OWN = {'L1.10': ['ff', 'll', 'ss', 'zz']}   # the FLOSS lesson teaches its doubled letters itself, so they count although z is only met as a letter in L1.12
 def ok_cluster(x, seen):
     """A double ('ll', 'ff', 'zz') or a two-consonant cluster ('nt') is just its letters, taught earlier; digraphs and longer ('wr', 'ough', 'ion') are not."""
     return len(x) == 2 and all(c in seen for c in x) and (x[0] == x[1] or not any(c in 'aeiou' for c in x) and x not in ('wr', 'kn', 'gn', 'ph', 'wh', 'sh', 'ch', 'th', 'ck', 'ng', 'qu'))
@@ -32,6 +33,16 @@ for l in lessons:
             if g is None or kind in ('heart', 'syllable'): continue
             miss = [x for x in g if x not in seen and not ok_cluster(x, seen)]
             if miss: bad.append(f"{l['id']}:{s['id']} word '{w}' uses untaught {miss}")
+    if not sit:   # lessons without sittings (L1.01, L1.10, L1.13, L1.14): check their word lists against what earlier lessons taught plus what this lesson itself teaches
+        c = l.get('check') or {}
+        words = list((l.get('blendList') or {}).get('real', [])) + list((l.get('blendList') or {}).get('pseudo', [])) + list(c.get('real', [])) + list(c.get('pseudo', [])) + list(c.get('dictation', []))
+        for comp in c.get('components', []): words += comp.get('items', []) if comp.get('kind') in ('real', 'pseudo') else []
+        seen = set(taught) | set(OWN.get(l['id'], []))
+        for w in dict.fromkeys(words):
+            g, kind = graphemes(w); checked += 1
+            if g is None or kind in ('heart', 'syllable'): continue
+            miss = [x for x in g if x not in seen and not ok_cluster(x, seen)]
+            if miss: bad.append(f"{l['id']}:lists word '{w}' uses untaught {miss}")
     for s in sit: taught |= set(s.get('new') or [])
     taught |= set(l.get('newToday') if isinstance(l.get('newToday'), list) else [])
 KNOWN = pathlib.Path(__file__).resolve().parent.parent / 'plan/decodable-known.txt'   # misses inherited from the engine's content, reviewed once; new ones fail
