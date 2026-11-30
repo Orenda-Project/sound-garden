@@ -4,7 +4,9 @@ import './sprig/sprig.css';
 import { route, ART } from './router.js';
 import { pressable } from './motion/engine.js';
 import { boot as swBoot } from './swupdate.js';
+import { install } from './install.js';
 pressable();
+install();   // listen for beforeinstallprompt from the first moment: the event can fire before a page that shows the button is mounted
 window.__sg = window.__sg || { tapAt: null };
 window.addEventListener('hashchange', route);
 route();

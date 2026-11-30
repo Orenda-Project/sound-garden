@@ -1,5 +1,5 @@
 /* Sound Garden skin over the engine's stylesheets (loaded last). Palette = Sound Garden research/02-colour.md: leaf green hero on cream,
-   sky band, right = teal, wrong = brown-orange (never red), muted inside a lesson, saturated outside. */
+   sky band, right = teal, wrong = calm slate grey, --miss (never red, never orange), muted inside a lesson, saturated outside. */
 :root, .track-A {
   --paper: #FBF6EA; --sheet: #FFFDF6; --card: #FFFFFF; --card-soft: #F3EEDC;
   --line: #8A8372; --rule: #E6DCC2;
@@ -10,6 +10,8 @@
   --good: #1F9E8F; --good-hi: #3CC0B0; --good-edge: #0F766E; --good-tint: #DDF1EE; --good-text: #0F766E;
   --oops: #A84A07; --oops-tint: #FBE9D6; --oops-text: #8F3F05;
   --sky: #8ED2F5;
+  /* the ONE colour for a wrong pick: calm slate grey, never red or orange; every .wrong / .miss rule reads these (contrast: text on tint 9:1, edge on white 4.8:1) */
+  --miss: #6B7280; --miss-tint: #EEF0F2; --miss-text: #374151; --miss-edge: #4B5563; --bad: var(--miss);
 }
 .track-B {
   --paper: #F4F6EE; --sheet: #FFFFFF; --card: #FFFFFF; --card-soft: #EAEFE0;
