@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound Garden's first run starts with a seed hatch (engine-overlay/hatch.js): the Play button appears after a tap on the seed. This re-applies the drivers' matching tap (idempotent)."""
+"""Sound Garden's first run starts with a seed hatch (engine/app/src/hatch.js): the Play button appears after a tap on the seed. This re-applies the drivers' matching tap (idempotent)."""
 import pathlib
 T = pathlib.Path(__file__).resolve().parent / 'tools'
 TAP = '''    try:

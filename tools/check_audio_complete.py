@@ -75,7 +75,7 @@ def collect():
             for n, _ in enumerate(ps.get('paragraphs') or []): add(f'ss:{i}:text:{j}:{n}')
             for n, _ in enumerate(ps.get('questions') or []): add(f'ss:{i}:text:{j}:q{n}')
     lit = re.compile(r"""['"`]((?:ui|ph|w|name|ipa|syl|lt|q|t2|rule|ex|exw|read):[A-Za-z0-9_.\-]+)['"`]""")
-    for f in list((ROOT / 'engine/app/src').rglob('*.js')) + list((ROOT / 'src').rglob('*.js')) + list((ROOT / 'engine-overlay').glob('*.js')):
+    for f in list((ROOT / 'engine/app/src').rglob('*.js')) + list((ROOT / 'src').rglob('*.js')):
         for k in lit.findall(f.read_text()): keys['src-literal'].add(k)
     return keys
 

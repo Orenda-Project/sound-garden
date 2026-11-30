@@ -54,12 +54,12 @@ Frame strips (time runs left to right): [hero](shots/site/final/hero-strip.png) 
 `src/motion/engine.js` is a tiny spring-physics core (one value, one target, a stiffness and a damping) with one `requestAnimationFrame` loop that sleeps when nothing moves.
 Everything is built on it: `popIn` and `stagger` (cards rise and settle 85 ms apart), `countTo` (numbers spring to their value), `bump`, press-squash springs on every button,
 canvas confetti, a toast. `src/sprig/sprig.js` is Sprig: breathing, random blinks, eye glances, a poke that squashes and sends hearts, moods (idle, happy, cheer, sleepy, thinking,
-oops, listening, speaking, surprise), hops with a shadow that answers them, stars, hearts, petals, drops and zzz. `engine-overlay/fx.js` and `engine-overlay/hatch.js` carry it into the app.
+oops, listening, speaking, surprise), hops with a shadow that answers them, stars, hearts, petals, drops and zzz. `engine/app/src/fx.js` and `engine/app/src/hatch.js` carry it into the app.
 Only transforms and opacity move; big art is static and the swaying parts are tiny separate elements, so the compositor does the work.
 
 ## What is in it
 
-* Levels 1-7 (108 lessons), 43 isolated sounds in a teacher's voice (long or repeated, played once) with the 5-step meet-a-sound flow, 7,925 voiced clips (about 78 MB, one request per clip, cached as played).
+* Levels 1-7 (108 lessons), 43 isolated sounds in a teacher's voice (long or repeated, played once) with the 5-step meet-a-sound flow, 7,909 voiced clips (about 62 MB, one request per clip, cached as played).
 * Teaching flow: sound, blend, words, sentences. A failed check is not a pass: the lesson is taught again first.
 * Track A (a child, with Sprig) and Track B (a grown-up learner, calm, no mascot).
 * Sound it out (build a word, split it into sounds, say it), a Practice area (hear and trace sounds, replay words), helper mode.
@@ -75,7 +75,7 @@ The set is produced in the sibling Sound Out project (a separate, private reposi
 
 ## How it is built
 
-`engine/` holds the course engine and content (lessons, audio index, word lists). `engine-overlay/` replaces a few files with the garden look: Sprig, the garden Home, boot code and skin. `tools/` has the build, audio, practice-sheet and verification scripts.
+`engine/` holds the course engine and content (lessons, audio index, word lists). The garden look (Sprig, the garden Home, boot code and skin) lives in `engine/app/src/` and is edited there. `tools/` has the build, audio, practice-sheet and verification scripts.
 `src/` is the Sound Garden shell: router, landing page, teacher page, Sprig rig, art. See `plan/` for the plans and the critic results.
 
 ```
@@ -95,7 +95,7 @@ python3 tools/motion_strip.py OUT && python3 tools/hatch_strip.py OUT && python3
 ## Deploy
 
 `npm run build` writes a static site to `dist/`. It uses relative URLs and hash routes (`#/play`, `#/teach`), so it works at any path and needs no server rewrites.
-`dist/` is about 105 MB because it carries the 7,925 voice clips (78 MB) and the printable PDFs; the home page itself loads about 97 KB before any audio.
+`dist/` is about 105 MB because it carries the 7,909 voice clips (62 MB) and the printable PDFs; the home page itself loads about 97 KB before any audio.
 
 * **GitHub Pages**: push to `master`; `.github/workflows/pages.yml` builds and uploads `dist/`. In the repository settings choose Pages, source "GitHub Actions".
   (Without the workflow: `npm run build`, then publish the `dist/` folder with any Pages action or the `gh-pages` branch.)

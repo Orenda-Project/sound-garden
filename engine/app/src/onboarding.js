@@ -40,7 +40,7 @@ export async function onboarding(app) {
   // test hook for the drivers that are about the lessons, not about onboarding (shoot_buddy, shoot_pictures, drive_levels ...): a profile and straight into the first sitting
   so.demoDone = async track => { const p = { id: 'demo' + Date.now().toString(36), track, createdAt: Date.now(), name: 'Demo' }; await db.put('profiles', p); await db.setting('active', p.id); await app.start(p); finish(app, p, {}); return true; };   // review shots: the first celebration at real speed
   so.quickStart = async track => { const all = await db.all('profiles'); const p = { id: 'p' + Date.now().toString(36), track, createdAt: Date.now(), name: `${track === 'A' ? 'Child' : 'Grown-up'} ${all.filter(x => x.track === track).length + 1}` }; await db.put('profiles', p); await db.setting('active', p.id); so.homeVisited = true; app.firstSitting(p); return true; };   // not awaited: a sitting runs until it ends and page.evaluate would wait for it
-  if (fresh) await hatchSplash(app);   // Sound Garden: the seed hatch (engine-overlay/hatch.js)
+  if (fresh) await hatchSplash(app);   // Sound Garden: the seed hatch (engine/app/src/hatch.js)
   return who(app, profiles);
 }
 

@@ -14,7 +14,9 @@ try:
         pg.goto(base + '?fast=1#/play'); pg.wait_for_selector('.splash-play, .whocard', timeout=20000)
         pg.evaluate('navigator.serviceWorker.ready.then(() => 1)'); time.sleep(6)   # let the core clips prefetch
         n = pg.evaluate("caches.open('sg-v1').then(c => c.keys()).then(k => k.filter(r => r.url.includes('/audio/')).length)")
-        print('audio clips cached:', n); ok &= n > 200
+        print('audio clips cached (sg-v1):', n); ok &= n > 200
+        code = pg.evaluate("caches.keys().then(async ks => { const k = ks.filter(x => x.startsWith('sound-garden-code-')); const c = k.length ? await (await caches.open(k[0])).keys() : []; return [k.length, c.filter(r => r.url.includes('/assets/')).length]; })")
+        print('code caches, code files in the first one:', code); ok &= code[0] == 1 and code[1] > 10
         ctx.set_offline(True)
         for hsh, sel in [('', '.landing'), ('#/play', '.splash-play, .whocard'), ('#/teach', '.teachpage')]:
             q = ctx.new_page(); q.goto(base + '?fast=1' + hsh)   # a fresh page per route, network cut: everything must come from the service worker cache
