@@ -93,6 +93,7 @@ Three version names: database `VERSION` (2), `eventSchema` (1), `skillSchema` (1
 | `tools/check_db_version.py` (new), `.github/workflows/ci.yml` | the version never goes down: compare with `origin/master`; CI fetches the ref and uses `--require`. |
 | `tools/events_audit.py`, `tools/engine-compat/tools/drive.py` | the 1:1 marks-to-events audit; `drive.py` runs it at the end of every walk. |
 | `tools/make_db_v1_fixture.py`, `tests/fixtures/db-v1-live.json`, `tests/play.py` | capture and replay of a real version-1 database. |
+| nine driver/helper scripts (`tools/sg_lib.py`, `make_gifs.py`, `engine-compat/tools/drive*.py`, `check_nav.py`, `check_failed_check.py`) | they opened the database as `indexedDB.open('sound-garden', 1)`, which now throws `VersionError` on a version-2 database; they now open it without a version. (`make_gifs.py` line 34 seeds a fresh version-1 database on purpose and is left.) |
 
 ## 5. Storage
 
