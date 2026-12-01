@@ -40,8 +40,12 @@ function workerMain() {
 export const WORKER_SRC = '(' + workerMain.toString() + ')()';
 
 export const limits = (search = globalThis.location ? location.search : '') => {
-  const q = new URLSearchParams(search), n = k => (q.has(k) && Number(q.get(k)) > 0 ? Number(q.get(k)) : null);
-  return { init: n('listeninit') || 20000, run: n('listenlimit') || 6000 };   // ms; the query flags let tests make a device "slow"
+  const lim = { init: 20000, run: 6000 };   // ms
+  if (import.meta.env.DEV || import.meta.env.VITE_SG_TEST === '1') {   // test builds only: the page flags make a device "slow"
+    const q = new URLSearchParams(search), n = k => (q.has(k) && Number(q.get(k)) > 0 ? Number(q.get(k)) : null);
+    lim.init = n('listeninit') || lim.init; lim.run = n('listenlimit') || lim.run;
+  }
+  return lim;
 };
 
 const S = { worker: null, ready: null, strikes: 0, fails: 0, off: false, seq: 0, pending: new Map(), idle: null, initMs: null };

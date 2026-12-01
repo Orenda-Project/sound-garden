@@ -192,8 +192,11 @@ def test_word_not_confirmed_never_says_wrong(make):
     say(pg, 1.2)                                                       # the fake file has played out: silence now
     wait_until(lambda: len(app.trace('heard')) == 2, 30, 'second answer')
     pg.wait_for_selector('.mt[data-state=choose]')
-    assert app.trace('heard')[1]['result'] in ('nothing', 'other')
-    assert pg.locator('.mt-again').is_hidden() and pg.locator('.mt-right').is_visible(), 'only one more try'
+    second = app.trace('heard')[1]['result']                           # the fake device may replay the file or stay silent
+    assert second in ('nothing', 'other')
+    assert pg.locator('.mt-right').is_visible()
+    if second == 'nothing': assert pg.locator('.mt-again').is_visible()    # "I didn't hear you": the try is not used up
+    else: assert pg.locator('.mt-again').is_hidden(), 'only one more try'
     pg.click('.mt-right')
     assert app.wait_step('end')['outcome'] == 'self'
     pg.wait_for_selector('.options')

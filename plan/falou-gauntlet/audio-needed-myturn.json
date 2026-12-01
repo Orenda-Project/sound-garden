@@ -1,0 +1,33 @@
+{
+ "note": "Lines the My turn microphone screens need and that have no voice clip yet. No audio was generated. Until a clip exists the control keeps its icon and has no data-say. Existing clips in use: ui:yourTurn (mic button), ui:saidIt (I said it right), ui:tryAgain (Again / Try again).",
+ "lines": {
+  "myturnDone": {
+   "text": "Done",
+   "used_by": "Done button (stops the take)"
+  },
+  "myturnListening": {
+   "text": "Listening. Tap Done when you have said it.",
+   "used_by": "status while recording"
+  },
+  "myturnConfirmed": {
+   "text": "I heard you.",
+   "used_by": "status when the word is heard"
+  },
+  "myturnNoHear": {
+   "text": "I didn't hear you. Try again, or tap I said it right.",
+   "used_by": "status after a very quiet or empty take"
+  },
+  "myturnChoose": {
+   "text": "Did you say it right?",
+   "used_by": "status when the listener is not used"
+  },
+  "myturnTryOrSay": {
+   "text": "Try again, or tap I said it right.",
+   "used_by": "status after the sounds were said again"
+  },
+  "myturnNoMic": {
+   "text": "That is fine. Say it out loud, then tap.",
+   "used_by": "status when the microphone cannot be used"
+  }
+ }
+}

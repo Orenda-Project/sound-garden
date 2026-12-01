@@ -47,7 +47,8 @@ cache = files['cache']
 if not cache.startswith('sound-garden-') or cache == 'sg-v1' or cache.startswith('sound-garden-code-'): bad.append(f'cache name {cache!r} breaks the naming rules in public/sw.js')
 
 sw = (R / 'public/sw.js').read_text()
-if "includes('/whistle/')" not in sw: bad.append('public/sw.js does not leave /whistle/ alone')
+if "startsWith(new URL('whistle/', self.registration.scope).pathname)" not in sw: bad.append("public/sw.js does not leave its own whistle/ folder (the scope's) alone")
+if "includes('/whistle/')" in sw: bad.append('public/sw.js matches any path containing /whistle/')
 if "'sg-v1'" in (src / 'model.js').read_text(): bad.append('model.js names sg-v1')
 
 flag = (src / 'flag.js').read_text()

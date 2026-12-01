@@ -58,7 +58,7 @@ async function codeHit(url) {
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (u.pathname.includes('/whistle/')) return;   // the listening files (18 MB) are fetched and kept by the page itself, in sound-garden-whistle-v1, only after a grown-up turns listening on: never cached here
+  if (u.pathname.startsWith(new URL('whistle/', self.registration.scope).pathname)) return;   // the listening files (18 MB) are fetched and kept by the page itself, in sound-garden-whistle-v1, only after a grown-up turns listening on: never cached here
   const media = MEDIA_RE.test(u.pathname);
   if (media || ASSET_RE.test(u.pathname)) {
     e.respondWith((async () => {

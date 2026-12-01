@@ -30,12 +30,12 @@ export function turn(opts) {
   const { kind, track, word } = opts;
   const machine = kind === 'word' && !!word && opts.machine !== false;
   const label = track === 'A' ? 'My turn' : kind === 'word' ? 'Tap and say the word' : 'Tap and say it';
-  const mic = btn(label, 'mic', { class: 'btn primary myturn mt-mic', type: 'button', 'aria-label': label });
-  const stopBtn = btn('Done', 'check', { class: 'btn primary mt-stop', type: 'button', hidden: true, 'aria-label': 'I finished saying it' });
+  const mic = btn(label, 'mic', { class: 'btn primary myturn mt-mic', type: 'button', 'aria-label': label, say: 'ui:yourTurn' });   // hold to hear: "Now you try."
+  const stopBtn = btn('Done', 'check', { class: 'btn primary mt-stop', type: 'button', hidden: true, 'aria-label': 'I finished saying it' });   // "Done" has no clip yet (plan/falou-gauntlet/audio-needed-myturn.json): the icon carries it until then
   const status = h('p', { class: 'mt-status', role: 'status', 'aria-live': 'polite' });
   const wave = h('div', { class: 'sm-wave mt-wave', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i'));
-  const right = btn('I said it right', 'check', { class: 'btn primary mt-right', type: 'button', hidden: true });
-  const again = btn('Again', 'play', { class: 'btn ghost mt-again', type: 'button', hidden: true });
+  const right = btn('I said it right', 'check', { class: 'btn primary mt-right', type: 'button', hidden: true, say: 'ui:saidIt' });
+  const again = btn('Again', 'play', { class: 'btn ghost mt-again', type: 'button', hidden: true, say: 'ui:tryAgain' });
   const el = h('div', { class: 'mt', 'data-kind': kind, 'data-state': 'ready' }, wave, mic, stopBtn, status, h('div', { class: 'row mt-row' }, right, again));
 
   // the learner left the screen (Next, the close button): let the microphone go and drop the take
@@ -103,8 +103,14 @@ export function turn(opts) {
       await opts.confirm();
       return close({ outcome: 'confirmed', heard: r });
     }
+    if (r.heard === 'nothing') {
+      // too quiet, or no words: "I didn't hear you", not a correction. No repair, and it does not use up the second try
+      set('choose', "I didn't hear you. Try again, or tap I said it right."); show(again, right);
+      again.querySelector('.bl').textContent = 'Try again';
+      return mark('my-turn', { step: 'choose', kind, word, tries, quiet: true });
+    }
     tries++;
-    if (r.heard === 'other' || r.heard === 'nothing') {
+    if (r.heard === 'other') {
       // no red, no "wrong": the word again, sound by sound
       set('repair', 'Listen to the sounds.'); await opts.repair();
       set('choose', tries < TRIES ? 'Try again, or tap I said it right.' : 'Tap I said it right.');
@@ -125,8 +131,10 @@ export function turn(opts) {
       if (!usable(pcm)) return { heard: 'nothing', why: 'quiet' };
       if (!(await model.installed())) return { heard: 'skipped', why: 'nomodel' };
       const r = await listen.transcribe(pcm);
-      const forced = new URLSearchParams(location.search).get('listenhear');   // test hook: ?listenhear=<word> replaces what the model heard (the model still runs)
-      if (forced) r.text = forced;
+      if (import.meta.env.DEV || import.meta.env.VITE_SG_TEST === '1') {   // test builds only: ?listenhear=<word> replaces what the model heard (the model still runs)
+        const forced = new URLSearchParams(location.search).get('listenhear');
+        if (forced) r.text = forced;
+      }
       return { heard: judgeHeard(r, word), text: r.text, ms: r.ms };
     } catch (e) { return { heard: 'skipped', why: e && e.slow ? 'slow' : 'error' }; }
   }

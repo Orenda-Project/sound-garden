@@ -83,13 +83,24 @@ export async function start({ maxMs = 5000 } = {}) {
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
   catch (e) { const err = new Error('mic'); err.reason = reasonOf(e); throw err; }
   try {
-    if (audioCtx(globalThis)) return await startSamples(stream, maxMs);
+    if (audioCtx(globalThis)) return guard(await startSamples(stream, maxMs));
   } catch { /* this browser cannot hand over samples: try the recorder */ }
   if (typeof MediaRecorder !== 'undefined') {
-    try { return startRecorder(stream, maxMs); } catch { /* fall through */ }
+    try { return guard(startRecorder(stream, maxMs)); } catch { /* fall through */ }
   }
   stream.getTracks().forEach(t => t.stop());
   const err = new Error('recorder'); err.reason = 'error'; throw err;
+}
+
+// a hidden tab or a leaving page must not keep listening: stop at once (the take so far ends the turn and the microphone is released)
+function guard(ctl) {
+  const off = () => { document.removeEventListener('visibilitychange', onHide); removeEventListener('pagehide', onGone); };
+  const onHide = () => { if (document.hidden) ctl.stop(); };
+  const onGone = () => ctl.stop();
+  document.addEventListener('visibilitychange', onHide); addEventListener('pagehide', onGone);
+  const stop = ctl.stop, cancel = ctl.cancel;
+  ctl.done.then(off, off);
+  return { done: ctl.done, stop() { off(); return stop(); }, cancel() { off(); cancel(); } };
 }
 
 async function startSamples(stream, maxMs) {
