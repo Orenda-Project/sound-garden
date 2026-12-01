@@ -65,12 +65,12 @@ export async function mastery(ctx) {
     for (const it of shuffle(runnable(c))) {
       if (judged) await teacher.nextItem();
       let r;
-      if (c.id === 'letters') r = await letterSound(ctx, it);
+      if (c.id === 'letters') { r = await letterSound(ctx, it); ctx.log(`mletter:${it}`, 'letter', r); }
       else if (c.id === 'real' || c.id === 'pseudo') { ctx.step = `m-${c.id}`; r = await gate(ctx, it, c.id); await ctx.record(it, c.id, r); }
-      else if (c.id === 'heart') r = await heartWord(ctx, it);
-      else if (c.id === 'context') r = await heartWord(ctx, it[0], it[1]);
+      else if (c.id === 'heart') { r = await heartWord(ctx, it); ctx.log(`heart:${key(it)}`, 'heart', r); }
+      else if (c.id === 'context') { r = await heartWord(ctx, it[0], it[1]); ctx.log(`context:${it[0]}`, 'heart', r); }
       else if (c.id === 'dictation') { ctx.step = 'm-dictation'; r = await spellWord(ctx, it, ctx.known()); }
-      else if (c.id === 'bdpq') { ctx.step = 'm-bdpq'; r = it[1] === 'read' ? await gate(ctx, it[0], 'real') : await spellWord(ctx, it[0], ctx.known()); }
+      else if (c.id === 'bdpq') { ctx.step = 'm-bdpq'; if (it[1] === 'read') { r = await gate(ctx, it[0], 'real'); ctx.log(it[0], 'real', r); } else r = await spellWord(ctx, it[0], ctx.known()); }
       judged++; if (r.judged && r.correct) correct++;          // a timeout counts as a miss in the check
     }
     // a component's bar scales if an item could not run (never expected; drive.py fails the build if it happens)

@@ -53,7 +53,7 @@ export async function blendOne(ctx, item, { model = false } = {}) {
     mark('helper-ask', { word: item.w });
     const ok = await new Promise(r => { yes.addEventListener('click', () => r(true), { once: true }); no.addEventListener('click', () => r(false), { once: true }); });
     row.remove(); mark('helper-judged', { word: item.w, correct: ok });
-    if (item.kind !== 'syllable') await ctx.record(`say:${item.w}`, 'say', { judged: true, correct: ok, mode: 'helper' });
+    if (item.kind !== 'syllable') await ctx.record(`say:${item.w}`, 'say', { judged: true, correct: ok, mode: 'helper', picks: [{ n: 1, ok, at: Date.now() }] });
     if (ok) await teacher.ack('sound'); else await sayItOutAgain(spans, e);
   } else await teacher.ack('sound');   // a self-report cannot be checked: acknowledge it, then the tap gate checks for real
   if (item.kind === 'syllable') return { judged: false };

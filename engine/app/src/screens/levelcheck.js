@@ -29,7 +29,7 @@ export async function selfCheck(ctx, w, kind) {
   const ok = await picked;
   if (!ctx.test) await (ok ? teacher.right({ kind: 'read' }) : teacher.say('ui:gateReview')); else if (!ok) teacher.miss();
   mark('selfcheck-answer', { word: w, correct: ok });
-  return { judged: true, correct: ok, selfReport: true };
+  return { judged: true, correct: ok, selfReport: true, picks: [{ n: 1, ok, at: Date.now() }] };
 }
 
 async function runItem(ctx, it) {
