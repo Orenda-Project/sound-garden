@@ -2,6 +2,7 @@
 import { h, btn } from './ui.js';
 import * as db from './db.js';
 import { calmSetting, setCalm } from './motion.js';
+import { listenSetting } from './myturn/toggle.js';   // the My turn microphone switch (off by default)
 
 const ROWS = [
   ['A learner profile: an automatic label such as "Child 1" or "Grown-up 1", and the track chosen (child or grown-up)', 'So progress stays separate when more than one person uses a phone'],
@@ -35,6 +36,8 @@ function calmToggle() {
 }
 
 export function privacyScreen(app) {
+  const NOT_DO = 'It does not use the internet, show ads, record or listen to anyone, or ask for the microphone, camera, location, contacts or files. Deleting the app deletes everything.';
+  const notDo = h('p', { class: 'priv-notdo' }, NOT_DO);   // listening (off by default) rewrites this line while it is on: see myturn/toggle.js
   const s = h('div', { class: 'privacy track-B' },
     h('header', { class: 'hdr' }, btn('All topics', 'arrow', { class: 'btn ghost small gd-back', onclick: () => app.grownups() })),
     h('h1', {}, 'Privacy'),
@@ -43,6 +46,7 @@ export function privacyScreen(app) {
     h('p', { class: 'muted small left' }, 'For a grown-up learner the reading check waits 40 seconds for each answer (a child never sees a countdown). Tick this to take away the countdown. Without it, the learner can also tap More time.'),
     helperToggle(),
     h('p', { class: 'muted small left' }, 'Sit with the learner. After they sound a word out and say it, you tap Said it right or Not yet. Those taps count towards the check. Without this, results come from tapping only, and the app says so.'),
+    ...listenSetting(notDo, NOT_DO),
     calmToggle(),
     h('p', { class: 'muted small left' }, 'Tick this to stop the bouncing, sparkles, confetti, sliding screens and Sprig\'s breathing. Colours and sounds stay. It is also on when the phone is set to reduce motion.'),
     h('h2', { class: 'left' }, 'The short version'),
@@ -51,7 +55,7 @@ export function privacyScreen(app) {
     h('table', { class: 'mastery' }, ...ROWS.map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', { class: 'muted' }, b)))),
     h('p', {}, 'The app never asks for a real name, an email, an age or a birthday. Words typed in a writing exercise are compared on screen and not saved.'),
     h('h2', { class: 'left' }, 'What the app does not do'),
-    h('p', {}, 'It does not use the internet, show ads, record or listen to anyone, or ask for the microphone, camera, location, contacts or files. Deleting the app deletes everything.'),
+    notDo,
     h('p', { class: 'muted small left' }, 'This page is the whole privacy policy.'));
   app.mount(s);
   return s;

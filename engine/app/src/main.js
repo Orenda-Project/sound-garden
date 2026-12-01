@@ -43,6 +43,7 @@ const app = {
   async start(p) { profile = p; teacher.track(p.track); },
   async boot() {
     await initMotion();
+    (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => import('./weakness.js').then(w => w.init()).catch(() => {}));   // once after an upgrade (or a change of the skill rules): build the skill records from progress and events
     const id = await db.setting('active');
     profile = id ? await db.get('profiles', id) : null;
     if (!profile) { buddy.setTrack(null); return onboarding(app); }

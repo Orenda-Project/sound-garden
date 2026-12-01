@@ -3,6 +3,7 @@ import { h, icon, btn } from '../../ui.js';
 import { teacher } from '../../teacher.js';
 import { stop, mark } from '../../audio.js';
 import * as db from '../../db.js';
+import { localDay } from '../../localday.js';
 import { loadSession, SESSIONS } from './data.js';
 import { warm } from './warm.js';
 import { word } from './word.js';
@@ -64,7 +65,7 @@ export async function runPractice(app, id, { only } = {}) {
   if (profile) {
     const prog = await db.progress(profile.id);
     prog.practice = { ...(prog.practice || {}), [id]: { done: true, at: Date.now(), check: result } };
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDay();
     prog.days = [...new Set([...(prog.days || []), today])];
     await db.saveProgress(prog);
   }

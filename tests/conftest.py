@@ -10,10 +10,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools/engine-compat/tools'))   # engine_compat (goto -> #/play) and _onb (walk the first run to Home)
 
 
-def build(out: pathlib.Path, build_id: str):
+def build(out: pathlib.Path, build_id: str, test_hooks: bool = True):
+    """test_hooks=True is a TEST build: the ?listen / ?listenhear / ?listenlimit / ?listeninit page flags work. False is what ships (myturn/flag.js)."""
     env = dict(os.environ, SG_BUILD_ID=build_id)
+    if test_hooks: env['VITE_SG_TEST'] = '1'
+    else: env.pop('VITE_SG_TEST', None)
     subprocess.run(['npx', 'vite', 'build', '--outDir', str(out), '--emptyOutDir'], cwd=ROOT, env=env, check=True, capture_output=True)
     shutil.rmtree(out / 'audio'); os.symlink(ROOT / 'public/audio', out / 'audio')
+    shutil.rmtree(out / 'whistle'); os.symlink(ROOT / 'public/whistle', out / 'whistle')   # the 18 MB listening files: linked, not copied
+
+
+@pytest.fixture(scope='session')
+def prodbuild(tmp_path_factory):
+    """A build exactly as the live site gets it: no test hooks."""
+    out = tmp_path_factory.mktemp('prod') / 'dist'
+    build(out, 'prod', test_hooks=False)
+    return out
 
 
 @pytest.fixture(scope='session')
@@ -105,12 +117,17 @@ def site(builds):
 
 
 @pytest.fixture(scope='session')
-def browser():
+def pw():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
+        yield p
+
+
+@pytest.fixture(scope='session')
+def browser(pw):
+    b = pw.chromium.launch()
+    yield b
+    b.close()
 
 
 @pytest.fixture

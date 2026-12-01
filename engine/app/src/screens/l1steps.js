@@ -26,6 +26,7 @@ export const choose = (stage, cards, opts) => choice(stage, cards, opts).start()
 export function choice(stage, cards, { test = false, autoplay = true, cls = 'two', model = null, carrier = null } = {}) {
   const row = h('div', { class: `options l1-opts ${cls}` });
   let first = null, tries = 0, resolve; const done = new Promise(r => { resolve = r; });
+  const picks = []; let tReady = null;   // weakness record: every tap with its card position and time, handed back in start()'s result
   const els = cards.map((c, i) => {
     const el = h('div', { class: 'opt', 'data-ok': c.ok ? '1' : null, 'data-id': c.id || null },
       // the picture IS the tap-to-hear target (small speaker glyph in its corner); no picture = the big speaker button is the card
@@ -36,6 +37,7 @@ export function choice(stage, cards, { test = false, autoplay = true, cls = 'two
     el.setAttribute('role', 'group'); el.setAttribute('aria-label', `Option ${i + 1}`);
     el.querySelector('.opt-pick').addEventListener('click', async () => {
       if (first === null) first = !!c.ok;
+      picks.push({ n: picks.length + 1, id: c.id, pos: i, rt: Math.max(0, performance.now() - (tReady ?? performance.now())), ok: !!c.ok, at: Date.now() });
       stop();
       el.classList.add(c.ok ? 'right' : 'wrong');
       fb.className = `fb ${c.ok ? 'yes' : 'oops'}`; fb.textContent = c.ok ? 'Yes.' : 'Not this one. Listen again.';
@@ -73,10 +75,11 @@ export function choice(stage, cards, { test = false, autoplay = true, cls = 'two
     row.classList.remove('pending'); row.inert = false; row.removeAttribute('aria-disabled');
     teacher.setIdle({ nudge: 'ui:idlePick', hint: test ? null : pointRight });
     if (autoplay) await hearAll();
-    els.forEach(x => x.querySelector('.opt-pick').disabled = false);
+    els.forEach(x => x.querySelector('.opt-pick').disabled = false); tReady = performance.now();
     if (autoplay) teacher.setExtra(hearAll);   // the ear button: prompt, stimulus, then each option again
     await done;
-    return { judged: true, correct: first && !teacher.consumeHinted() };
+    const hint = teacher.hinted();
+    return { judged: true, correct: first && !teacher.consumeHinted(), picks, nc: cards.length, hint };
   };
   return { start };
 }

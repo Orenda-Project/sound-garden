@@ -32,7 +32,7 @@ SHOTS = Path(ARG("--shots")) if ARG("--shots") else None
 problems, SEEN = [], {}
 
 SEED = """async ([keys]) => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value;
   const p = (await get('progress', pid)) || { id: pid, sittings: {}, lessons: {}, stickers: [], village: [], days: [], sittingCount: 0 };
@@ -40,7 +40,7 @@ SEED = """async ([keys]) => {
   await new Promise(res => { const t = d.transaction('progress', 'readwrite'); t.objectStore('progress').put(p); t.oncomplete = res; });
 }"""
 PROFILES = """async () => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const all = st => new Promise(res => { const r = d.transaction(st).objectStore(st).getAll(); r.onsuccess = () => res(r.result); });
   const act = await new Promise(res => { const r = d.transaction('settings').objectStore('settings').get('active'); r.onsuccess = () => res(r.result && r.result.value); });
   return { n: (await all('profiles')).length, active: act };

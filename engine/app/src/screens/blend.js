@@ -7,6 +7,7 @@ import { gate, printedWord } from '../gate.js';
 import { teacher } from '../teacher.js';
 import { btn } from '../ui.js';
 import * as db from '../db.js';
+import { listenOn } from '../myturn/flag.js';   // My turn with a microphone: off by default, loaded only when switched on
 
 export async function blendOne(ctx, item, { model = false } = {}) {
   const e = entry(item.w);
@@ -41,8 +42,10 @@ export async function blendOne(ctx, item, { model = false } = {}) {
   const said = btn('I said it', 'mic', { class: 'btn primary saidit', say: 'ui:saidIt' });
   s.append(said, h('p', { class: 'selfreport' }, 'self-report: the app does not hear you'));
   const tapped = new Promise(r => said.addEventListener('click', r, { once: true }));   // listen BEFORE the prompt: a tap during "Now slide the sounds together" counts
-  await ctx.instruct('ui:blendSay', { nudge: 'ui:idleSay', hint: () => teacher.point(said) });
-  await tapped;
+  // switch on: the learner records the word; a real word may be confirmed on the device (myturn/). No microphone: the self-report above stays as it is.
+  const mine = item.kind !== 'syllable' && (await listenOn()) ? (await import('../myturn/index.js')).mountWord(ctx, s, { word: item.w, kind: item.kind, spans, said, selfreport: s.querySelector('.selfreport') }) : null;
+  await ctx.instruct('ui:blendSay', { nudge: 'ui:idleSay', hint: () => teacher.point(mine ? mine.el.querySelector('.mt-mic') : said) });
+  await (mine ? mine.done : tapped);
   mark('said-it', { word: item.w });
   // "I'll listen" (grown-up setting): a helper hears the blend and taps right / not yet; that tap is the judged result of the child's own voice.
   let helper = false; try { helper = !!(await db.setting('helperMode')); } catch { /* no db: tap-only */ }
@@ -53,7 +56,7 @@ export async function blendOne(ctx, item, { model = false } = {}) {
     mark('helper-ask', { word: item.w });
     const ok = await new Promise(r => { yes.addEventListener('click', () => r(true), { once: true }); no.addEventListener('click', () => r(false), { once: true }); });
     row.remove(); mark('helper-judged', { word: item.w, correct: ok });
-    if (item.kind !== 'syllable') await ctx.record(`say:${item.w}`, 'say', { judged: true, correct: ok, mode: 'helper' });
+    if (item.kind !== 'syllable') await ctx.record(`say:${item.w}`, 'say', { judged: true, correct: ok, mode: 'helper', picks: [{ n: 1, ok, at: Date.now() }] });
     if (ok) await teacher.ack('sound'); else await sayItOutAgain(spans, e);
   } else await teacher.ack('sound');   // a self-report cannot be checked: acknowledge it, then the tap gate checks for real
   if (item.kind === 'syllable') return { judged: false };
