@@ -24,7 +24,7 @@ def ok(cond, msg):
     if not cond: problems.append(msg)
 
 SEED = """async ([keys]) => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value;
   const p = (await get('progress', pid)) || { id: pid, sittings: {}, lessons: {}, stickers: [], village: [], days: [], sittingCount: 0 };
@@ -32,14 +32,14 @@ SEED = """async ([keys]) => {
   await new Promise(res => { const t = d.transaction('progress', 'readwrite'); t.objectStore('progress').put(p); t.oncomplete = res; });
 }"""
 PATCH = """async ([key, patch]) => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value;
   const p = await get('progress', pid); Object.assign(p.sittings[key], patch);
   await new Promise(res => { const t = d.transaction('progress', 'readwrite'); t.objectStore('progress').put(p); t.oncomplete = res; });
 }"""
 PROG = """async () => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value; return await get('progress', pid);
 }"""

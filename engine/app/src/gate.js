@@ -82,7 +82,7 @@ export async function gate(ctx, w, kind, { windowMs = 40000 } = {}) {   // 40 s:
   if (note.length) ctx.toldMadeUp = true;
   await ctx.instruct([...note, 'ui:gateRead'], { nudge: 'ui:idleSay' });
   await wait(2000); // the printed word stays alone on screen for 2 s
-  let first = null;
+  let first = null; const picks = [];   // the weakness record: every tap (and timeout) with its card position and time, handed back in the result
   for (let attempt = 1; attempt <= 2; attempt++) {
     mark('attempt', { word: w, n: attempt });
     const grid = h('div', { class: 'options' });
@@ -108,7 +108,7 @@ export async function gate(ctx, w, kind, { windowMs = 40000 } = {}) {   // 40 s:
     // a stall for 16 s models the READING (the printed word's sounds under the highlighter), never the answer
     await ctx.instruct('ui:gatePick', { stim: hearAll, nudge: 'ui:idlePick', hint: () => sayItOut(box, w) });
     cards.forEach(c => c.querySelector('.opt-pick').disabled = false);
-    mark('gate-open', { word: w, n: attempt });
+    mark('gate-open', { word: w, n: attempt }); const tOpen = performance.now();
     // The time limit (WCAG 2.2.1): a grown-up can switch it off (Privacy > "No time limit"), and "More time" restarts it.
     // The bar is stepped by script, never a CSS animation, so reduced-motion users still see it (a still bar that shortens).
     // Track A (a child): never a countdown or a "More time" button; a beginner decoding is not helped by a clock (the idle ladder is the only time cue)
@@ -132,17 +132,19 @@ export async function gate(ctx, w, kind, { windowMs = 40000 } = {}) {   // 40 s:
       mark('gate-timeout', { word: w, n: attempt });
       setSay("That's okay. Let's try another one.");
       await teacher.say('ui:gateTimeout');
-      return { judged: attempt > 1, correct: first ?? false, timeout: true };
+      picks.push({ n: attempt, to: 1, rt: performance.now() - tOpen, at: Date.now() });
+      return { judged: attempt > 1, correct: first ?? false, timeout: true, picks, nc: all.length };
     }
     const ok = res.cell === 'target';
     mark('gate-answer', { word: w, n: attempt, cell: res.cell, correct: ok });
     if (attempt === 1) first = ok;
+    picks.push({ n: attempt, w: res.w, cell: res.cell, pos: order.indexOf(res), rt: performance.now() - tOpen, ok, at: Date.now() });
     const card = cards.find(c => c.dataset.w === res.w);
     card.classList.add(ok ? 'right' : 'wrong');
     if (ok) {
       setSay('Yes!');
       if (ctx.test) await play('ui:good'); else await teacher.right({ kind: 'read', tries: attempt });
-      return { judged: true, correct: first, attempts: attempt };
+      return { judged: true, correct: first, attempts: attempt, picks, nc: all.length };
     }
     teacher.miss();
     if (attempt === 1) {
@@ -157,5 +159,5 @@ export async function gate(ctx, w, kind, { windowMs = 40000 } = {}) {   // 40 s:
   setSay('We will practise this one again later.');
   await play('ui:gateReview');
   mark('gate-review', { word: w });
-  return { judged: true, correct: false, review: true, attempts: 2 };
+  return { judged: true, correct: false, review: true, attempts: 2, picks, nc: all.length };
 }

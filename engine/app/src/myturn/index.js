@@ -25,6 +25,17 @@ export async function preload() {
   } catch (e) { mark('my-turn', { step: 'load-failed', why: (e && e.code) || String(e && e.message) }); }
 }
 
+// every finished My turn goes into the weakness record through ctx.log (PR 7's event path), never waiting and never blocking the lesson:
+//   a word the listener confirmed -> a 'heard' event with src 'machine' (positive evidence; learner.js does not take it as proof of "knows it")
+//   "I said it right" -> a 'self' event (never moves a sound); a take it did not hear, a fallback, leaving -> no event
+function logResult(ctx, t, { word, pid, machine }) {
+  t.done.then(out => {
+    const at = Date.now();
+    if (out.outcome === 'confirmed' && word && machine) ctx.log(`say:${word}`, 'say', { judged: true, correct: true, mode: 'machine', picks: [{ n: 1, ok: true, at }] });
+    else if (out.outcome === 'self') ctx.log(word || `mine:${pid}`, 'say', { selfReport: true, judged: false, picks: [{ n: 1, ok: true, at }] });
+  }).catch(() => {});
+}
+
 function usableMic(kind) {
   const s = micSupport();
   if (!s.ok) mark('my-turn', { step: 'unsupported', kind, reason: s.reason });
@@ -37,6 +48,7 @@ export function mountSound(ctx, s, { pid, pill, row, teach }) {
   if (!usableMic('sound')) return null;
   const t = turn({ kind: 'sound', track: ctx.track, pid, teach, ack: () => teacher.ack('sound'), fallback: [row] });
   s.querySelectorAll('.sm-wave:not(.mt-wave)').forEach(w => { w.hidden = true; });
+  logResult(ctx, t, { pid });
   pill.replaceWith(t.el); row.hidden = true;
   return t;
 }
@@ -60,6 +72,7 @@ export function mountWord(ctx, s, { word, kind, spans, said, selfreport }) {
     ack: () => teacher.ack('sound'),
     fallback: [said, selfreport].filter(Boolean),
   });
+  logResult(ctx, t, { word, machine: kind === 'real' });
   said.hidden = true; if (selfreport) selfreport.hidden = true;
   said.before(t.el);
   preload();

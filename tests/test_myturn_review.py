@@ -104,3 +104,36 @@ def test_quiet_take_is_not_corrected(make):
     assert "didn't hear" in txt and 'sound' not in txt
     assert pg.locator('.mt-right').is_visible() and pg.locator('.mt-again').is_visible()
     assert pg.inner_text('.mt-again').strip() == 'Try again'
+
+
+# PR 7 weakness record: My turn results are written through ctx.log
+EVENTS = """async () => {
+  const pid = await new Promise(res => { const q = indexedDB.open('sound-garden'); q.onsuccess = () => { const g = q.result.transaction('settings').objectStore('settings').get('active'); g.onsuccess = () => res(g.result.value); }; });
+  await window.__engine.weakness.flush();
+  const ev = await window.__engine.weakness.events(pid), sk = await window.__engine.weakness.skills(pid);
+  return { ev: ev.filter(e => /^(say:)?sat$|^mine:/.test(e.it)).map(e => [e.it, e.ev, e.src || null, e.ok]), proof: sk.filter(s => s.proof && s.proof.heard).length, miss: sk.filter(s => s.heardMiss && s.heardMiss.length).length };
+}"""
+
+
+def test_confirmed_word_is_machine_heard_evidence_never_proof(make):
+    app = make('sat.wav', flags='listen=1&listenhear=sat'); pg = to_word_turn(app)
+    say(pg); app.wait_step('end')
+    r = pg.evaluate(EVENTS)
+    assert r['ev'] == [['say:sat', 'heard', 'machine', True]], r
+    assert r['proof'] == 0 and r['miss'] == 0, 'machine hearing proves nothing and marks nothing weak'
+
+
+def test_i_said_it_right_is_a_self_event_and_a_word_not_confirmed_writes_nothing(make):
+    app = make('rat.wav', flags='listen=1&listenhear=rat'); pg = to_word_turn(app)
+    say(pg); app.wait_step('choose')
+    assert pg.evaluate(EVENTS)['ev'] == []
+    pg.click('.mt-right'); app.wait_step('end')
+    r = pg.evaluate(EVENTS)
+    assert r['ev'] == [['sat', 'self', None, True]], r
+    assert r['proof'] == 0 and r['miss'] == 0
+
+
+def test_quiet_take_writes_no_event(make):
+    app = make('silence.wav'); pg = to_word_turn(app)
+    say(pg, 1.0); app.wait_step('choose')
+    assert pg.evaluate(EVENTS)['ev'] == []

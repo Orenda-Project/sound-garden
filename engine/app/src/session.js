@@ -22,6 +22,8 @@ import { warmLetter } from './screens/warm.js';
 import { gate } from './gate.js';
 import { L1_STEPS } from './screens/l1steps.js';
 import { LEVEL_STEPS } from './screens/levelsteps.js';
+const weakness = () => import('./weakness.js');   // the weakness record (a lazy chunk: it does not weigh on the first load): every judged answer is kept on the device, by sound
+import { localDay } from './localday.js';
 
 const NUDGE = { hear: 'ui:idleTap', meet: 'ui:idleTap', teach: 'ui:idleTap', rule: 'ui:idleTap', trace: 'ui:idleTrace', blend: 'ui:idleSay', read: 'ui:idleSay', attack: 'ui:idleSay', tricky: 'ui:idleTap' };
 export const MINI_BAR = 0.8;   // course mini checks are 4/5 and 7/8
@@ -100,7 +102,11 @@ export async function runSitting(app, profile, key) {
         if (narrate) Promise.resolve(narrate()).catch(e => console.error(e));   // narration that runs while Next is already on screen
       });
     },
+    // weakness record: one event per tap or retry (never waits, never throws). ctx.record calls it; screens whose answers have no Leitner card call it directly.
+    log: (item, kind, r) => { const where = { ss: ctx.runId, sit: key, st: ctx.step }; return weakness().then(w => w.log(profile.id, where, item, kind, r)).catch(e => console.warn('weakness:', e)); },
+    runId: Date.now(),
     async record(item, kind, r) {
+      ctx.log(item, kind, r);
       if (!r.judged) return;
       results.push({ item, kind, correct: !!r.correct, mode: r.mode || 'tap' });
       await review(profile.id, item, kind, !!r.correct, prog.sittingCount || 0);
@@ -162,7 +168,7 @@ export async function runSitting(app, profile, key) {
   // Sittings with nothing to assess (hear / read / listen only, or fewer than MIN_JUDGED items and no mini flag) are done by completing them.
   const assessed = judged >= MIN_JUDGED;
   const passed = checkResult ? checkResult.result === 'checked' : sitting.mini ? (assessed && correct / judged >= MINI_BAR) : (!assessed || correct / judged >= MINI_BAR);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const firstToday = !(prog.days || []).includes(today);
   prog.days = [...new Set([...(prog.days || []), today])];
   prog.sittingCount = (prog.sittingCount || 0) + 1;
@@ -187,6 +193,7 @@ export async function runSitting(app, profile, key) {
   const after = states(prog, track);
   window.__engine.justUnlocked = after.filter((x, i) => before[i]?.state === 'locked' && x.state !== 'locked').map(x => x.key);
   await db.saveProgress(prog);
+  weakness().then(w => w.afterSitting(profile.id)).catch(() => {});   // record what this sitting taught, prune old events (idle; never awaited)
   mark('sitting-end', { key, judged, correct, passed, reteach, parked });
   return endScreen(app, profile, key, { judged, correct, passed, sticker, piece, prog, checkResult, firstToday, failedCheck: failedCheck && !parked, parked });
 }

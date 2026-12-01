@@ -13,7 +13,7 @@ import os
 BASE = os.environ.get("SG_BASE", "http://localhost:5390/")   # set SG_BASE to point the helpers at another port
 SHOTS = pathlib.Path("/tmp/sgshots")
 SEED = """async ([keys]) => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value;
   const p = (await get('progress', pid)) || { id: pid, sittings: {}, lessons: {}, stickers: [], village: [], days: [], sittingCount: 0 };
