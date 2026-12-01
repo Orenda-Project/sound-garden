@@ -73,6 +73,7 @@ try:
 except Exception:
     CMU = None
 n_checked = 0
+ENGLISH = {l.strip().lower() for l in (ROOT / 'tools/data/english-words.txt').read_text().splitlines() if l.strip() and not l.startswith('#')}
 for w, e in lex.items():
     if e['kind'] == 'heart':
         if e.get('manual') and e.get('arpa'):
@@ -155,7 +156,7 @@ for w, o in opts.items():
         if f['cell'] == 'onset+vowel': want_ok = 0 in diff and len(diff) >= 2
         if not want_ok: fail(f'options {w}/{f["w"]}: cell {f["cell"]} but the sounds differ at {diff}')
         known = (live_lex.get(f['w']) or lex.get(f['w']) or {}).get('kind')
-        is_real = known in ('real', 'heart') or (known is None and CMU is not None and f['w'] in CMU)
+        is_real = known in ('real', 'heart') or (known is None and (f['w'] in CMU if CMU is not None else f['w'] in ENGLISH))
         if (o['kind'] == 'real') != bool(is_real): fail(f'options {w}/{f["w"]}: real and made-up words are mixed')
 
 # --- audio list
