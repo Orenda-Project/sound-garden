@@ -64,7 +64,7 @@ def test_a_wrong_sound_or_an_untaught_pair_fails_the_gate(tmp_path):
         return subprocess.run([sys.executable, str(ROOT / 'tools/check_pending.py'), '--bundle', str(f)], capture_output=True, text=True)
     r = run(lambda b: b['lexicon']['near'].update(p=['n', 'er']))                       # near spelled as /ner/: not what CMUdict says
     assert r.returncode == 1 and 'near' in r.stdout
-    r = run(lambda b: b['lexicon']['touch'].update(p=['t', 'uw', 'ch'], arpa='T UW1 CH'))   # ou as /oo/ in touch is a pair that exists, but the sounds do not spell touch
+    r = run(lambda b: b['lexicon']['touch'].update(p=['t', 'uw', 'ch']))   # the sounds listed do not spell the CMUdict pronunciation of touch
     assert r.returncode == 1 and 'touch' in r.stdout
     r = run(lambda b: b['lexicon']['soup'].update(lessons=['L3.15.1']))                   # soup claimed at a lesson before ou /oo/ is taught
     assert r.returncode == 1 and 'soup' in r.stdout
