@@ -148,7 +148,7 @@ def main():
 
 
 SEED = """async ([keys]) => {
-  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const get = (st, k) => new Promise(res => { const r = d.transaction(st).objectStore(st).get(k); r.onsuccess = () => res(r.result); });
   const pid = (await get('settings', 'active')).value;
   const p = (await get('progress', pid)) || { id: pid, sittings: {}, lessons: {}, stickers: [], village: [], days: [], sittingCount: 0 };
@@ -375,6 +375,9 @@ def run(br, track, start=None, until=None):
         if res: print(f"[{track}] mastery: {res['result']} " + " ".join(f"{p['id']} {p['correct']}/{p['judged']}" for p in res["parts"]))
         else: problems.append(f"[{track}] the Level 1 mastery check started but never finished")
     reviews = sum(1 for e in tr if e["type"] == "gate-review"); timeouts = sum(1 for e in tr if e["type"] == "gate-timeout")
+    # weakness record (tools/events_audit.py): every graded answer mark is one event on the device, 1:1
+    sys.path.insert(0, str(ROOT.parent)); import events_audit
+    problems.extend(events_audit.page_problems(page, f"[{track}]"))
     for e in errors: problems.append(f"[{track}] console error: {e}")
     print(f"[{track}] sittings {done_sittings}; gates {len(gates)}; repairs {repairs}; reviews {reviews}; timeouts {timeouts}; "
           f"audio plays {sum(1 for e in tr if e['type'] == 'audio')}; screenshots {n[0]}")
