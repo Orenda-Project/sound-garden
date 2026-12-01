@@ -2703,62 +2703,6 @@
   },
   "stress": 1
  },
- "vure": {
-  "target": {
-   "w": "vure",
-   "p": [
-    "v",
-    "uh",
-    "r"
-   ],
-   "ipa": "vˈʊɹ",
-   "cell": "target"
-  },
-  "foils": [
-   {
-    "w": "gure",
-    "p": [
-     "g",
-     "uh",
-     "r"
-    ],
-    "ipa": "ɡˈʊɹ",
-    "cell": "onset"
-   },
-   {
-    "w": "vair",
-    "p": [
-     "v",
-     "eh",
-     "r"
-    ],
-    "ipa": "vˈɛɹ",
-    "cell": "vowel"
-   },
-   {
-    "w": "jor",
-    "p": [
-     "jh",
-     "ao",
-     "r"
-    ],
-    "ipa": "ʤˈɔɹ",
-    "cell": "onset+vowel"
-   }
-  ],
-  "kind": "pseudo",
-  "via": "2x2 onset+vowel",
-  "lesson": "L4.04.2",
-  "axes": [
-   "onset",
-   "vowel"
-  ],
-  "pos": {
-   "onset": 0,
-   "vowel": 1
-  },
-  "stress": 1
- },
  "slure": {
   "target": {
    "w": "slure",
@@ -2819,16 +2763,16 @@
   },
   "stress": 1
  },
- "trure": {
+ "drure": {
   "target": {
-   "w": "trure",
+   "w": "drure",
    "p": [
-    "t",
+    "d",
     "r",
     "uh",
     "r"
    ],
-   "ipa": "tɹˈʊɹ",
+   "ipa": "dɹˈʊɹ",
    "cell": "target"
   },
   "foils": [
@@ -2844,14 +2788,74 @@
     "cell": "onset"
    },
    {
-    "w": "trar",
+    "w": "drar",
     "p": [
-     "t",
+     "d",
      "r",
      "aa",
      "r"
     ],
-    "ipa": "tɹˈɑɹ",
+    "ipa": "dɹˈɑɹ",
+    "cell": "vowel"
+   },
+   {
+    "w": "brar",
+    "p": [
+     "b",
+     "r",
+     "aa",
+     "r"
+    ],
+    "ipa": "bɹˈɑɹ",
+    "cell": "onset+vowel"
+   }
+  ],
+  "kind": "pseudo",
+  "via": "2x2 onset+vowel",
+  "lesson": "L4.04.2",
+  "axes": [
+   "onset",
+   "vowel"
+  ],
+  "pos": {
+   "onset": 0,
+   "vowel": 2
+  },
+  "stress": 1
+ },
+ "prure": {
+  "target": {
+   "w": "prure",
+   "p": [
+    "p",
+    "r",
+    "uh",
+    "r"
+   ],
+   "ipa": "pɹˈʊɹ",
+   "cell": "target"
+  },
+  "foils": [
+   {
+    "w": "brure",
+    "p": [
+     "b",
+     "r",
+     "uh",
+     "r"
+    ],
+    "ipa": "bɹˈʊɹ",
+    "cell": "onset"
+   },
+   {
+    "w": "prar",
+    "p": [
+     "p",
+     "r",
+     "aa",
+     "r"
+    ],
+    "ipa": "pɹˈɑɹ",
     "cell": "vowel"
    },
    {
@@ -4283,62 +4287,6 @@
   },
   "stress": 1
  },
- "mouth": {
-  "target": {
-   "w": "mouth",
-   "p": [
-    "m",
-    "aw",
-    "th"
-   ],
-   "ipa": "mˈaʊθ",
-   "cell": "target"
-  },
-  "foils": [
-   {
-    "w": "south",
-    "p": [
-     "s",
-     "aw",
-     "th"
-    ],
-    "ipa": "sˈaʊθ",
-    "cell": "onset"
-   },
-   {
-    "w": "math",
-    "p": [
-     "m",
-     "ae",
-     "th"
-    ],
-    "ipa": "mˈæθ",
-    "cell": "vowel"
-   },
-   {
-    "w": "bath",
-    "p": [
-     "b",
-     "ae",
-     "th"
-    ],
-    "ipa": "bˈæθ",
-    "cell": "onset+vowel"
-   }
-  ],
-  "kind": "real",
-  "via": "2x2 onset+vowel",
-  "lesson": "L4.10.2",
-  "axes": [
-   "onset",
-   "vowel"
-  ],
-  "pos": {
-   "onset": 0,
-   "vowel": 1
-  },
-  "stress": 1
- },
  "could": {
   "target": {
    "w": "could",
@@ -4384,7 +4332,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.3",
+  "lesson": "L4.10.2",
   "axes": [
    "onset",
    "vowel"
@@ -4440,7 +4388,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.3",
+  "lesson": "L4.10.2",
   "axes": [
    "onset",
    "vowel"
@@ -4496,7 +4444,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.3",
+  "lesson": "L4.10.2",
   "axes": [
    "onset",
    "vowel"
@@ -4552,7 +4500,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "axes": [
    "onset",
    "vowel"
@@ -4608,7 +4556,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "axes": [
    "onset",
    "vowel"
@@ -4660,7 +4608,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "axes": [
    "onset",
    "vowel"
@@ -4712,7 +4660,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "axes": [
    "onset",
    "vowel"
@@ -4768,7 +4716,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+final",
-  "lesson": "L4.10.5",
+  "lesson": "L4.10.4",
   "axes": [
    "onset",
    "final"
@@ -4824,7 +4772,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.5",
+  "lesson": "L4.10.4",
   "axes": [
    "onset",
    "vowel"
@@ -4880,7 +4828,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "axes": [
    "onset",
    "vowel"
@@ -4936,7 +4884,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "axes": [
    "onset",
    "vowel"
@@ -4992,127 +4940,7 @@
   ],
   "kind": "real",
   "via": "2x2 onset+vowel",
-  "lesson": "L4.10.6",
-  "axes": [
-   "onset",
-   "vowel"
-  ],
-  "pos": {
-   "onset": 0,
-   "vowel": 1
-  },
-  "stress": 1
- },
- "fasure": {
-  "target": {
-   "w": "fasure",
-   "p": [
-    "f",
-    "ae",
-    "zh",
-    "er"
-   ],
-   "ipa": "fˈæʒɝ",
-   "cell": "target"
-  },
-  "foils": [
-   {
-    "w": "basure",
-    "p": [
-     "b",
-     "ae",
-     "zh",
-     "er"
-    ],
-    "ipa": "bˈæʒɝ",
-    "cell": "onset"
-   },
-   {
-    "w": "fisure",
-    "p": [
-     "f",
-     "ih",
-     "zh",
-     "er"
-    ],
-    "ipa": "fˈɪʒɝ",
-    "cell": "vowel"
-   },
-   {
-    "w": "bisure",
-    "p": [
-     "b",
-     "ih",
-     "zh",
-     "er"
-    ],
-    "ipa": "bˈɪʒɝ",
-    "cell": "onset+vowel"
-   }
-  ],
-  "kind": "pseudo",
-  "via": "2x2 onset+vowel",
-  "lesson": "L4.11.1",
-  "axes": [
-   "onset",
-   "vowel"
-  ],
-  "pos": {
-   "onset": 0,
-   "vowel": 1
-  },
-  "stress": 1
- },
- "dasure": {
-  "target": {
-   "w": "dasure",
-   "p": [
-    "d",
-    "ae",
-    "zh",
-    "er"
-   ],
-   "ipa": "dˈæʒɝ",
-   "cell": "target"
-  },
-  "foils": [
-   {
-    "w": "basure",
-    "p": [
-     "b",
-     "ae",
-     "zh",
-     "er"
-    ],
-    "ipa": "bˈæʒɝ",
-    "cell": "onset"
-   },
-   {
-    "w": "disure",
-    "p": [
-     "d",
-     "ih",
-     "zh",
-     "er"
-    ],
-    "ipa": "dˈɪʒɝ",
-    "cell": "vowel"
-   },
-   {
-    "w": "bisure",
-    "p": [
-     "b",
-     "ih",
-     "zh",
-     "er"
-    ],
-    "ipa": "bˈɪʒɝ",
-    "cell": "onset+vowel"
-   }
-  ],
-  "kind": "pseudo",
-  "via": "2x2 onset+vowel",
-  "lesson": "L4.11.1",
+  "lesson": "L4.10.5",
   "axes": [
    "onset",
    "vowel"
@@ -5223,6 +5051,134 @@
      "n"
     ],
     "ipa": "pˈɛʒʌn",
+    "cell": "vowel"
+   },
+   {
+    "w": "basion",
+    "p": [
+     "b",
+     "ae",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "bˈæʒʌn",
+    "cell": "onset+vowel"
+   }
+  ],
+  "kind": "pseudo",
+  "via": "2x2 onset+vowel",
+  "lesson": "L4.11.1",
+  "axes": [
+   "onset",
+   "vowel"
+  ],
+  "pos": {
+   "onset": 0,
+   "vowel": 1
+  },
+  "stress": 1
+ },
+ "dision": {
+  "target": {
+   "w": "dision",
+   "p": [
+    "d",
+    "ih",
+    "zh",
+    "ah",
+    "n"
+   ],
+   "ipa": "dˈɪʒʌn",
+   "cell": "target"
+  },
+  "foils": [
+   {
+    "w": "bision",
+    "p": [
+     "b",
+     "ih",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "bˈɪʒʌn",
+    "cell": "onset"
+   },
+   {
+    "w": "dasion",
+    "p": [
+     "d",
+     "ae",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "dˈæʒʌn",
+    "cell": "vowel"
+   },
+   {
+    "w": "basion",
+    "p": [
+     "b",
+     "ae",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "bˈæʒʌn",
+    "cell": "onset+vowel"
+   }
+  ],
+  "kind": "pseudo",
+  "via": "2x2 onset+vowel",
+  "lesson": "L4.11.1",
+  "axes": [
+   "onset",
+   "vowel"
+  ],
+  "pos": {
+   "onset": 0,
+   "vowel": 1
+  },
+  "stress": 1
+ },
+ "gision": {
+  "target": {
+   "w": "gision",
+   "p": [
+    "g",
+    "ih",
+    "zh",
+    "ah",
+    "n"
+   ],
+   "ipa": "ɡˈɪʒʌn",
+   "cell": "target"
+  },
+  "foils": [
+   {
+    "w": "bision",
+    "p": [
+     "b",
+     "ih",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "bˈɪʒʌn",
+    "cell": "onset"
+   },
+   {
+    "w": "gasion",
+    "p": [
+     "g",
+     "ae",
+     "zh",
+     "ah",
+     "n"
+    ],
+    "ipa": "ɡˈæʒʌn",
     "cell": "vowel"
    },
    {

@@ -145,10 +145,10 @@ LESSONS = [
         ],
         groups=dict(
             T=dict(new=['wa', 'qua'], real=['want', 'wash', 'watch', 'swan', 'swap', 'wasp', 'wand'], pseudo=['wamp', 'swant'], spell=['want']),
-            D=dict(new=[], real=['wad', 'squad', 'squash', 'squat', 'water', 'wax', 'wag', 'swam'], pseudo=['squap', 'wanch'], spell=['wash', 'wax']),
+            D=dict(new=[], real=['wad', 'squad', 'squash', 'squat', 'water', 'wax', 'wag', 'swam'], pseudo=['squap', 'swaft'], spell=['wash', 'wax']),
         ),
         heart=dict(), heart_words=['was', 'what'],
-        check=dict(real=['want', 'wash', 'swan', 'wax', 'squad'], pseudo=['wamp', 'swant', 'squap', 'wanch'], dictation=['watch']),
+        check=dict(real=['want', 'wash', 'swan', 'wax', 'squad'], pseudo=['wamp', 'swant', 'squap', 'swaft'], dictation=['watch']),
         sentences=['I want to wash the cat.', 'The swan sat by the water.', 'Do not swap the wand for a watch.', 'A wasp is on the squash.'],
         story=dict(title='The Swan', text=(
             'Pam and Dan went to the pond to watch the swan. The swan sat in the water and did not move. "I want to pet it," said Dan. '
@@ -196,11 +196,11 @@ LESSONS = [
         heartLine='sure (it starts with /sh/), door and floor (oor says /or/ there), your',
         pairs=[('ure', 'UH R'), ('ure', 'Y UH R'), ('our', 'UH R'), ('oor', 'UH R')],
         intro=dict(
-            say='Listen: lure, pure, tour. They end with the same sound: ure. It is the short oo of book, and then /r/. In some words a small /y/ slides in front, like pure and cure. Say it with me: ure.',
+            say='Listen: lure, pure, tour. They end with the same sound: ure. It is the short oo of book, and then /r/. In three words, pure, cure and endure, a small /y/ slides in front. Say it with me: ure.',
             mouth='Round your lips a little, like for book. Then pull your tongue back for /r/. In pure and cure, start with a tiny /y/.',
-            note='Many speakers say sure, poor and tour with a different vowel: shur or sher, por, tor. Both are fine. The spellings ure, our and oor still point to this family.'),
+            note='Many speakers say sure, poor and tour with a different vowel: shur or sher, por, tor. Both are fine. The spellings ure, our and oor still point to this family. our also says /ow-er/ (hour, our) and /or/ (four, your): those words come later, in the ou lessons.'),
         rule=dict(title='ure says /ure/',
-                  text='ure says /ure/, the short oo of book and then /r/: lure, tour, poor. In some words a small y slides in front: pure, cure, endure. Listen for it. oor says /or/ in door and floor: learn those two whole.',
+                  text='ure says /ure/, the short oo of book and then /r/: lure, tour, poor. A small y slides in front in only three words: pure, cure, endure. Learn those; everywhere else there is no y. oor says /or/ in door and floor: learn those two whole.',
                   examples=['lure', 'pure', 'tour', 'poor']),
         units=[
             dict(g='ure', kind='grapheme', pid='uh-r', ipa='ʊɹ', label='ure as in lure', example='lure'),
@@ -209,12 +209,12 @@ LESSONS = [
             dict(g='oor', kind='grapheme', pid='uh-r', ipa='ʊɹ', label='oor says /ure/, as in poor', example='poor'),
         ],
         groups=dict(
-            T=dict(new=['ure', 'our', 'oor'], real=['lure', 'pure', 'cure', 'purely', 'cured', 'lured', 'endure'], pseudo=['vure', 'wure'], spell=['pure']),
-            D=dict(new=[], real=['tour', 'tours', 'detour', 'poor', 'moor'], pseudo=['slure', 'trure'], spell=['tour', 'poor']),
+            T=dict(new=['ure', 'our', 'oor'], real=['lure', 'pure', 'cure', 'purely', 'cured', 'lured', 'endure'], pseudo=['slure', 'splure'], spell=['pure']),
+            D=dict(new=[], real=['tour', 'tours', 'detour', 'poor', 'moor'], pseudo=['drure', 'prure'], spell=['tour', 'poor']),
         ),
         heart=dict(sure=(['s', 'ure'], ['sh', 'uh-r'], [0]), door=(['d', 'oor'], ['d', 'ao-r'], [1]), floor=(['f', 'l', 'oor'], ['f', 'l', 'ao-r'], [2])),
         heart_words=['sure', 'door', 'floor'],
-        check=dict(real=['pure', 'lure', 'tour', 'poor', 'cured'], pseudo=['vure', 'wure', 'slure', 'trure'], dictation=['cure']),
+        check=dict(real=['pure', 'lure', 'tour', 'poor', 'cured'], pseudo=['slure', 'splure', 'drure', 'prure'], dictation=['cure']),
         sentences=['The tour is not far.', 'A pure stream runs by the farm.', 'The poor cat is wet.', 'I am sure the cure will help.'],
         story=dict(title='The Tour', text=(
             'Meg went on a tour of the farm. The farmer led the way. They met a pig, a hen, and a poor sick goat. '
@@ -291,71 +291,42 @@ LESSONS = [
     ),
     # ------------------------------------------------------------------ ou, part 1: /oo/ and /u/
     dict(
-        id='L4.10.2', after='L4.10.1', title='ou Says /oo/ and /u/: soup, touch',
-        goal='Read words where ou does not say /ow/ (out): /oo/ in soup, group, you, and /u/ in touch, young, country. When a word does not sound right, try the next sound.',
-        newToday='ou as /oo/ (soup, you) and ou as /u/ (touch, young), next to ou as /ow/ (out)',
+        id='L4.10.2', after='L4.10.1', title='ou Says /oo/ and /u/: soup, touch (and could, shoulder)',
+        goal='Read words where ou does not say /ow/ (out): /oo/ in soup, group, you, and /u/ in touch, young, country. A second sitting adds the chunk ould (could, would, should) and ou as /oa/ (shoulder, boulder). When a word does not sound right, try the next sound.',
+        newToday='ou as /oo/ (soup, you) and ou as /u/ (touch, young); then the chunk ould (could) and ou as /oa/ (shoulder)',
         review='ou (out, loud) (L4.6), oo, le',
-        heartLine='you now follows a pattern. your stays tricky.',
-        pairs=[('ou', 'UW'), ('ou', 'AH')],
-        now_regular=['you'],
+        heartLine='you, could, would, should now follow a pattern. your stays tricky.',
+        pairs=[('ou', 'UW'), ('ou', 'AH'), ('ould', 'UH D'), ('ou', 'OW')],
+        now_regular=['you', 'could', 'would', 'should'],
         intro=dict(
             say='You know ou in out and loud. But ou is a busy spelling. In soup it says /oo/. In touch it says /u/. Listen: out, soup, touch. Same letters, new sounds.',
             mouth='Say each one slowly and watch your lips: /ow/ opens wide, /oo/ rounds small, /u/ is relaxed.',
             note=None),
         rule=dict(title='ou has three sounds here',
-                  text='Try /ow/ first, out. If it is not a word, flex: /oo/, soup, group, you, then /u/, touch, young, country, double.',
+                  text='Try /ow/ first, out. If it is not a word, flex: /oo/, soup, group, you, then /u/, touch, young, country, double. The chunk ould says the short oo of book: could, would, should (the l is silent). In shoulder and boulder, ou says /oa/.',
                   examples=['out', 'soup', 'touch', 'young']),
         units=[
             dict(g='ou', kind='grapheme', pid='aw', ipa='aʊ', label='ou as in out', example='out'),
             dict(g='ou', kind='grapheme', pid='uw', ipa='u', label='ou says /oo/, as in soup', example='soup'),
             dict(g='ou', kind='grapheme', pid='u', ipa='ʌ', label='ou says /u/, as in touch', example='touch'),
+            dict(g='ould', kind='pattern', pid='uh-d', ipa='ʊd', label='ould says the short oo, as in could', example='could'),
+            dict(g='ou', kind='grapheme', pid='ow', ipa='oʊ', label='ou can say /oa/, as in shoulder', example='shoulder'),
         ],
         groups=dict(
             T=dict(new=[], real=['out', 'loud', 'cloud', 'soup', 'group', 'you', 'youth', 'touch', 'young', 'country'], pseudo=[], spell=['soup', 'touch']),
-            D=dict(new=[], real=['couple', 'double', 'trouble', 'touchy', 'mouth', 'round'], pseudo=[], spell=['young', 'group']),
+            D=dict(new=['ould'], real=['couple', 'double', 'trouble', 'touchy', 'could', 'would', 'should', 'shoulder', 'boulder'], pseudo=[], spell=['young', 'could']),
         ),
         heart=dict(), heart_words=['your'],
-        check=dict(real=['out', 'soup', 'touch', 'young', 'group'], pseudo=[], dictation=['soup']),
-        sentences=['Stir the soup in the round pot.', 'You can touch the soft young pup.', 'A young couple sat in the country.', 'The youth gave a loud shout.'],
+        check=dict(real=['out', 'soup', 'touch', 'young', 'could', 'shoulder'], pseudo=[], dictation=['soup']),
+        sentences=['Stir the soup in the round pot.', 'You can touch the soft young pup.', 'A young couple sat in the country.', 'You should rest your shoulder.', 'I could not lift the boulder.'],
         story=dict(title='The Salty Soup', text=(
             'A young man made soup for a group of his pals. He mixed the pot round and round. Too much salt went in. '
             '"No!" he said. "It is too salty." One pal took a sip. "Add some milk," she said. He did, and the soup was fine. '
             'They sat on the grass with the pot and ate the whole lot.')),
     ),
-    # ------------------------------------------------------------------ ou, part 2: could, would, should, shoulder
-    dict(
-        id='L4.10.3', after='L4.10.2', title='ould and the ou in shoulder',
-        goal='Read could, would and should (ould says the short oo of book) and the two words with ou as /oa/: shoulder, boulder.',
-        newToday='the chunk ould (could, would, should) and ou as /oa/ (shoulder, boulder)',
-        review='ou (all three sounds so far); oo (book)',
-        heartLine='could, would, should now follow a pattern.',
-        pairs=[('ould', 'UH D'), ('ou', 'OW')],
-        now_regular=['could', 'would', 'should'],
-        intro=dict(
-            say='Three small words end the same way: could, would, should. The ould says the short oo of book, and the l is silent. And in shoulder and boulder, ou says /oa/. Listen: could, should, shoulder.',
-            mouth='Round your lips a little for the book sound: could, would, should.',
-            note=None),
-        rule=dict(title='ould and shoulder',
-                  text='The chunk ould says the short oo of book: could, would, should. The l is silent. In shoulder and boulder, ou says /oa/.',
-                  examples=['could', 'would', 'should', 'shoulder']),
-        units=[
-            dict(g='ould', kind='pattern', pid='uh-d', ipa='ʊd', label='ould says the short oo, as in could', example='could'),
-            dict(g='ou', kind='grapheme', pid='ow', ipa='oʊ', label='ou can say /oa/, as in shoulder', example='shoulder'),
-        ],
-        groups=dict(
-            T=dict(new=['ould'], real=['could', 'would', 'should'], pseudo=[], spell=['could']),
-            D=dict(new=[], real=['shoulder', 'boulder'], pseudo=[], spell=['should']),
-        ),
-        heart=dict(), heart_words=[],
-        check=dict(real=['could', 'would', 'should', 'shoulder', 'boulder'], pseudo=[], dictation=['should']),
-        sentences=['I could not lift the boulder.', 'You should rest your shoulder.', 'He would help if he could.', 'She sat on the boulder.'],
-        story=dict(title='The Boulder', text=(
-            'Dan went on a hike. A big boulder sat in the path. "I could move it," he said, "but I should not hurt my shoulder." '
-            'He sat and had a snack. A bit later, a friend came to help. They pushed as one, and the boulder moved off the path.')),
-    ),
     # ------------------------------------------------------------------ ough, part 1: bought / though
     dict(
-        id='L4.10.4', after='L4.10.3', title='ough, part 1: bought and though',
+        id='L4.10.3', after='L4.10.2', title='ough, part 1: bought and though',
         goal='Read the common words with ough that rhyme with bought (/aw/ + t) and with though (/oa/). ough has many sounds: learn these two families first, by heart, and say each word aloud.',
         newToday='ough as /aw/ (bought, thought, brought, fought, ought) and as /oa/ (though, dough, although)',
         review='gh (L4.9), ou, al, aw, au',
@@ -385,7 +356,7 @@ LESSONS = [
     ),
     # ------------------------------------------------------------------ ough, part 2: tough / cough
     dict(
-        id='L4.10.5', after='L4.10.4', title='ough, part 2: tough and cough',
+        id='L4.10.4', after='L4.10.3', title='ough, part 2: tough and cough',
         goal='Read the ough words that end in an f sound: tough and rough (/uf/), cough and trough (/off/). Three more common ough words are tricky words: through, bough, drought.',
         newToday='ough as /uf/ (tough, rough) and /off/ (cough, trough)',
         review='ough (bought, though), gh = /f/ (L4.9)',
@@ -418,7 +389,7 @@ LESSONS = [
     ),
     # ------------------------------------------------------------------ augh
     dict(
-        id='L4.10.6', after='L4.10.5', title='augh: laugh and caught',
+        id='L4.10.5', after='L4.10.4', title='augh: laugh and caught',
         goal='Read the common words with augh: laugh (/af/) and caught, taught, daughter, naughty (/aw/).',
         newToday='augh as /af/ (laugh) and /aw/ (caught, taught)',
         review='ough (all families); au (L4.7)',
@@ -444,8 +415,8 @@ LESSONS = [
         check=dict(real=['caught', 'taught', 'daughter', 'naughty', 'laugh'], pseudo=[], dictation=['caught']),
         sentences=['The class laughed at the joke.', 'She caught the ball.', 'My daughter taught me a game.', 'The naughty pup ran off.'],
         story=dict(title='A New Game', text=(
-            'Ben had a daughter. She taught him a new game. He tried to catch the ball, but he dropped it. Then he caught it with one hand. '
-            'The next day the naughty pup caught the ball first, and they all laughed.')),
+            'Dad and I sat in the yard with my pup. Dad taught me a new game with a ball. I tried to catch it, but I dropped it. '
+            'The naughty pup ran off with it! Dad laughed, and I laughed too. Then I caught the ball with one hand. "You caught it!" said Dad.')),
     ),
     # ------------------------------------------------------------------ zh: EXTENDS live L4.11 (sion = /zhun/ in vision already there)
     dict(
@@ -461,7 +432,7 @@ LESSONS = [
             mouth='Say /sh/ and keep your lips pushed forward. Put a finger on your throat and turn your voice on: it buzzes. That is /zh/.',
             note=None),
         rule=dict(title='The sound zh',
-                  text='/zh/ is the buzzing twin of /sh/. It has no letter of its own. The letter s can say /zh/ between two vowel sounds: measure, treasure, pleasure. sion after a vowel says /zhun/: vision, division. ge says /zh/ in beige. After n or s it is /sh/ instead: tension, mission.',
+                  text='/zh/ is the buzzing twin of /sh/. It has no letter of its own. The letter s can say /zh/ between two vowel sounds, but only in a few words: measure, treasure, pleasure, leisure. Learn them. sion after a vowel says /zhun/: vision, division. ge says /zh/ in beige. After n or s it is /sh/ instead: tension, mission.',
                   examples=['measure', 'vision', 'treasure', 'beige']),
         units=[
             dict(g='s', kind='grapheme', pid='zh', ipa='ʒ', label='s between vowels can say /zh/, as in measure', example='measure'),
@@ -469,12 +440,12 @@ LESSONS = [
             dict(g='ge', kind='grapheme', pid='zh', ipa='ʒ', label='ge can say /zh/, as in beige', example='beige'),
         ],
         groups=dict(
-            T=dict(new=[], real=['measure', 'pleasure', 'treasure', 'leisure'], pseudo=['fasure', 'dasure'], spell=['measure']),
-            D=dict(new=[], real=['vision', 'division', 'fusion', 'beige'], pseudo=['nision', 'pision'], spell=['vision', 'treasure']),
+            T=dict(new=[], real=['measure', 'pleasure', 'treasure', 'leisure'], pseudo=['nision', 'pision'], spell=['measure']),
+            D=dict(new=[], real=['vision', 'division', 'fusion', 'beige'], pseudo=['dision', 'gision'], spell=['vision', 'treasure']),
         ),
         heart=dict(garage=(['g', 'ar', 'a', 'ge'], ['g', 'er', 'aa', 'zh'], [1, 2, 3])),
         heart_words=['garage'],
-        check=dict(real=['measure', 'vision', 'treasure', 'beige', 'pleasure'], pseudo=['fasure', 'dasure', 'nision', 'pision'], dictation=['measure']),
+        check=dict(real=['measure', 'vision', 'treasure', 'beige', 'pleasure'], pseudo=['nision', 'pision', 'dision', 'gision'], dictation=['measure']),
         sentences=['Use a tape to measure the box.', 'It is a pleasure to see you.', 'A beige hat is on the shelf.', 'Pam has good vision.'],
         story=dict(title='The Map', text=(
             'Meg and Dan found a map in a box. On the map was a spot with a red cross. "Measure ten steps from the tree," said Meg. '

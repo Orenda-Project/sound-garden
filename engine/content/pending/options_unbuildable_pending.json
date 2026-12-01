@@ -135,7 +135,7 @@
   "lesson": "L4.02.1",
   "reason": "no made-up 2x2 respelling"
  },
- "wanch": {
+ "swaft": {
   "lesson": "L4.02.1",
   "reason": "no made-up 2x2 respelling"
  },
@@ -195,7 +195,7 @@
   "lesson": "L4.04.2",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
- "wure": {
+ "splure": {
   "lesson": "L4.04.2",
   "reason": "no made-up 2x2 respelling"
  },
@@ -335,56 +335,52 @@
   "lesson": "L4.10.2",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
- "round": {
+ "shoulder": {
   "lesson": "L4.10.2",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
- "shoulder": {
-  "lesson": "L4.10.3",
-  "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
- },
  "boulder": {
-  "lesson": "L4.10.3",
+  "lesson": "L4.10.2",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "thought": {
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "brought": {
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "ought": {
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "reason": "no consonant onset"
  },
  "although": {
-  "lesson": "L4.10.4",
+  "lesson": "L4.10.3",
   "reason": "no consonant onset"
  },
  "cough": {
-  "lesson": "L4.10.5",
+  "lesson": "L4.10.4",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "trough": {
-  "lesson": "L4.10.5",
+  "lesson": "L4.10.4",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "daughter": {
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "naughty": {
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "laughed": {
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "laughing": {
-  "lesson": "L4.10.6",
+  "lesson": "L4.10.5",
   "reason": "no 2x2 (onset x vowel or onset x final) from real course words"
  },
  "measure": {
