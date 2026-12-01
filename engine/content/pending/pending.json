@@ -12,6 +12,10 @@
    "after": "L3.15.1"
   },
   {
+   "id": "L3.15.3",
+   "after": "L3.15.2"
+  },
+  {
    "id": "L4.02.1",
    "after": "L4.02"
   },
@@ -40,6 +44,18 @@
    "after": "L4.10.2"
   },
   {
+   "id": "L4.10.4",
+   "after": "L4.10.3"
+  },
+  {
+   "id": "L4.10.5",
+   "after": "L4.10.4"
+  },
+  {
+   "id": "L4.10.6",
+   "after": "L4.10.5"
+  },
+  {
    "id": "L4.11.1",
    "after": "L4.11"
   },
@@ -62,7 +78,7 @@
    "level": 4,
    "title": "u Says Two Sounds",
    "goal": "Read words where u says the short oo of book instead of the /u/ of cup: put, push, pull, full, bush. When a word does not sound right, try the next sound.",
-   "newToday": "u as /oo/ (put, full, push), next to u as /u/ (cup)",
+   "newToday": "u as the short oo (put, full, push), next to u as /u/ (cup)",
    "review": "u (cup), oo (book), sh, ll",
    "heartLine": "put, push, pull, full now follow a pattern.",
    "source": "tools/data/pending_spec.py",
@@ -83,11 +99,13 @@
      "title": "The Full Cart"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "Put the pudding in the bowl.",
     "Push the cart, then pull the rope.",
-    "A full bush is by the pond.",
-    "The bull stood in the wood."
+    "The bull is by the bush.",
+    "The gull sat on the bus."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [],
@@ -230,7 +248,7 @@
    ],
    "rule": {
     "title": "u has two sounds",
-    "text": "Try /u/ first, cup. If it is not a word, flex to the short oo, book. It often says the book sound after p, b or f, before l, sh or t: put, pull, push, full, bush.",
+    "text": "Try /u/ first, cup. If it is not a word, flex to the short oo, book. There is no rule for which words: learn the family put, pull, push, full, bush, bull.",
     "examples": [
      "cup",
      "put",
@@ -308,34 +326,36 @@
   {
    "id": "L3.15.2",
    "level": 4,
-   "title": "o Says Four Sounds",
-   "goal": "Read words where the letter o does not say /o/. o can say /o/ (hot), /oa/ (go), /u/ (son, come, love) and /oo/ (do, move). When a word does not sound right, try the next sound.",
-   "newToday": "o as /u/ (son, come) and o as /oo/ (do, move), next to /o/ (hot) and /oa/ (go)",
-   "review": "o (hot), open o (go), o_e (home), th, er",
-   "heartLine": "come, some, done, ton, do, to now follow a pattern. Still tricky: who, two, of.",
+   "title": "o Says /u/: son, come, love",
+   "goal": "Read words where the letter o says /u/ instead of /o/: son, come, love, mother. When a word does not sound right, try /u/.",
+   "newToday": "o as /u/ (son, come, love), next to /o/ (hot)",
+   "review": "o (hot), o_e (home), th, er",
+   "heartLine": "come, some, done, ton now follow a pattern. Still tricky: who, two, of, one.",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L3.15.1",
    "intro": {
-    "say": "The letter o is a busy letter. It says /o/ in hot. It says its name in go. And in son and come it says /u/. Listen: son, come, love. Same letter, new sound.",
-    "mouth": "/u/ is a short, relaxed sound, mouth half open, like the start of up. /oo/ in do has round lips, like moon.",
+    "say": "The letter o says /o/ in hot. But in son and come it says /u/, like the start of up. Listen: hot, son, come, love. Same letter, new sound.",
+    "mouth": "/u/ is a short, relaxed sound, mouth half open, like the start of up.",
     "accentNote": null
    },
    "read": {
     "A": {
-     "text": "Tom and his brother had a plan. They would fly a kite on the hill. \"Come on,\" said Tom. \"Do not lose the string.\" The wind was strong, and the kite went up and up. Tom had one hand on the string. His brother had the other. \"Mother will love this,\" said Tom. Then the kite came to rest in the grass, and they ran to get it.",
+     "text": "Tom and his brother had a plan. They would fly a kite on the hill. \"Come on,\" said Tom. \"Do not let go of the string.\" The wind was strong, and the kite went up and up. Tom had one hand on the string. His brother had the other. \"Mother will love this,\" said Tom. Then the kite came to rest in the grass, and they ran to get it.",
      "title": "The Kite"
     },
     "B": {
-     "text": "Tom and his brother had a plan. They would fly a kite on the hill. \"Come on,\" said Tom. \"Do not lose the string.\" The wind was strong, and the kite went up and up. Tom had one hand on the string. His brother had the other. \"Mother will love this,\" said Tom. Then the kite came to rest in the grass, and they ran to get it.",
+     "text": "Tom and his brother had a plan. They would fly a kite on the hill. \"Come on,\" said Tom. \"Do not let go of the string.\" The wind was strong, and the kite went up and up. Tom had one hand on the string. His brother had the other. \"Mother will love this,\" said Tom. Then the kite came to rest in the grass, and they ran to get it.",
      "title": "The Kite"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
-    "Tom, my son, will come with us.",
-    "Do not lose one glove in the cold.",
+    "My son will come with us.",
+    "Do not drop one glove in the sun.",
     "Mother loves her son and her brother.",
-    "I love to go home on a cold day."
+    "I love the sun on a hot day."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [
@@ -375,11 +395,8 @@
      "cover",
      "front",
      "wonder",
-     "do",
-     "to",
-     "move",
-     "lose",
-     "prove"
+     "hot",
+     "top"
     ],
     "pseudo": []
    },
@@ -388,8 +405,8 @@
      "son",
      "come",
      "mother",
-     "do",
-     "move"
+     "love",
+     "hot"
     ],
     "pseudo": [],
     "dictation": [
@@ -440,18 +457,15 @@
        "cover",
        "front",
        "wonder",
-       "do",
-       "to",
-       "move",
-       "lose",
-       "prove"
+       "hot",
+       "top"
       ],
       "pseudo": []
      },
      "spell": {
       "words": [
        "mother",
-       "move"
+       "love"
       ]
      }
     },
@@ -494,14 +508,6 @@
     {
      "g": "o",
      "kind": "grapheme",
-     "pid": "ow",
-     "ipa": "oʊ",
-     "label": "o as in go",
-     "example": "go"
-    },
-    {
-     "g": "o",
-     "kind": "grapheme",
      "pid": "u",
      "ipa": "ʌ",
      "label": "o says /u/, as in son",
@@ -514,7 +520,227 @@
      "ipa": "ʌ",
      "label": "o_e can say /u/, as in come",
      "example": "come"
+    }
+   ],
+   "rule": {
+    "title": "o can say /u/",
+    "text": "Try /o/ first, hot. If it is not a word you know, flex: try /u/, son, come, love. It is often next to m, n, v or th: month, mother, glove.",
+    "examples": [
+     "hot",
+     "son",
+     "come",
+     "love"
+    ]
+   },
+   "attack": [],
+   "appSittings": {
+    "A": [
+     {
+      "id": "T",
+      "new": [],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "mini": true,
+      "label": "o, o_e"
+     },
+     {
+      "id": "D",
+      "new": [],
+      "steps": [
+       "warm",
+       "blend",
+       "tricky",
+       "spell"
+      ],
+      "mini": true
+     },
+     {
+      "id": "R",
+      "steps": [
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ],
+    "B": [
+     {
+      "id": "TD",
+      "new": [],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell",
+       "tricky"
+      ],
+      "keepGoing": true,
+      "label": "o, o_e"
+     },
+     {
+      "id": "D",
+      "steps": [
+       "warm",
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L3.15.3",
+   "level": 4,
+   "title": "o Says /oo/: do, move",
+   "goal": "Read words where the letter o says /oo/: do, to, move, lose, prove. When a word does not sound right, try /oo/.",
+   "newToday": "o as /oo/ (do, to, move)",
+   "review": "o as /o/, /oa/ and /u/; the silent e",
+   "heartLine": "do and to now follow a pattern. Still tricky: who, two.",
+   "source": "tools/data/pending_spec.py",
+   "status": "pending-audio",
+   "placedAfter": "L3.15.2",
+   "intro": {
+    "say": "One more sound for the letter o: /oo/, like moon. Listen: do, to, move. Same letter again.",
+    "mouth": "Round your lips small, like for moon.",
+    "accentNote": null
+   },
+   "read": {
+    "A": {
+     "text": "Dan had a big box to move. It was too big for one man. \"Do not drop it,\" said Meg. \"I will help you.\" They lifted the box and ran to the van. \"That was hard,\" said Dan, \"but we did it.\" Then they went to see a movie.",
+     "title": "The Big Box"
     },
+    "B": {
+     "text": "Dan had a big box to move. It was too big for one man. \"Do not drop it,\" said Meg. \"I will help you.\" They lifted the box and ran to the van. \"That was hard,\" said Dan, \"but we did it.\" Then they went to see a movie.",
+     "title": "The Big Box"
+    }
+   },
+   "readings": {},
+   "extends": null,
+   "sentences": [
+    "Move the box to the van.",
+    "Do not lose the cap.",
+    "I will prove it to you.",
+    "We had fun at the movie."
+   ],
+   "contentVersion": "2026.11.pending",
+   "heart": [
+    {
+     "word": "who",
+     "note": "wh says /h/ and o says /oo/. Learn the whole word."
+    },
+    {
+     "word": "two",
+     "note": "the w is silent and o says /oo/. Learn the whole word."
+    }
+   ],
+   "blendList": {
+    "real": [
+     "do",
+     "to",
+     "move",
+     "lose",
+     "prove",
+     "movie",
+     "moving",
+     "losing",
+     "proving"
+    ],
+    "pseudo": []
+   },
+   "check": {
+    "real": [
+     "do",
+     "to",
+     "move",
+     "lose",
+     "movie"
+    ],
+    "pseudo": [],
+    "dictation": [
+     "move"
+    ],
+    "bar": {
+     "ratio": 0.9,
+     "source": "lesson",
+     "raw": "≥90%"
+    },
+    "firstAttemptOnly": true
+   },
+   "sittings": [
+    {
+     "id": "T",
+     "new": [],
+     "blend": {
+      "real": [
+       "do",
+       "to",
+       "move",
+       "lose",
+       "prove"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "do",
+       "move"
+      ]
+     }
+    },
+    {
+     "id": "D",
+     "new": [],
+     "blend": {
+      "real": [
+       "movie",
+       "moving",
+       "losing",
+       "proving"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "lose"
+      ]
+     }
+    },
+    {
+     "id": "TD",
+     "new": [],
+     "blend": {
+      "real": [
+       "do",
+       "to",
+       "move",
+       "lose",
+       "prove"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "do",
+       "move",
+       "lose"
+      ]
+     }
+    }
+   ],
+   "units": [
     {
      "g": "o",
      "kind": "grapheme",
@@ -533,13 +759,13 @@
     }
    ],
    "rule": {
-    "title": "o has four sounds",
-    "text": "Try the sound you know: hot. At the end of a word, or with a silent e, try its name: go, home. If it is not a word you know, flex: try /u/, son, come, love, often next to m, n, v or th. Then try /oo/, do, move.",
+    "title": "o can say /oo/",
+    "text": "If /o/, /oa/ and /u/ do not make a word you know, try /oo/: do, to, move, lose, prove. There are only a few of these words: learn them.",
     "examples": [
-     "hot",
-     "go",
-     "son",
-     "do"
+     "do",
+     "to",
+     "move",
+     "lose"
     ]
    },
    "attack": [],
@@ -618,14 +844,14 @@
    "goal": "Read words where a after w says /o/ instead of /a/: want, wash, watch, swan. When a word does not sound right, try the next sound.",
    "newToday": "wa as /wo/ (want, wash, watch, swan), and qua as /kwo/ (squad, squash)",
    "review": "war and wor (L4.2), w, a, sh, tch",
-   "heartLine": "was, what: still tricky (a says /u/). water now follows the wa pattern.",
+   "heartLine": "was, what: still tricky (a says /u/). want and water now follow the wa pattern.",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.02",
    "intro": {
     "say": "Listen: wax. Now listen: want. In wax the a says /a/. But after w, the a often says /o/. Want, wash, watch. The w pulls the a round.",
     "mouth": "/o/ is open and round, like the start of octopus. For /a/ in wax the mouth is wide and flat.",
-    "accentNote": "Some speakers say wash with an r (warsh) or as /wawsh/; both are heard. The spelling wa still points to the /wo/ sound."
+    "accentNote": "Some speakers say wash with an r (warsh). Many speakers say water with the same vowel as want, and many others say it like the start of walk; both are fine. The spelling wa still points to the /wo/ sound."
    },
    "read": {
     "A": {
@@ -637,6 +863,8 @@
      "title": "The Swan"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "I want to wash the cat.",
     "The swan sat by the water.",
@@ -676,8 +904,7 @@
      "wamp",
      "swant",
      "squap",
-     "wapt",
-     "swad"
+     "wanch"
     ]
    },
    "check": {
@@ -692,7 +919,7 @@
      "wamp",
      "swant",
      "squap",
-     "wapt"
+     "wanch"
     ],
     "dictation": [
      "watch"
@@ -748,8 +975,7 @@
       ],
       "pseudo": [
        "squap",
-       "wapt",
-       "swad"
+       "wanch"
       ]
      },
      "spell": {
@@ -803,7 +1029,7 @@
      "kind": "grapheme",
      "pid": "w-ao",
      "ipa": "wɔ",
-     "label": "wa can say /waw/, as in water",
+     "label": "wa can say /waw/, as in water (many speakers say it like want)",
      "example": "water"
     },
     {
@@ -903,34 +1129,36 @@
   {
    "id": "L4.04.1",
    "level": 4,
-   "title": "Near and Here: the ear Sound",
-   "goal": "Hear and read the sound /ear/ (near, deer, here, pier) and learn that the spelling ear can also say /air/ (bear) and /er/ (learn).",
-   "newToday": "the sound /ear/ (ɪr); new spellings ere (here) and ier (pier)",
-   "review": "air, are, ear, eer (L4.4); ar, or, er, ir, ur",
+   "title": "More Ways to Spell /ear/: here, pier",
+   "goal": "Live L4.04 teaches ear and eer for the sound /ear/ (near, deer). This adds two more spellings, ere (here) and ier (pier), and a name for the third sound of ear (learn).",
+   "newToday": "ere (here) and ier (pier) say /ear/; ear can also say /er/ (learn)",
+   "review": "ear, eer (L4.4); air, are; ar, or, er, ir, ur",
    "heartLine": "there, where (they say /air/, like bear); earth",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.04",
    "intro": {
-    "say": "Listen: near, hear, deer. They all end with the same sound. It is /i/ and then /r/, slid together: ear. Say it with me: ear.",
+    "say": "You know the sound /ear/ from near and deer. It has two more spellings. Listen: here, pier. Same sound again: ear.",
     "mouth": "Smile a little and say /i/. Then pull your tongue back for /r/. It is one slide: i, r.",
     "accentNote": "In some accents (England, Australia, South Africa) the r is not said and the sound is a gliding vowel (near sounds like nia). The letters are the same; either way of saying it is fine."
    },
    "read": {
     "A": {
-     "text": "Meg and her dad sat near a stream. A deer came from the trees. It was a rare sight, and Meg did not make a peep. The deer drank, then lifted her chin. Did she hear them? Meg did not move. Then the deer turned and went back to the trees. \"That was the best part of the year,\" said Meg.",
-     "title": "The Deer by the Stream"
+     "text": "Dad and Meg went to the pier to fish. The sea was flat and the sky was clear. Meg felt a tug on her line. \"Dad, come here!\" she said. Dad came near and held her arm. They pulled and pulled. Up came a big fish. Meg did a cheer. Then they let it swim back, and it swam off.",
+     "title": "At the Pier"
     },
     "B": {
-     "text": "Meg and her dad sat near a stream. A deer came from the trees. It was a rare sight, and Meg did not make a peep. The deer drank, then lifted her chin. Did she hear them? Meg did not move. Then the deer turned and went back to the trees. \"That was the best part of the year,\" said Meg.",
-     "title": "The Deer by the Stream"
+     "text": "Dad and Meg went to the pier to fish. The sea was flat and the sky was clear. Meg felt a tug on her line. \"Dad, come here!\" she said. Dad came near and held her arm. They pulled and pulled. Up came a big fish. Meg did a cheer. Then they let it swim back, and it swam off.",
+     "title": "At the Pier"
     }
    },
+   "readings": {},
+   "extends": "L4.04",
    "sentences": [
-    "A deer is near the stream.",
-    "I can hear a bird here.",
-    "It is clear, and the pier is near.",
-    "Cheer for the team this year."
+    "Come here and see the pier.",
+    "It is clear that the sea is near.",
+    "Learn to swim, and do not fear the sea.",
+    "Cheer for the fierce team!"
    ],
    "contentVersion": "2026.11.pending",
    "heart": [
@@ -949,57 +1177,45 @@
    ],
    "blendList": {
     "real": [
-     "near",
-     "hear",
-     "year",
-     "dear",
-     "fear",
-     "clear",
-     "gear",
-     "beard",
-     "deer",
-     "cheer",
-     "steer",
-     "peer",
      "here",
      "mere",
      "pier",
      "tier",
      "fierce",
+     "gear",
+     "beard",
+     "peer",
      "nearly",
-     "bear",
-     "wear",
-     "pear",
      "learn",
      "early",
      "earn",
-     "search"
+     "search",
+     "near",
+     "cheer"
     ],
     "pseudo": [
-     "plear",
-     "spleer",
      "treer",
      "bleer",
-     "gleer"
+     "gleer",
+     "spleer"
     ]
    },
    "check": {
     "real": [
-     "near",
-     "deer",
      "here",
      "pier",
-     "clear"
+     "fierce",
+     "gear",
+     "learn"
     ],
     "pseudo": [
-     "plear",
-     "spleer",
      "treer",
      "bleer",
-     "gleer"
+     "gleer",
+     "spleer"
     ],
     "dictation": [
-     "near"
+     "pier"
     ],
     "bar": {
      "ratio": 0.9,
@@ -1017,28 +1233,25 @@
      ],
      "blend": {
       "real": [
-       "near",
-       "hear",
-       "year",
-       "dear",
-       "fear",
-       "clear",
+       "here",
+       "mere",
+       "pier",
+       "tier",
+       "fierce",
        "gear",
        "beard",
-       "deer",
-       "cheer",
-       "steer",
-       "peer"
+       "peer",
+       "nearly"
       ],
       "pseudo": [
-       "plear",
-       "spleer"
+       "treer",
+       "bleer"
       ]
      },
      "spell": {
       "words": [
-       "near",
-       "deer"
+       "here",
+       "pier"
       ]
      }
     },
@@ -1047,30 +1260,22 @@
      "new": [],
      "blend": {
       "real": [
-       "here",
-       "mere",
-       "pier",
-       "tier",
-       "fierce",
-       "nearly",
-       "bear",
-       "wear",
-       "pear",
        "learn",
        "early",
        "earn",
-       "search"
+       "search",
+       "near",
+       "cheer"
       ],
       "pseudo": [
-       "treer",
-       "bleer",
-       "gleer"
+       "gleer",
+       "spleer"
       ]
      },
      "spell": {
       "words": [
-       "here",
-       "learn"
+       "learn",
+       "near"
       ]
      }
     },
@@ -1082,50 +1287,31 @@
      ],
      "blend": {
       "real": [
-       "near",
-       "hear",
-       "year",
-       "dear",
-       "fear",
-       "clear",
+       "here",
+       "mere",
+       "pier",
+       "tier",
+       "fierce",
        "gear",
        "beard",
-       "deer",
-       "cheer",
-       "steer",
-       "peer"
+       "peer",
+       "nearly"
       ],
       "pseudo": [
-       "plear",
-       "spleer"
+       "treer",
+       "bleer"
       ]
      },
      "spell": {
       "words": [
-       "near",
-       "deer",
-       "here"
+       "here",
+       "pier",
+       "learn"
       ]
      }
     }
    ],
    "units": [
-    {
-     "g": "ear",
-     "kind": "grapheme",
-     "pid": "ih-r",
-     "ipa": "ɪɹ",
-     "label": "ear as in near",
-     "example": "near"
-    },
-    {
-     "g": "eer",
-     "kind": "grapheme",
-     "pid": "ih-r",
-     "ipa": "ɪɹ",
-     "label": "eer says /ear/, as in deer",
-     "example": "deer"
-    },
     {
      "g": "ere",
      "kind": "grapheme",
@@ -1145,14 +1331,6 @@
     {
      "g": "ear",
      "kind": "grapheme",
-     "pid": "eh-r",
-     "ipa": "ɛɹ",
-     "label": "ear can say /air/, as in bear",
-     "example": "bear"
-    },
-    {
-     "g": "ear",
-     "kind": "grapheme",
      "pid": "er",
      "ipa": "ɝ",
      "label": "ear can say /er/, as in learn",
@@ -1160,13 +1338,12 @@
     }
    ],
    "rule": {
-    "title": "ear has three sounds",
-    "text": "Try /ear/ first, near. If it is not a word, flex to /air/, bear. Then try /er/, learn. The spellings eer, ere and ier say /ear/ too: deer, here, pier.",
+    "title": "ere and ier say /ear/",
+    "text": "ere and ier say /ear/ too: here, pier. Try /ear/ first for ear, near. If it is not a word, flex to /air/, bear, then /er/, learn.",
     "examples": [
-     "near",
-     "bear",
-     "learn",
-     "deer"
+     "here",
+     "pier",
+     "learn"
     ]
    },
    "attack": [],
@@ -1185,7 +1362,7 @@
        "spell"
       ],
       "mini": true,
-      "label": "ear, eer, ere, ier"
+      "label": "ere, ier, ear"
      },
      {
       "id": "D",
@@ -1226,7 +1403,7 @@
        "tricky"
       ],
       "keepGoing": true,
-      "label": "ear, eer, ere, ier"
+      "label": "ere, ier, ear"
      },
      {
       "id": "D",
@@ -1247,18 +1424,18 @@
   {
    "id": "L4.04.2",
    "level": 4,
-   "title": "Sure and Pure: the ure Sound",
-   "goal": "Hear and read the sound /ure/ (ʊr), the book sound with an r: pure, cure, lure, tour, poor.",
+   "title": "The ure Sound: pure, lure, tour",
+   "goal": "Hear and read the sound /ure/ (ʊr), the short oo of book and then /r/: lure, pure, tour, poor.",
    "newToday": "the sound /ure/ (ʊr); spellings ure, our (tour) and oor (poor)",
    "review": "ear, eer (L4.4 and the ear lesson); the short oo of book",
-   "heartLine": "sure (it starts with /sh/), your",
+   "heartLine": "sure (it starts with /sh/), door and floor (oor says /or/ there), your",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.04.1",
    "intro": {
-    "say": "Listen: pure, cure, tour. They end with the same sound: ure. It is the short oo of book, and then /r/. In pure and cure a small /y/ slides in front, like cute. Say it with me: ure.",
+    "say": "Listen: lure, pure, tour. They end with the same sound: ure. It is the short oo of book, and then /r/. In some words a small /y/ slides in front, like pure and cure. Say it with me: ure.",
     "mouth": "Round your lips a little, like for book. Then pull your tongue back for /r/. In pure and cure, start with a tiny /y/.",
-    "accentNote": "Many speakers say sure and poor with a different vowel (shur, por). Both are fine. The spellings ure, our and oor still point to this family."
+    "accentNote": "Many speakers say sure, poor and tour with a different vowel: shur or sher, por, tor. Both are fine. The spellings ure, our and oor still point to this family."
    },
    "read": {
     "A": {
@@ -1270,6 +1447,8 @@
      "title": "The Tour"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "The tour is not far.",
     "A pure stream runs by the farm.",
@@ -1281,28 +1460,36 @@
     {
      "word": "sure",
      "note": "the s says /sh/, then ure says /ur/. Learn the whole word."
+    },
+    {
+     "word": "door",
+     "note": "Learn the whole word."
+    },
+    {
+     "word": "floor",
+     "note": "Learn the whole word."
     }
    ],
    "blendList": {
     "real": [
+     "lure",
      "pure",
      "cure",
-     "lure",
      "purely",
      "cured",
      "lured",
+     "endure",
      "tour",
      "tours",
      "detour",
      "poor",
-     "moor",
-     "endure"
+     "moor"
     ],
     "pseudo": [
-     "gure",
      "vure",
-     "zure",
-     "wure"
+     "wure",
+     "slure",
+     "trure"
     ]
    },
    "check": {
@@ -1314,10 +1501,10 @@
      "cured"
     ],
     "pseudo": [
-     "gure",
      "vure",
-     "zure",
-     "wure"
+     "wure",
+     "slure",
+     "trure"
     ],
     "dictation": [
      "cure"
@@ -1339,16 +1526,17 @@
      ],
      "blend": {
       "real": [
+       "lure",
        "pure",
        "cure",
-       "lure",
        "purely",
        "cured",
-       "lured"
+       "lured",
+       "endure"
       ],
       "pseudo": [
-       "gure",
-       "vure"
+       "vure",
+       "wure"
       ]
      },
      "spell": {
@@ -1366,12 +1554,11 @@
        "tours",
        "detour",
        "poor",
-       "moor",
-       "endure"
+       "moor"
       ],
       "pseudo": [
-       "zure",
-       "wure"
+       "slure",
+       "trure"
       ]
      },
      "spell": {
@@ -1390,16 +1577,17 @@
      ],
      "blend": {
       "real": [
+       "lure",
        "pure",
        "cure",
-       "lure",
        "purely",
        "cured",
-       "lured"
+       "lured",
+       "endure"
       ],
       "pseudo": [
-       "gure",
-       "vure"
+       "vure",
+       "wure"
       ]
      },
      "spell": {
@@ -1425,7 +1613,7 @@
      "kind": "grapheme",
      "pid": "y-uh-r",
      "ipa": "jʊɹ",
-     "label": "ure with a small y, as in pure",
+     "label": "ure with a small y in front, as in pure",
      "example": "pure"
     },
     {
@@ -1433,7 +1621,7 @@
      "kind": "grapheme",
      "pid": "uh-r",
      "ipa": "ʊɹ",
-     "label": "our says /ure/, as in tour",
+     "label": "our says /ure/ in tour (our also says /ow-er/ in hour, later)",
      "example": "tour"
     },
     {
@@ -1446,11 +1634,11 @@
     }
    ],
    "rule": {
-    "title": "ure says ur",
-    "text": "ure says /ure/, the short oo of book and then /r/: lure, endure. After p or c it often adds a small y: pure, cure. our and oor can say it too: tour, poor.",
+    "title": "ure says /ure/",
+    "text": "ure says /ure/, the short oo of book and then /r/: lure, tour, poor. In some words a small y slides in front: pure, cure, endure. Listen for it. oor says /or/ in door and floor: learn those two whole.",
     "examples": [
-     "pure",
      "lure",
+     "pure",
      "tour",
      "poor"
     ]
@@ -1535,17 +1723,17 @@
   {
    "id": "L4.08.1",
    "level": 4,
-   "title": "ey, eigh, ei: Other Ways to Spell /ay/ and /ee/",
-   "goal": "Read words with ey, eigh and ei. ey says /ay/ in they and grey, and /ee/ in key and money. eigh and ei say /ay/ in eight and vein.",
-   "newToday": "ey (they, key), eigh (eight), ei (vein): new spellings for sounds you know",
+   "title": "ey, eigh, ei: Other Ways to Spell /ee/ and /ay/",
+   "goal": "Read words with ey, eigh and ei. ey says /ee/ in key and money, and /ay/ in they and grey. eigh says /ay/ in eight, and ei says /ay/ in vein.",
+   "newToday": "ey (key, they), eigh (eight), ei (vein): new spellings for sounds you know",
    "review": "ai, ay (a_e sound); ee, ea (ee sound); gn (silent g)",
    "heartLine": "they now follows a pattern.",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.08",
    "intro": {
-    "say": "Listen: they, eight, vein. Three different spellings, and they all say /ay/, like the name of the letter a. And key, money, donkey: ey says /ee/ there. Same letters, two sounds.",
-    "mouth": "/ay/ glides from a half-open mouth to a smile. /ee/ is a smile, tongue high.",
+    "say": "Listen: key, money, donkey. The ey says /ee/. Now listen: they, grey, eight, vein. These say /ay/, like the name of the letter a. Same letters, two sounds.",
+    "mouth": "/ee/ is a smile, tongue high. /ay/ glides from a half-open mouth to a smile.",
     "accentNote": null
    },
    "read": {
@@ -1558,28 +1746,20 @@
      "title": "The Key to the Shed"
     }
    },
+   "readings": {
+    "lived": "L IH1 V D"
+   },
+   "extends": null,
    "sentences": [
     "They have eight grey hens.",
     "The monkey has a key.",
     "A donkey is in the valley.",
-    "The weight of the sleigh is not great."
+    "The bag has a weight of eight pounds."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [],
    "blendList": {
     "real": [
-     "they",
-     "grey",
-     "obey",
-     "prey",
-     "hey",
-     "eight",
-     "weigh",
-     "weight",
-     "sleigh",
-     "vein",
-     "veil",
-     "reign",
      "key",
      "money",
      "honey",
@@ -1590,29 +1770,39 @@
      "chimney",
      "kidney",
      "jockey",
-     "ceiling",
-     "eighty"
+     "they",
+     "grey",
+     "obey",
+     "prey",
+     "hey",
+     "eight",
+     "weigh",
+     "weight",
+     "sleigh",
+     "eighty",
+     "vein",
+     "veil",
+     "reign",
+     "ceiling"
     ],
     "pseudo": [
-     "twey",
-     "gleigh",
      "tonkey",
-     "lunkey"
+     "lunkey",
+     "gleigh"
     ]
    },
    "check": {
     "real": [
+     "key",
      "they",
      "eight",
      "vein",
-     "key",
      "money"
     ],
     "pseudo": [
-     "twey",
-     "gleigh",
      "tonkey",
-     "lunkey"
+     "lunkey",
+     "gleigh"
     ],
     "dictation": [
      "weigh"
@@ -1634,36 +1824,6 @@
      ],
      "blend": {
       "real": [
-       "they",
-       "grey",
-       "obey",
-       "prey",
-       "hey",
-       "eight",
-       "weigh",
-       "weight",
-       "sleigh",
-       "vein",
-       "veil",
-       "reign"
-      ],
-      "pseudo": [
-       "twey",
-       "gleigh"
-      ]
-     },
-     "spell": {
-      "words": [
-       "they",
-       "eight"
-      ]
-     }
-    },
-    {
-     "id": "D",
-     "new": [],
-     "blend": {
-      "real": [
        "key",
        "money",
        "honey",
@@ -1673,9 +1833,7 @@
        "valley",
        "chimney",
        "kidney",
-       "jockey",
-       "ceiling",
-       "eighty"
+       "jockey"
       ],
       "pseudo": [
        "tonkey",
@@ -1690,12 +1848,8 @@
      }
     },
     {
-     "id": "TD",
-     "new": [
-      "ey",
-      "eigh",
-      "ei"
-     ],
+     "id": "D",
+     "new": [],
      "blend": {
       "real": [
        "they",
@@ -1707,20 +1861,53 @@
        "weigh",
        "weight",
        "sleigh",
+       "eighty",
        "vein",
        "veil",
-       "reign"
+       "reign",
+       "ceiling"
       ],
       "pseudo": [
-       "twey",
        "gleigh"
       ]
      },
      "spell": {
       "words": [
        "they",
-       "eight",
-       "key"
+       "eight"
+      ]
+     }
+    },
+    {
+     "id": "TD",
+     "new": [
+      "ey",
+      "eigh",
+      "ei"
+     ],
+     "blend": {
+      "real": [
+       "key",
+       "money",
+       "honey",
+       "donkey",
+       "monkey",
+       "hockey",
+       "valley",
+       "chimney",
+       "kidney",
+       "jockey"
+      ],
+      "pseudo": [
+       "tonkey",
+       "lunkey"
+      ]
+     },
+     "spell": {
+      "words": [
+       "key",
+       "money",
+       "they"
       ]
      }
     }
@@ -1729,18 +1916,18 @@
     {
      "g": "ey",
      "kind": "grapheme",
-     "pid": "ey",
-     "ipa": "eɪ",
-     "label": "ey as in they",
-     "example": "they"
+     "pid": "iy",
+     "ipa": "i",
+     "label": "ey says /ee/, as in key",
+     "example": "key"
     },
     {
      "g": "ey",
      "kind": "grapheme",
-     "pid": "iy",
-     "ipa": "i",
-     "label": "ey can say /ee/, as in key",
-     "example": "key"
+     "pid": "ey",
+     "ipa": "eɪ",
+     "label": "ey can say /ay/, as in they",
+     "example": "they"
     },
     {
      "g": "eigh",
@@ -1769,12 +1956,12 @@
    ],
    "rule": {
     "title": "ey, eigh and ei",
-    "text": "eigh says /ay/: eight, weigh. ei usually says /ay/ too: vein. ey says /ay/ in short words, they, grey, and /ee/ at the end of longer words, key, money. ei says /ee/ in ceiling. If it is not a word, try the other sound.",
+    "text": "Try /ee/ first for ey: key, money, donkey. If it is not a word, flex to /ay/: they, grey, obey. eigh says /ay/: eight, weigh. ei usually says /ay/: vein. ei says /ee/ in ceiling.",
     "examples": [
+     "key",
      "they",
      "eight",
-     "vein",
-     "money"
+     "vein"
     ]
    },
    "attack": [],
@@ -1870,19 +2057,21 @@
    },
    "read": {
     "A": {
-     "text": "Ben and his mother made a castle on the sand. They often came to the beach on a hot day. \"Listen,\" said Ben. \"I can hear the waves.\" The wind began to rustle in the grass. Ben put a flag on the top of the castle. Then the tide came in and began to soften the walls. The castle fell, bit by bit. \"We can make it again,\" said his mother.",
+     "text": "Ben and his mother made a castle on the sand. They often came to the beach on a hot day. \"Listen,\" said Ben. \"I can hear the waves.\" Ben put a flag on the top of the castle. Then the tide came in and began to soften the walls. The castle fell, bit by bit. \"We can make it again,\" said his mother.",
      "title": "The Sand Castle"
     },
     "B": {
-     "text": "Ben and his mother made a castle on the sand. They often came to the beach on a hot day. \"Listen,\" said Ben. \"I can hear the waves.\" The wind began to rustle in the grass. Ben put a flag on the top of the castle. Then the tide came in and began to soften the walls. The castle fell, bit by bit. \"We can make it again,\" said his mother.",
+     "text": "Ben and his mother made a castle on the sand. They often came to the beach on a hot day. \"Listen,\" said Ben. \"I can hear the waves.\" Ben put a flag on the top of the castle. Then the tide came in and began to soften the walls. The castle fell, bit by bit. \"We can make it again,\" said his mother.",
      "title": "The Sand Castle"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "Listen to the whistle.",
     "We often rest at the castle.",
-    "Fasten the strap, then rustle the leaves.",
-    "The wet grass will soften the fall."
+    "Fasten your coat, then listen to the rain.",
+    "A bit of water will soften the old bread."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [],
@@ -1904,7 +2093,7 @@
     ],
     "pseudo": [
      "gastle",
-     "pistle",
+     "jastle",
      "dasten",
      "fisten"
     ]
@@ -1919,7 +2108,7 @@
     ],
     "pseudo": [
      "gastle",
-     "pistle",
+     "jastle",
      "dasten",
      "fisten"
     ],
@@ -1952,7 +2141,7 @@
       ],
       "pseudo": [
        "gastle",
-       "pistle"
+       "jastle"
       ]
      },
      "spell": {
@@ -2005,7 +2194,7 @@
       ],
       "pseudo": [
        "gastle",
-       "pistle"
+       "jastle"
       ]
      },
      "spell": {
@@ -2127,34 +2316,36 @@
   {
    "id": "L4.10.2",
    "level": 4,
-   "title": "ou Says Five Sounds",
-   "goal": "Read words with ou. ou says /ow/ in out, /oo/ in soup, /u/ in touch, the short oo in could, and /oa/ in shoulder. When a word does not sound right, try the next sound.",
-   "newToday": "ou as /oo/ (soup, you), /u/ (touch, young), short oo (could, would, should) and /oa/ (shoulder)",
-   "review": "ou (out, loud) (L4.6), oo, ow",
-   "heartLine": "could, would, should, you, young, country now follow a pattern. your stays tricky.",
+   "title": "ou Says /oo/ and /u/: soup, touch",
+   "goal": "Read words where ou does not say /ow/ (out): /oo/ in soup, group, you, and /u/ in touch, young, country. When a word does not sound right, try the next sound.",
+   "newToday": "ou as /oo/ (soup, you) and ou as /u/ (touch, young), next to ou as /ow/ (out)",
+   "review": "ou (out, loud) (L4.6), oo, le",
+   "heartLine": "you now follows a pattern. your stays tricky.",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.10.1",
    "intro": {
-    "say": "You already know ou in out and loud. But ou is a busy spelling. In soup it says /oo/. In touch it says /u/. In could it says the short oo of book. Listen: out, soup, touch, could. Same letters, new sounds.",
+    "say": "You know ou in out and loud. But ou is a busy spelling. In soup it says /oo/. In touch it says /u/. Listen: out, soup, touch. Same letters, new sounds.",
     "mouth": "Say each one slowly and watch your lips: /ow/ opens wide, /oo/ rounds small, /u/ is relaxed.",
     "accentNote": null
    },
    "read": {
     "A": {
-     "text": "A young man made soup for a group of his pals. He mixed the pot round and round. Too much salt went in. \"Not good,\" he said, \"now I have trouble!\" One pal took a sip of the soup. \"It is a bit salty,\" she said. \"You could add some milk.\" He did, and the soup was fine. They sat on the grass with the pot and ate the whole lot.",
+     "text": "A young man made soup for a group of his pals. He mixed the pot round and round. Too much salt went in. \"No!\" he said. \"It is too salty.\" One pal took a sip. \"Add some milk,\" she said. He did, and the soup was fine. They sat on the grass with the pot and ate the whole lot.",
      "title": "The Salty Soup"
     },
     "B": {
-     "text": "A young man made soup for a group of his pals. He mixed the pot round and round. Too much salt went in. \"Not good,\" he said, \"now I have trouble!\" One pal took a sip of the soup. \"It is a bit salty,\" she said. \"You could add some milk.\" He did, and the soup was fine. They sat on the grass with the pot and ate the whole lot.",
+     "text": "A young man made soup for a group of his pals. He mixed the pot round and round. Too much salt went in. \"No!\" he said. \"It is too salty.\" One pal took a sip. \"Add some milk,\" she said. He did, and the soup was fine. They sat on the grass with the pot and ate the whole lot.",
      "title": "The Salty Soup"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "Stir the soup in the round pot.",
     "You can touch the soft young pup.",
-    "The group has trouble with the double lock.",
-    "She could not hear the loud youth."
+    "A young couple sat in the country.",
+    "The youth gave a loud shout."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [
@@ -2179,38 +2370,22 @@
      "double",
      "trouble",
      "touchy",
-     "shoulder",
-     "boulder",
-     "could",
-     "would",
-     "should",
      "mouth",
      "round"
     ],
-    "pseudo": [
-     "bloud",
-     "vound",
-     "gloun",
-     "plount",
-     "frouch"
-    ]
+    "pseudo": []
    },
    "check": {
     "real": [
      "out",
      "soup",
      "touch",
-     "could",
-     "young"
-    ],
-    "pseudo": [
-     "bloud",
-     "vound",
-     "gloun",
-     "plount"
-    ],
-    "dictation": [
+     "young",
      "group"
+    ],
+    "pseudo": [],
+    "dictation": [
+     "soup"
     ],
     "bar": {
      "ratio": 0.9,
@@ -2222,9 +2397,7 @@
    "sittings": [
     {
      "id": "T",
-     "new": [
-      "ould"
-     ],
+     "new": [],
      "blend": {
       "real": [
        "out",
@@ -2238,10 +2411,7 @@
        "young",
        "country"
       ],
-      "pseudo": [
-       "bloud",
-       "vound"
-      ]
+      "pseudo": []
      },
      "spell": {
       "words": [
@@ -2259,32 +2429,21 @@
        "double",
        "trouble",
        "touchy",
-       "shoulder",
-       "boulder",
-       "could",
-       "would",
-       "should",
        "mouth",
        "round"
       ],
-      "pseudo": [
-       "gloun",
-       "plount",
-       "frouch"
-      ]
+      "pseudo": []
      },
      "spell": {
       "words": [
-       "could",
-       "young"
+       "young",
+       "group"
       ]
      }
     },
     {
      "id": "TD",
-     "new": [
-      "ould"
-     ],
+     "new": [],
      "blend": {
       "real": [
        "out",
@@ -2298,16 +2457,13 @@
        "young",
        "country"
       ],
-      "pseudo": [
-       "bloud",
-       "vound"
-      ]
+      "pseudo": []
      },
      "spell": {
       "words": [
        "soup",
        "touch",
-       "could"
+       "young"
       ]
      }
     }
@@ -2336,32 +2492,16 @@
      "ipa": "ʌ",
      "label": "ou says /u/, as in touch",
      "example": "touch"
-    },
-    {
-     "g": "ould",
-     "kind": "pattern",
-     "pid": "uh-d",
-     "ipa": "ʊd",
-     "label": "ould says the short oo, as in could",
-     "example": "could"
-    },
-    {
-     "g": "ou",
-     "kind": "grapheme",
-     "pid": "ow",
-     "ipa": "oʊ",
-     "label": "ou can say /oa/, as in shoulder",
-     "example": "shoulder"
     }
    ],
    "rule": {
-    "title": "ou has five sounds",
-    "text": "Try /ow/ first, out. If it is not a word, flex: /oo/, soup, then /u/, touch. The chunk ould says the short oo: could, would, should. In shoulder it says /oa/.",
+    "title": "ou has three sounds here",
+    "text": "Try /ow/ first, out. If it is not a word, flex: /oo/, soup, group, you, then /u/, touch, young, country, double.",
     "examples": [
      "out",
      "soup",
      "touch",
-     "could"
+     "young"
     ]
    },
    "attack": [],
@@ -2369,9 +2509,7 @@
     "A": [
      {
       "id": "T",
-      "new": [
-       "ould"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -2379,7 +2517,7 @@
        "spell"
       ],
       "mini": true,
-      "label": "ou, ould"
+      "label": "ou"
      },
      {
       "id": "D",
@@ -2408,9 +2546,7 @@
     "B": [
      {
       "id": "TD",
-      "new": [
-       "ould"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -2419,7 +2555,7 @@
        "tricky"
       ],
       "keepGoing": true,
-      "label": "ou, ould"
+      "label": "ou"
      },
      {
       "id": "D",
@@ -2440,74 +2576,280 @@
   {
    "id": "L4.10.3",
    "level": 4,
-   "title": "ough and augh: Letters with Many Sounds",
-   "goal": "Read common words with ough and augh. ough has the most sounds of any spelling in English: though, through, tough, cough, bought, bough. Learn them in word families, and try the next family when a word does not sound right.",
-   "newToday": "ough (6 sounds) and augh (2 sounds), learned as word families",
-   "review": "gh (L4.9), ou (all five sounds), al, aw, au",
-   "heartLine": "enough, laugh (still tricky, but now they match a family)",
+   "title": "ould and the ou in shoulder",
+   "goal": "Read could, would and should (ould says the short oo of book) and the two words with ou as /oa/: shoulder, boulder.",
+   "newToday": "the chunk ould (could, would, should) and ou as /oa/ (shoulder, boulder)",
+   "review": "ou (all three sounds so far); oo (book)",
+   "heartLine": "could, would, should now follow a pattern.",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.10.2",
    "intro": {
-    "say": "ough is the busiest spelling in English. It can say /oa/ in though, /oo/ in through, /uf/ in tough, /off/ in cough, and /aw/ in bought. We learn it in families. Listen: though, through, tough, cough, bought.",
-    "mouth": "Do not try to sound out ough letter by letter. Learn each family as a group, and say each word aloud.",
+    "say": "Three small words end the same way: could, would, should. The ould says the short oo of book, and the l is silent. And in shoulder and boulder, ou says /oa/. Listen: could, should, shoulder.",
+    "mouth": "Round your lips a little for the book sound: could, would, should.",
     "accentNote": null
    },
    "read": {
     "A": {
-     "text": "Sam and his daughter set off on a rough road. Though the road was long, they did not stop. They went through a dark wood and up a steep hill. Sam began to cough, and his daughter gave him a drink. \"It is tough,\" he said, \"but we will not quit.\" At the top they sat, and they both began to laugh. They thought it was the best day they had ever had.",
-     "title": "The Rough Road"
+     "text": "Dan went on a hike. A big boulder sat in the path. \"I could move it,\" he said, \"but I should not hurt my shoulder.\" He sat and had a snack. A bit later, a friend came to help. They pushed as one, and the boulder moved off the path.",
+     "title": "The Boulder"
     },
     "B": {
-     "text": "Sam and his daughter set off on a rough road. Though the road was long, they did not stop. They went through a dark wood and up a steep hill. Sam began to cough, and his daughter gave him a drink. \"It is tough,\" he said, \"but we will not quit.\" At the top they sat, and they both began to laugh. They thought it was the best day they had ever had.",
-     "title": "The Rough Road"
+     "text": "Dan went on a hike. A big boulder sat in the path. \"I could move it,\" he said, \"but I should not hurt my shoulder.\" He sat and had a snack. A bit later, a friend came to help. They pushed as one, and the boulder moved off the path.",
+     "title": "The Boulder"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
-    "I thought I bought a loaf, but it was dough.",
-    "It is tough to cough and laugh.",
-    "The cat caught a bug and brought it to the barn.",
-    "Although it was rough, they fought on."
+    "I could not lift the boulder.",
+    "You should rest your shoulder.",
+    "He would help if he could.",
+    "She sat on the boulder."
    ],
    "contentVersion": "2026.11.pending",
-   "heart": [
-    {
-     "word": "enough",
-     "note": "e says /i/ and ough says /uf/. Learn the whole word."
-    }
-   ],
+   "heart": [],
    "blendList": {
     "real": [
-     "though",
-     "dough",
-     "although",
-     "through",
-     "tough",
-     "rough",
-     "cough",
-     "bought",
-     "thought",
-     "brought",
-     "fought",
-     "ought",
-     "bough",
-     "drought",
-     "trough",
-     "laugh",
-     "caught",
-     "taught",
-     "daughter",
-     "naughty"
+     "could",
+     "would",
+     "should",
+     "shoulder",
+     "boulder"
     ],
     "pseudo": []
    },
    "check": {
     "real": [
+     "could",
+     "would",
+     "should",
+     "shoulder",
+     "boulder"
+    ],
+    "pseudo": [],
+    "dictation": [
+     "should"
+    ],
+    "bar": {
+     "ratio": 0.9,
+     "source": "lesson",
+     "raw": "≥90%"
+    },
+    "firstAttemptOnly": true
+   },
+   "sittings": [
+    {
+     "id": "T",
+     "new": [
+      "ould"
+     ],
+     "blend": {
+      "real": [
+       "could",
+       "would",
+       "should"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "could"
+      ]
+     }
+    },
+    {
+     "id": "D",
+     "new": [],
+     "blend": {
+      "real": [
+       "shoulder",
+       "boulder"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "should"
+      ]
+     }
+    },
+    {
+     "id": "TD",
+     "new": [
+      "ould"
+     ],
+     "blend": {
+      "real": [
+       "could",
+       "would",
+       "should"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "could",
+       "should"
+      ]
+     }
+    }
+   ],
+   "units": [
+    {
+     "g": "ould",
+     "kind": "pattern",
+     "pid": "uh-d",
+     "ipa": "ʊd",
+     "label": "ould says the short oo, as in could",
+     "example": "could"
+    },
+    {
+     "g": "ou",
+     "kind": "grapheme",
+     "pid": "ow",
+     "ipa": "oʊ",
+     "label": "ou can say /oa/, as in shoulder",
+     "example": "shoulder"
+    }
+   ],
+   "rule": {
+    "title": "ould and shoulder",
+    "text": "The chunk ould says the short oo of book: could, would, should. The l is silent. In shoulder and boulder, ou says /oa/.",
+    "examples": [
+     "could",
+     "would",
+     "should",
+     "shoulder"
+    ]
+   },
+   "attack": [],
+   "appSittings": {
+    "A": [
+     {
+      "id": "T",
+      "new": [
+       "ould"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "mini": true,
+      "label": "ould, ou"
+     },
+     {
+      "id": "D",
+      "new": [],
+      "steps": [
+       "warm",
+       "blend",
+       "spell"
+      ],
+      "mini": true
+     },
+     {
+      "id": "R",
+      "steps": [
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ],
+    "B": [
+     {
+      "id": "TD",
+      "new": [
+       "ould"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "keepGoing": true,
+      "label": "ould, ou"
+     },
+     {
+      "id": "D",
+      "steps": [
+       "warm",
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L4.10.4",
+   "level": 4,
+   "title": "ough, part 1: bought and though",
+   "goal": "Read the common words with ough that rhyme with bought (/aw/ + t) and with though (/oa/). ough has many sounds: learn these two families first, by heart, and say each word aloud.",
+   "newToday": "ough as /aw/ (bought, thought, brought, fought, ought) and as /oa/ (though, dough, although)",
+   "review": "gh (L4.9), ou, al, aw, au",
+   "heartLine": "none new",
+   "source": "tools/data/pending_spec.py",
+   "status": "pending-audio",
+   "placedAfter": "L4.10.3",
+   "intro": {
+    "say": "ough is the busiest spelling in English. Today we learn two families. In bought, thought and brought it says /aw/. In though and dough it says /oa/. Listen: bought, though.",
+    "mouth": "Do not sound ough out letter by letter. Learn each family as a group, and say each word aloud.",
+    "accentNote": "Many speakers say bought and thought with the same vowel as hot. If that is how you say them, say them your way: the family is the same."
+   },
+   "read": {
+    "A": {
+     "text": "Sam bought a loaf at the shop. He brought it home, though it was late, and cut it. It was dough! \"I thought it was bread,\" said Sam. He went back to the shop. The man said sorry and gave him a good loaf.",
+     "title": "The Loaf"
+    },
+    "B": {
+     "text": "Sam bought a loaf at the shop. He brought it home, though it was late, and cut it. It was dough! \"I thought it was bread,\" said Sam. He went back to the shop. The man said sorry and gave him a good loaf.",
+     "title": "The Loaf"
+    }
+   },
+   "readings": {},
+   "extends": null,
+   "sentences": [
+    "I thought I bought a loaf, but it was dough.",
+    "They brought bread, though it was late.",
+    "Although it was late, they fought on.",
+    "You ought to rest."
+   ],
+   "contentVersion": "2026.11.pending",
+   "heart": [],
+   "blendList": {
+    "real": [
+     "bought",
+     "thought",
+     "brought",
+     "fought",
+     "ought",
      "though",
-     "through",
-     "tough",
-     "cough",
-     "bought"
+     "dough",
+     "although"
+    ],
+    "pseudo": []
+   },
+   "check": {
+    "real": [
+     "bought",
+     "thought",
+     "brought",
+     "though",
+     "dough"
     ],
     "pseudo": [],
     "dictation": [
@@ -2524,18 +2866,10 @@
     {
      "id": "T",
      "new": [
-      "ough",
-      "augh"
+      "ough"
      ],
      "blend": {
       "real": [
-       "though",
-       "dough",
-       "although",
-       "through",
-       "tough",
-       "rough",
-       "cough",
        "bought",
        "thought",
        "brought",
@@ -2546,7 +2880,243 @@
      },
      "spell": {
       "words": [
+       "bought"
+      ]
+     }
+    },
+    {
+     "id": "D",
+     "new": [],
+     "blend": {
+      "real": [
        "though",
+       "dough",
+       "although"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "though"
+      ]
+     }
+    },
+    {
+     "id": "TD",
+     "new": [
+      "ough"
+     ],
+     "blend": {
+      "real": [
+       "bought",
+       "thought",
+       "brought",
+       "fought",
+       "ought"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "bought",
+       "though"
+      ]
+     }
+    }
+   ],
+   "units": [
+    {
+     "g": "ough",
+     "kind": "grapheme",
+     "pid": "ao",
+     "ipa": "ɔ",
+     "label": "ough says /aw/, as in bought",
+     "example": "bought"
+    },
+    {
+     "g": "ough",
+     "kind": "grapheme",
+     "pid": "ow",
+     "ipa": "oʊ",
+     "label": "ough says /oa/, as in though",
+     "example": "though"
+    }
+   ],
+   "rule": {
+    "title": "Two ough families",
+    "text": "ough has many sounds. Learn these two families by heart: bought, thought, brought, fought, ought say /aw/ and then t. though, dough, although say /oa/.",
+    "examples": [
+     "bought",
+     "thought",
+     "though",
+     "dough"
+    ]
+   },
+   "attack": [],
+   "appSittings": {
+    "A": [
+     {
+      "id": "T",
+      "new": [
+       "ough"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "mini": true,
+      "label": "ough"
+     },
+     {
+      "id": "D",
+      "new": [],
+      "steps": [
+       "warm",
+       "blend",
+       "spell"
+      ],
+      "mini": true
+     },
+     {
+      "id": "R",
+      "steps": [
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ],
+    "B": [
+     {
+      "id": "TD",
+      "new": [
+       "ough"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "keepGoing": true,
+      "label": "ough"
+     },
+     {
+      "id": "D",
+      "steps": [
+       "warm",
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L4.10.5",
+   "level": 4,
+   "title": "ough, part 2: tough and cough",
+   "goal": "Read the ough words that end in an f sound: tough and rough (/uf/), cough and trough (/off/). Three more common ough words are tricky words: through, bough, drought.",
+   "newToday": "ough as /uf/ (tough, rough) and /off/ (cough, trough)",
+   "review": "ough (bought, though), gh = /f/ (L4.9)",
+   "heartLine": "through, bough, drought, enough: learn them whole",
+   "source": "tools/data/pending_spec.py",
+   "status": "pending-audio",
+   "placedAfter": "L4.10.4",
+   "intro": {
+    "say": "Two more ough families end in an f sound. In tough and rough it says /uf/. In cough and trough it says /off/. Listen: tough, rough, cough. Three more words you should learn whole: through, bough, drought.",
+    "mouth": "tough and rough rhyme with stuff. cough and trough rhyme with off.",
+    "accentNote": "Many speakers say cough and trough with the same vowel as hot. Say them your way: the family is the same."
+   },
+   "read": {
+    "A": {
+     "text": "Sam and his son set off on a rough road. Though the road was long, they did not stop. They went through a dark wood and up a steep hill. Sam began to cough, and his son gave him a drink. \"It is tough,\" he said, \"but we will not quit.\" At the top they sat and began to laugh. They thought it was the best day they had ever had.",
+     "title": "The Rough Road"
+    },
+    "B": {
+     "text": "Sam and his son set off on a rough road. Though the road was long, they did not stop. They went through a dark wood and up a steep hill. Sam began to cough, and his son gave him a drink. \"It is tough,\" he said, \"but we will not quit.\" At the top they sat and began to laugh. They thought it was the best day they had ever had.",
+     "title": "The Rough Road"
+    }
+   },
+   "readings": {},
+   "extends": null,
+   "sentences": [
+    "The road was rough, and the walk was tough.",
+    "I have a cough, so I will rest.",
+    "A pig ate from the trough.",
+    "We had enough soup."
+   ],
+   "contentVersion": "2026.11.pending",
+   "heart": [
+    {
+     "word": "through",
+     "note": "Learn the whole word."
+    },
+    {
+     "word": "bough",
+     "note": "Learn the whole word."
+    },
+    {
+     "word": "drought",
+     "note": "Learn the whole word."
+    },
+    {
+     "word": "enough",
+     "note": "e says /i/ and ough says /uf/. Learn the whole word."
+    }
+   ],
+   "blendList": {
+    "real": [
+     "tough",
+     "rough",
+     "cough",
+     "trough"
+    ],
+    "pseudo": []
+   },
+   "check": {
+    "real": [
+     "tough",
+     "rough",
+     "cough",
+     "trough",
+     "bought"
+    ],
+    "pseudo": [],
+    "dictation": [
+     "rough"
+    ],
+    "bar": {
+     "ratio": 0.9,
+     "source": "lesson",
+     "raw": "≥90%"
+    },
+    "firstAttemptOnly": true
+   },
+   "sittings": [
+    {
+     "id": "T",
+     "new": [],
+     "blend": {
+      "real": [
+       "tough",
+       "rough"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
        "tough"
       ]
      }
@@ -2556,73 +3126,36 @@
      "new": [],
      "blend": {
       "real": [
-       "bough",
-       "drought",
-       "trough",
-       "laugh",
-       "caught",
-       "taught",
-       "daughter",
-       "naughty"
+       "cough",
+       "trough"
       ],
       "pseudo": []
      },
      "spell": {
       "words": [
-       "through",
-       "caught"
+       "cough"
       ]
      }
     },
     {
      "id": "TD",
-     "new": [
-      "ough",
-      "augh"
-     ],
+     "new": [],
      "blend": {
       "real": [
-       "though",
-       "dough",
-       "although",
-       "through",
        "tough",
-       "rough",
-       "cough",
-       "bought",
-       "thought",
-       "brought",
-       "fought",
-       "ought"
+       "rough"
       ],
       "pseudo": []
      },
      "spell": {
       "words": [
-       "though",
        "tough",
-       "through"
+       "cough"
       ]
      }
     }
    ],
    "units": [
-    {
-     "g": "ough",
-     "kind": "grapheme",
-     "pid": "ow",
-     "ipa": "oʊ",
-     "label": "ough as in though",
-     "example": "though"
-    },
-    {
-     "g": "ough",
-     "kind": "grapheme",
-     "pid": "uw",
-     "ipa": "u",
-     "label": "ough says /oo/, as in through",
-     "example": "through"
-    },
     {
      "g": "ough",
      "kind": "grapheme",
@@ -2638,48 +3171,16 @@
      "ipa": "ɔf",
      "label": "ough says /off/, as in cough",
      "example": "cough"
-    },
-    {
-     "g": "ough",
-     "kind": "grapheme",
-     "pid": "ao",
-     "ipa": "ɔ",
-     "label": "ough says /aw/, as in bought",
-     "example": "bought"
-    },
-    {
-     "g": "ough",
-     "kind": "grapheme",
-     "pid": "aw",
-     "ipa": "aʊ",
-     "label": "ough says /ow/, as in bough",
-     "example": "bough"
-    },
-    {
-     "g": "augh",
-     "kind": "grapheme",
-     "pid": "ae-f",
-     "ipa": "æf",
-     "label": "augh says /af/, as in laugh",
-     "example": "laugh"
-    },
-    {
-     "g": "augh",
-     "kind": "grapheme",
-     "pid": "ao",
-     "ipa": "ɔ",
-     "label": "augh says /aw/, as in caught",
-     "example": "caught"
     }
    ],
    "rule": {
-    "title": "ough is learned in families",
-    "text": "ough has six sounds: though, dough (/oa/); through (/oo/); tough, rough (/uf/); cough, trough (/off/); bought, thought, brought, fought, ought (/aw/ + t); bough, drought (/ow/). augh says /af/ in laugh and /aw/ in caught, taught. For a new word, try each family in turn.",
+    "title": "ough that ends in f",
+    "text": "tough and rough say /uf/. cough and trough say /off/. If one does not sound right, try the other. through, bough and drought are tricky words: learn them whole.",
     "examples": [
-     "though",
-     "through",
      "tough",
-     "bought"
+     "rough",
+     "cough",
+     "trough"
     ]
    },
    "attack": [],
@@ -2687,10 +3188,7 @@
     "A": [
      {
       "id": "T",
-      "new": [
-       "ough",
-       "augh"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -2698,7 +3196,7 @@
        "spell"
       ],
       "mini": true,
-      "label": "ough, augh"
+      "label": "ough"
      },
      {
       "id": "D",
@@ -2727,10 +3225,7 @@
     "B": [
      {
       "id": "TD",
-      "new": [
-       "ough",
-       "augh"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -2739,7 +3234,233 @@
        "tricky"
       ],
       "keepGoing": true,
-      "label": "ough, augh"
+      "label": "ough"
+     },
+     {
+      "id": "D",
+      "steps": [
+       "warm",
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L4.10.6",
+   "level": 4,
+   "title": "augh: laugh and caught",
+   "goal": "Read the common words with augh: laugh (/af/) and caught, taught, daughter, naughty (/aw/).",
+   "newToday": "augh as /af/ (laugh) and /aw/ (caught, taught)",
+   "review": "ough (all families); au (L4.7)",
+   "heartLine": "laugh now follows a pattern.",
+   "source": "tools/data/pending_spec.py",
+   "status": "pending-audio",
+   "placedAfter": "L4.10.5",
+   "intro": {
+    "say": "augh has two sounds. In laugh it says /af/. In caught, taught and daughter it says /aw/. Listen: laugh, caught, taught.",
+    "mouth": "laugh rhymes with half. caught rhymes with taught.",
+    "accentNote": "Many speakers say caught and taught with the same vowel as hot. Say them your way."
+   },
+   "read": {
+    "A": {
+     "text": "Ben had a daughter. She taught him a new game. He tried to catch the ball, but he dropped it. Then he caught it with one hand. The next day the naughty pup caught the ball first, and they all laughed.",
+     "title": "A New Game"
+    },
+    "B": {
+     "text": "Ben had a daughter. She taught him a new game. He tried to catch the ball, but he dropped it. Then he caught it with one hand. The next day the naughty pup caught the ball first, and they all laughed.",
+     "title": "A New Game"
+    }
+   },
+   "readings": {},
+   "extends": null,
+   "sentences": [
+    "The class laughed at the joke.",
+    "She caught the ball.",
+    "My daughter taught me a game.",
+    "The naughty pup ran off."
+   ],
+   "contentVersion": "2026.11.pending",
+   "heart": [],
+   "blendList": {
+    "real": [
+     "caught",
+     "taught",
+     "daughter",
+     "naughty",
+     "laugh",
+     "laughed",
+     "laughing"
+    ],
+    "pseudo": []
+   },
+   "check": {
+    "real": [
+     "caught",
+     "taught",
+     "daughter",
+     "naughty",
+     "laugh"
+    ],
+    "pseudo": [],
+    "dictation": [
+     "caught"
+    ],
+    "bar": {
+     "ratio": 0.9,
+     "source": "lesson",
+     "raw": "≥90%"
+    },
+    "firstAttemptOnly": true
+   },
+   "sittings": [
+    {
+     "id": "T",
+     "new": [
+      "augh"
+     ],
+     "blend": {
+      "real": [
+       "caught",
+       "taught",
+       "daughter",
+       "naughty"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "caught"
+      ]
+     }
+    },
+    {
+     "id": "D",
+     "new": [],
+     "blend": {
+      "real": [
+       "laugh",
+       "laughed",
+       "laughing"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "laugh"
+      ]
+     }
+    },
+    {
+     "id": "TD",
+     "new": [
+      "augh"
+     ],
+     "blend": {
+      "real": [
+       "caught",
+       "taught",
+       "daughter",
+       "naughty"
+      ],
+      "pseudo": []
+     },
+     "spell": {
+      "words": [
+       "caught",
+       "laugh"
+      ]
+     }
+    }
+   ],
+   "units": [
+    {
+     "g": "augh",
+     "kind": "grapheme",
+     "pid": "ao",
+     "ipa": "ɔ",
+     "label": "augh says /aw/, as in caught",
+     "example": "caught"
+    },
+    {
+     "g": "augh",
+     "kind": "grapheme",
+     "pid": "ae-f",
+     "ipa": "æf",
+     "label": "augh says /af/, as in laugh",
+     "example": "laugh"
+    }
+   ],
+   "rule": {
+    "title": "augh",
+    "text": "augh says /af/ in laugh and /aw/ in caught, taught, daughter, naughty. Try /aw/ first. If it is not a word, try /af/.",
+    "examples": [
+     "caught",
+     "taught",
+     "daughter",
+     "laugh"
+    ]
+   },
+   "attack": [],
+   "appSittings": {
+    "A": [
+     {
+      "id": "T",
+      "new": [
+       "augh"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "mini": true,
+      "label": "augh"
+     },
+     {
+      "id": "D",
+      "new": [],
+      "steps": [
+       "warm",
+       "blend",
+       "spell"
+      ],
+      "mini": true
+     },
+     {
+      "id": "R",
+      "steps": [
+       "read"
+      ]
+     },
+     {
+      "id": "X",
+      "steps": [
+       "check"
+      ]
+     }
+    ],
+    "B": [
+     {
+      "id": "TD",
+      "new": [
+       "augh"
+      ],
+      "steps": [
+       "teach",
+       "rule",
+       "blend",
+       "spell"
+      ],
+      "keepGoing": true,
+      "label": "augh"
      },
      {
       "id": "D",
@@ -2761,10 +3482,10 @@
    "id": "L4.11.1",
    "level": 4,
    "title": "The Buzzing Sound: zh",
-   "goal": "Hear and read the sound /zh/, the buzzing twin of /sh/, in measure, treasure, vision and beige.",
-   "newToday": "the sound /zh/ (ʒ); spellings sure (measure), sion (vision), ge (beige)",
+   "goal": "Live L4.11 has sion saying /zhun/ in vision, without naming the sound. This names the sound /zh/, the buzzing twin of /sh/, and shows its other spellings: s in measure, and ge in beige.",
+   "newToday": "the sound /zh/ (ʒ): s between vowels (measure), sion (vision), ge (beige)",
    "review": "sh, -sion, -tion, ge (soft g)",
-   "heartLine": "garage (the last sound is /zh/)",
+   "heartLine": "garage (the last sound is /zh/); sure keeps its /sh/ (see the ure lesson)",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.11",
@@ -2783,11 +3504,13 @@
      "title": "The Map"
     }
    },
+   "readings": {},
+   "extends": "L4.11",
    "sentences": [
-    "It is a pleasure to measure the treasure.",
+    "Use a tape to measure the box.",
+    "It is a pleasure to see you.",
     "A beige hat is on the shelf.",
-    "Pam has good vision.",
-    "I read this version of the story."
+    "Pam has good vision."
    ],
    "contentVersion": "2026.11.pending",
    "heart": [
@@ -2801,19 +3524,17 @@
      "measure",
      "pleasure",
      "treasure",
+     "leisure",
      "vision",
      "division",
-     "leisure",
      "fusion",
-     "version",
      "beige"
     ],
     "pseudo": [
-     "lision",
-     "bosion",
-     "tusion",
-     "kesion",
-     "nision"
+     "fasure",
+     "dasure",
+     "nision",
+     "pision"
     ]
    },
    "check": {
@@ -2825,11 +3546,10 @@
      "pleasure"
     ],
     "pseudo": [
-     "lision",
-     "bosion",
-     "tusion",
-     "kesion",
-     "nision"
+     "fasure",
+     "dasure",
+     "nision",
+     "pision"
     ],
     "dictation": [
      "measure"
@@ -2844,20 +3564,17 @@
    "sittings": [
     {
      "id": "T",
-     "new": [
-      "sure"
-     ],
+     "new": [],
      "blend": {
       "real": [
        "measure",
        "pleasure",
        "treasure",
-       "vision",
-       "division"
+       "leisure"
       ],
       "pseudo": [
-       "lision",
-       "bosion"
+       "fasure",
+       "dasure"
       ]
      },
      "spell": {
@@ -2871,15 +3588,14 @@
      "new": [],
      "blend": {
       "real": [
-       "leisure",
+       "vision",
+       "division",
        "fusion",
-       "version",
        "beige"
       ],
       "pseudo": [
-       "tusion",
-       "kesion",
-       "nision"
+       "nision",
+       "pision"
       ]
      },
      "spell": {
@@ -2891,20 +3607,17 @@
     },
     {
      "id": "TD",
-     "new": [
-      "sure"
-     ],
+     "new": [],
      "blend": {
       "real": [
        "measure",
        "pleasure",
        "treasure",
-       "vision",
-       "division"
+       "leisure"
       ],
       "pseudo": [
-       "lision",
-       "bosion"
+       "fasure",
+       "dasure"
       ]
      },
      "spell": {
@@ -2918,11 +3631,11 @@
    ],
    "units": [
     {
-     "g": "sure",
-     "kind": "pattern",
-     "pid": "zh-er",
-     "ipa": "ʒɝ",
-     "label": "sure says /zher/, as in measure",
+     "g": "s",
+     "kind": "grapheme",
+     "pid": "zh",
+     "ipa": "ʒ",
+     "label": "s between vowels can say /zh/, as in measure",
      "example": "measure"
     },
     {
@@ -2930,7 +3643,7 @@
      "kind": "grapheme",
      "pid": "zh-ah-n",
      "ipa": "ʒʌn",
-     "label": "sion says /zhun/ after a vowel, as in vision",
+     "label": "sion after a vowel says /zhun/, as in vision",
      "example": "vision"
     },
     {
@@ -2944,7 +3657,7 @@
    ],
    "rule": {
     "title": "The sound zh",
-    "text": "/zh/ is the buzzing twin of /sh/. It has no letter of its own. It is spelled s in sure and sion (measure, vision) and ge in some words (beige). In -sure, the sound is /zher/.",
+    "text": "/zh/ is the buzzing twin of /sh/. It has no letter of its own. The letter s can say /zh/ between two vowel sounds: measure, treasure, pleasure. sion after a vowel says /zhun/: vision, division. ge says /zh/ in beige. After n or s it is /sh/ instead: tension, mission.",
     "examples": [
      "measure",
      "vision",
@@ -2957,9 +3670,7 @@
     "A": [
      {
       "id": "T",
-      "new": [
-       "sure"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -2967,7 +3678,7 @@
        "spell"
       ],
       "mini": true,
-      "label": "sure, sion, ge"
+      "label": "s, sion, ge"
      },
      {
       "id": "D",
@@ -2996,9 +3707,7 @@
     "B": [
      {
       "id": "TD",
-      "new": [
-       "sure"
-      ],
+      "new": [],
       "steps": [
        "teach",
        "rule",
@@ -3007,7 +3716,7 @@
        "tricky"
       ],
       "keepGoing": true,
-      "label": "sure, sion, ge"
+      "label": "s, sion, ge"
      },
      {
       "id": "D",
@@ -3029,7 +3738,7 @@
    "id": "L4.12.1",
    "level": 4,
    "title": "The Weakest Sound: uh (schwa)",
-   "goal": "Hear and read the weak /uh/ (schwa), the most common vowel sound in English. It hides in the syllable you do not stress: about, sofa, banana, listen.",
+   "goal": "Live L4.12 ends its rule with one line, \"unstressed vowels often say uh\". This names the weak /uh/ (schwa), the most common vowel sound in English, plays it, and practises it: about, sofa, banana, lemon.",
    "newToday": "the weak /uh/ sound (ə), spelled by any vowel letter in a weak syllable",
    "review": "Syllable division (L4.12); open and closed syllables; consonant-le",
    "heartLine": "a, the, of, to (the commonest weak-vowel words)",
@@ -3043,14 +3752,16 @@
    },
    "read": {
     "A": {
-     "text": "Mom has a lemon tree. A robin sat in it all day. \"Do not go away,\" said Ben to the robin. Mom took a lemon and made a drink. Ben had the drink on the porch, and the robin hopped about. When Ben got up, the bird flew into the tree. \"Come back again,\" said Ben.",
+     "text": "Mom has a lemon tree. A robin sat in it all day. \"Do not go away,\" said Ben to the robin. Mom took a lemon and made a drink. Ben had the drink on the porch, and the robin hopped about. When Ben got up, the bird flew up to the tree. \"Come back again,\" said Ben.",
      "title": "The Lemon Tree"
     },
     "B": {
-     "text": "Mom has a lemon tree. A robin sat in it all day. \"Do not go away,\" said Ben to the robin. Mom took a lemon and made a drink. Ben had the drink on the porch, and the robin hopped about. When Ben got up, the bird flew into the tree. \"Come back again,\" said Ben.",
+     "text": "Mom has a lemon tree. A robin sat in it all day. \"Do not go away,\" said Ben to the robin. Mom took a lemon and made a drink. Ben had the drink on the porch, and the robin hopped about. When Ben got up, the bird flew up to the tree. \"Come back again,\" said Ben.",
      "title": "The Lemon Tree"
     }
    },
+   "readings": {},
+   "extends": "L4.12",
    "sentences": [
     "I sat on a sofa and ate a banana.",
     "A robin sat on the wagon.",
@@ -3103,10 +3814,9 @@
     ],
     "pseudo": [
      "zemma",
-     "pidon",
+     "hivet",
      "bunam",
-     "kelab",
-     "sabon"
+     "wemit"
     ]
    },
    "check": {
@@ -3119,10 +3829,9 @@
     ],
     "pseudo": [
      "zemma",
-     "pidon",
+     "hivet",
      "bunam",
-     "kelab",
-     "sabon"
+     "wemit"
     ],
     "dictation": [
      "sofa"
@@ -3155,7 +3864,7 @@
       ],
       "pseudo": [
        "zemma",
-       "pidon"
+       "hivet"
       ]
      },
      "spell": {
@@ -3184,8 +3893,7 @@
       ],
       "pseudo": [
        "bunam",
-       "kelab",
-       "sabon"
+       "wemit"
       ]
      },
      "spell": {
@@ -3215,7 +3923,7 @@
       ],
       "pseudo": [
        "zemma",
-       "pidon"
+       "hivet"
       ]
      },
      "spell": {
@@ -3346,6 +4054,8 @@
      "title": "Three Hills"
     }
    },
+   "readings": {},
+   "extends": null,
    "sentences": [
     "The cat is fat, the dog is fatter, and the pig is the fattest.",
     "This is the biggest hill and that is the smallest.",
@@ -3375,7 +4085,6 @@
      "easiest",
      "best",
      "nest",
-     "forest",
      "taller",
      "bigger",
      "nicer"
@@ -3384,7 +4093,7 @@
      "blunkest",
      "glumpest",
      "stimpest",
-     "frendest"
+     "crenkest"
     ]
    },
    "check": {
@@ -3399,7 +4108,7 @@
      "blunkest",
      "glumpest",
      "stimpest",
-     "frendest"
+     "crenkest"
     ],
     "dictation": [
      "tallest"
@@ -3455,15 +4164,13 @@
        "easiest",
        "best",
        "nest",
-       "forest",
        "taller",
        "bigger",
        "nicer"
       ],
       "pseudo": [
        "stimpest",
-       "frendest",
-       "blunkest"
+       "crenkest"
       ]
      },
      "spell": {
@@ -3516,7 +4223,7 @@
    ],
    "rule": {
     "title": "-er and -est",
-    "text": "-er means more: tall, taller. -est means most: tall, tallest. The base word follows the spelling rules: big, bigger, biggest; nice, nicer, nicest; happy, happier, happiest. In best and nest the e is stressed, not the ending.",
+    "text": "-er means more: tall, taller. -est means most: tall, tallest. The base word follows the spelling rules: big, bigger, biggest; nice, nicer, nicest; happy, happier, happiest. In best and nest, est is part of the word, not an ending. -er can also name a person who does something: farmer.",
     "examples": [
      "tallest",
      "biggest",
@@ -3599,32 +4306,36 @@
    "id": "L4.13.2",
    "level": 4,
    "title": "-ish: a Little Bit Like",
-   "goal": "Read words that end in -ish. As an ending it means a little bit like (reddish, tallish). In other words, ish is just the last chunk (finish, punish). It says /ish/ and is not stressed.",
-   "newToday": "the ending -ish (/ish/): reddish; and the chunk ish in finish, polish",
+   "goal": "Read words that end in the suffix -ish. After a colour or a size it means a little bit like (reddish, pinkish). After a noun it means like a ... (childish, sheepish). Some other words just end in ish (finish, polish): the chunk is not stressed.",
+   "newToday": "the ending -ish (/ish/): reddish, childish; and the chunk ish in finish, polish",
    "review": "sh, -ed, -er (L2); doubling and drop-e (L4.13); -est",
    "heartLine": "none new",
    "source": "tools/data/pending_spec.py",
    "status": "pending-audio",
    "placedAfter": "L4.13.1",
    "intro": {
-    "say": "Listen: red. Reddish. Reddish means a little bit red, not fully red. Add -ish to a word to say a little bit like it: greenish, pinkish. And -ish is also the end of some words that are not made this way: fish, finish, polish.",
+    "say": "Listen: red. Reddish. Reddish means a little bit red, not fully red. Add -ish to a colour to say a little bit like it: greenish, pinkish. Add it to a noun to say like a ...: childish means like a child. And -ish is also the end of some words that are not made this way: finish, polish.",
     "mouth": "-ish is said quickly: /ish/, with a short i and a /sh/.",
     "accentNote": null
    },
    "read": {
     "A": {
-     "text": "Meg had three pots of paint. One was reddish. One was bluish. One was greenish. She began to paint a big wall. The reddish paint made a sun. The bluish paint made a sky. The greenish paint made a hill. When she had to finish, the wall looked bright and happy. \"It is a bit foolish,\" she said, \"but I love it.\"",
+     "text": "Meg had three pots of paint. One was reddish. One was bluish. One was greenish. She began to paint a big wall. The reddish paint made a sun. The bluish paint made a sky. The greenish paint made a hill. When the wall was done, it looked bright and happy. \"It is a bit foolish,\" she said, \"but I love it.\"",
      "title": "The Paint Pots"
     },
     "B": {
-     "text": "Meg had three pots of paint. One was reddish. One was bluish. One was greenish. She began to paint a big wall. The reddish paint made a sun. The bluish paint made a sky. The greenish paint made a hill. When she had to finish, the wall looked bright and happy. \"It is a bit foolish,\" she said, \"but I love it.\"",
+     "text": "Meg had three pots of paint. One was reddish. One was bluish. One was greenish. She began to paint a big wall. The reddish paint made a sun. The bluish paint made a sky. The greenish paint made a hill. When the wall was done, it looked bright and happy. \"It is a bit foolish,\" she said, \"but I love it.\"",
      "title": "The Paint Pots"
     }
    },
+   "readings": {
+    "polish": "P AA1 L IH0 SH"
+   },
+   "extends": null,
    "sentences": [
     "The sky is bluish and the hill is greenish.",
     "Finish the fish and the radish.",
-    "A bookish man will polish the lamp.",
+    "The bookish boy sat with a book all day.",
     "Do not be selfish or foolish."
    ],
    "contentVersion": "2026.11.pending",
@@ -3651,17 +4362,13 @@
      "garnish",
      "furnish",
      "perish",
-     "cherish",
-     "fish",
-     "wish",
-     "dish"
+     "cherish"
     ],
     "pseudo": [
      "zibbish",
      "drenkish",
      "glunkish",
-     "stampish",
-     "frobbish"
+     "stampish"
     ]
    },
    "check": {
@@ -3733,15 +4440,11 @@
        "garnish",
        "furnish",
        "perish",
-       "cherish",
-       "fish",
-       "wish",
-       "dish"
+       "cherish"
       ],
       "pseudo": [
        "glunkish",
-       "stampish",
-       "frobbish"
+       "stampish"
       ]
      },
      "spell": {
@@ -3790,16 +4493,16 @@
      "kind": "suffix",
      "pid": "ih-sh",
      "ipa": "ɪʃ",
-     "label": "-ish means a little bit like",
+     "label": "-ish: a little bit like, or like a ...",
      "example": "reddish"
     }
    ],
    "rule": {
     "title": "-ish",
-    "text": "-ish means a little bit like: reddish, pinkish, foolish. Read the base word and then add /ish/. Some words just end in ish: finish, punish, polish. Say the last chunk quickly: /ish/.",
+    "text": "After a colour, -ish means a little bit like: reddish, pinkish. After a noun, it means like a ...: childish, sheepish, foolish. Read the base word and then add /ish/. Some words just end in ish: finish, punish, polish. Say the last chunk quickly: /ish/.",
     "examples": [
      "reddish",
-     "pinkish",
+     "childish",
      "finish",
      "polish"
     ]
@@ -4020,7 +4723,7 @@
    "ipa": "ˈɔl",
    "kind": "real",
    "lessons": [
-    "L4.12.1"
+    "L4.10.6"
    ],
    "arpa": "AO1 L",
    "vow": [
@@ -4075,7 +4778,7 @@
    "ipa": "ɔlðˈoʊ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "AO2 L DH OW1",
    "vow": [
@@ -4101,6 +4804,10 @@
    "arpa": "AE1 M",
    "vow": [
     0
+   ],
+   "prons": [
+    "AE1 M",
+    "EY1 EH1 M"
    ]
   },
   "and": {
@@ -4153,6 +4860,50 @@
     4
    ]
   },
+  "arm": {
+   "w": "arm",
+   "g": [
+    "ar",
+    "m"
+   ],
+   "p": [
+    "aa-r",
+    "m"
+   ],
+   "ipa": "ˈɑɹm",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "AA1 R M",
+   "vow": [
+    0
+   ]
+  },
+  "as": {
+   "w": "as",
+   "g": [
+    "a",
+    "s"
+   ],
+   "p": [
+    "a",
+    "z"
+   ],
+   "ipa": "ˈæz",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "AE1 Z",
+   "vow": [
+    0
+   ],
+   "prons": [
+    "AE1 Z",
+    "EH1 Z"
+   ]
+  },
   "asked": {
    "w": "asked",
    "g": [
@@ -4175,6 +4926,10 @@
    "arpa": "AE1 S K T",
    "vow": [
     0
+   ],
+   "prons": [
+    "AE1 S K T",
+    "AE1 S T"
    ]
   },
   "asleep": {
@@ -4312,9 +5067,29 @@
    "ipa": "bˈæɡ",
    "kind": "real",
    "lessons": [
-    "L4.11.1"
+    "L4.08.1"
    ],
    "arpa": "B AE1 G",
+   "vow": [
+    1
+   ]
+  },
+  "ball": {
+   "w": "ball",
+   "g": [
+    "b",
+    "all"
+   ],
+   "p": [
+    "b",
+    "ao-l"
+   ],
+   "ipa": "bˈɔl",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "B AO1 L",
    "vow": [
     1
    ]
@@ -4349,28 +5124,6 @@
     5
    ]
   },
-  "barn": {
-   "w": "barn",
-   "g": [
-    "b",
-    "ar",
-    "n"
-   ],
-   "p": [
-    "b",
-    "aa-r",
-    "n"
-   ],
-   "ipa": "bˈɑɹn",
-   "kind": "real",
-   "lessons": [
-    "L4.10.3"
-   ],
-   "arpa": "B AA1 R N",
-   "vow": [
-    1
-   ]
-  },
   "basion": {
    "w": "basion",
    "g": [
@@ -4392,6 +5145,31 @@
    "vow": [
     1,
     2
+   ]
+  },
+  "basure": {
+   "w": "basure",
+   "g": [
+    "b",
+    "a",
+    "s",
+    "ure"
+   ],
+   "p": [
+    "b",
+    "a",
+    "zh",
+    "er"
+   ],
+   "ipa": "bˈæʒɝ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "B AE1 ZH ER0",
+   "vow": [
+    1,
+    3
    ]
   },
   "be": {
@@ -4430,26 +5208,6 @@
     "L4.10.1"
    ],
    "arpa": "B IY1 CH",
-   "vow": [
-    1
-   ]
-  },
-  "bear": {
-   "w": "bear",
-   "g": [
-    "b",
-    "ear"
-   ],
-   "p": [
-    "b",
-    "eh-r"
-   ],
-   "ipa": "bˈɛɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "B EH1 R",
    "vow": [
     1
    ]
@@ -4503,30 +5261,6 @@
     3
    ]
   },
-  "beend": {
-   "w": "beend",
-   "g": [
-    "b",
-    "ee",
-    "n",
-    "d"
-   ],
-   "p": [
-    "b",
-    "iy",
-    "n",
-    "d"
-   ],
-   "ipa": "bˈind",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B IY1 N D",
-   "vow": [
-    1
-   ]
-  },
   "beesten": {
    "w": "beesten",
    "g": [
@@ -4575,6 +5309,10 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "B IH0 G AE1 N",
+    "B IY0 G AE1 N"
    ]
   },
   "beige": {
@@ -4633,40 +5371,17 @@
     "b",
     "e",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "bˈɛŋkeɪ",
+   "ipa": "bˈɛŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "B EH1 NG K EY0",
+   "arpa": "B EH1 NG K IY0",
    "vow": [
     1,
     3
-   ]
-  },
-  "besion": {
-   "w": "besion",
-   "g": [
-    "b",
-    "e",
-    "sion"
-   ],
-   "p": [
-    "b",
-    "e",
-    "zh-ah-n"
-   ],
-   "ipa": "bˈɛʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "B EH1 ZH AH0 N",
-   "vow": [
-    1,
-    2
    ]
   },
   "best": {
@@ -4686,7 +5401,7 @@
    "ipa": "bˈɛst",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.10.5"
    ],
    "arpa": "B EH1 S T",
    "vow": [
@@ -4783,7 +5498,7 @@
    "ipa": "bˈɪɡ",
    "kind": "real",
    "lessons": [
-    "L4.13.2"
+    "L3.15.3"
    ],
    "arpa": "B IH1 G",
    "vow": [
@@ -4855,7 +5570,7 @@
    "ipa": "bˈɝd",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.12.1"
    ],
    "arpa": "B ER1 D",
    "vow": [
@@ -4883,6 +5598,31 @@
    "vow": [
     1,
     2
+   ]
+  },
+  "bisure": {
+   "w": "bisure",
+   "g": [
+    "b",
+    "i",
+    "s",
+    "ure"
+   ],
+   "p": [
+    "b",
+    "i",
+    "zh",
+    "er"
+   ],
+   "ipa": "bˈɪʒɝ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "B IH1 ZH ER0",
+   "vow": [
+    1,
+    3
    ]
   },
   "bit": {
@@ -4935,30 +5675,6 @@
      1,
      3
     ]
-   ]
-  },
-  "blad": {
-   "w": "blad",
-   "g": [
-    "b",
-    "l",
-    "a",
-    "d"
-   ],
-   "p": [
-    "b",
-    "l",
-    "a",
-    "d"
-   ],
-   "ipa": "blˈæd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B L AE1 D",
-   "vow": [
-    2
    ]
   },
   "blampest": {
@@ -5019,32 +5735,6 @@
     4
    ]
   },
-  "blant": {
-   "w": "blant",
-   "g": [
-    "b",
-    "l",
-    "a",
-    "n",
-    "t"
-   ],
-   "p": [
-    "b",
-    "l",
-    "a",
-    "n",
-    "t"
-   ],
-   "ipa": "blˈænt",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B L AE1 N T",
-   "vow": [
-    2
-   ]
-  },
   "blar": {
    "w": "blar",
    "g": [
@@ -5060,7 +5750,7 @@
    "ipa": "blˈɑɹ",
    "kind": "pseudo",
    "lessons": [
-    "L4.04.1"
+    "L4.04.2"
    ],
    "arpa": "B L AA1 R",
    "vow": [
@@ -5114,78 +5804,6 @@
    "vow": [
     2,
     4
-   ]
-  },
-  "blon": {
-   "w": "blon",
-   "g": [
-    "b",
-    "l",
-    "o",
-    "n"
-   ],
-   "p": [
-    "b",
-    "l",
-    "o",
-    "n"
-   ],
-   "ipa": "blˈɑn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B L AA1 N",
-   "vow": [
-    2
-   ]
-  },
-  "bloud": {
-   "w": "bloud",
-   "g": [
-    "b",
-    "l",
-    "ou",
-    "d"
-   ],
-   "p": [
-    "b",
-    "l",
-    "aw",
-    "d"
-   ],
-   "ipa": "blˈaʊd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B L AW1 D",
-   "vow": [
-    2
-   ]
-  },
-  "bloun": {
-   "w": "bloun",
-   "g": [
-    "b",
-    "l",
-    "ou",
-    "n"
-   ],
-   "p": [
-    "b",
-    "l",
-    "aw",
-    "n"
-   ],
-   "ipa": "blˈaʊn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B L AW1 N",
-   "vow": [
-    2
    ]
   },
   "bluish": {
@@ -5312,17 +5930,39 @@
     "b",
     "o",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "bˈɑŋkeɪ",
+   "ipa": "bˈɑŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "B AA1 NG K EY0",
+   "arpa": "B AA1 NG K IY0",
    "vow": [
     1,
     3
+   ]
+  },
+  "book": {
+   "w": "book",
+   "g": [
+    "b",
+    "oo",
+    "k"
+   ],
+   "p": [
+    "b",
+    "uh",
+    "k"
+   ],
+   "ipa": "bˈʊk",
+   "kind": "real",
+   "lessons": [
+    "L4.13.2"
+   ],
+   "arpa": "B UH1 K",
+   "vow": [
+    1
    ]
   },
   "bookish": {
@@ -5352,51 +5992,6 @@
     3
    ]
   },
-  "bosion": {
-   "w": "bosion",
-   "g": [
-    "b",
-    "o",
-    "sion"
-   ],
-   "p": [
-    "b",
-    "o",
-    "zh-ah-n"
-   ],
-   "ipa": "bˈɑʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "B AA1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
-  "both": {
-   "w": "both",
-   "g": [
-    "b",
-    "o",
-    "th"
-   ],
-   "p": [
-    "b",
-    "ow",
-    "th"
-   ],
-   "ipa": "bˈoʊθ",
-   "kind": "real",
-   "lessons": [
-    "L4.10.3"
-   ],
-   "arpa": "B OW1 TH",
-   "vow": [
-    1
-   ]
-  },
   "bough": {
    "w": "bough",
    "g": [
@@ -5408,14 +6003,15 @@
     "aw"
    ],
    "ipa": "bˈaʊ",
-   "kind": "real",
-   "lessons": [
-    "L4.10.3"
-   ],
-   "arpa": "B AW1",
-   "vow": [
+   "kind": "heart",
+   "heartIdx": [
     1
-   ]
+   ],
+   "lessons": [
+    "L4.10.5"
+   ],
+   "manual": true,
+   "arpa": "B AW1"
   },
   "bought": {
    "w": "bought",
@@ -5432,11 +6028,15 @@
    "ipa": "bˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "B AO1 T",
    "vow": [
     1
+   ],
+   "prons": [
+    "B AA1 T",
+    "B AO1 T"
    ]
   },
   "boulder": {
@@ -5458,7 +6058,7 @@
    "ipa": "bˈoʊldɝ",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.3"
    ],
    "arpa": "B OW1 L D ER0",
    "vow": [
@@ -5503,9 +6103,29 @@
    "ipa": "bˈɑks",
    "kind": "real",
    "lessons": [
-    "L4.11.1"
+    "L3.15.3"
    ],
    "arpa": "B AA1 K S",
+   "vow": [
+    1
+   ]
+  },
+  "boy": {
+   "w": "boy",
+   "g": [
+    "b",
+    "oy"
+   ],
+   "p": [
+    "b",
+    "oy"
+   ],
+   "ipa": "bˈɔɪ",
+   "kind": "real",
+   "lessons": [
+    "L4.13.2"
+   ],
+   "arpa": "B OY1",
    "vow": [
     1
    ]
@@ -5535,62 +6155,31 @@
     2
    ]
   },
-  "brabbish": {
-   "w": "brabbish",
+  "brankest": {
+   "w": "brankest",
    "g": [
     "b",
     "r",
     "a",
-    "bb",
-    "i",
-    "sh"
-   ],
-   "p": [
-    "b",
-    "r",
-    "a",
-    "b",
-    "i",
-    "sh"
-   ],
-   "ipa": "bɹˈæbɪʃ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.13.2"
-   ],
-   "arpa": "B R AE1 B IH0 SH",
-   "vow": [
-    2,
-    4
-   ]
-  },
-  "brandest": {
-   "w": "brandest",
-   "g": [
-    "b",
-    "r",
-    "a",
-    "n",
-    "d",
+    "nk",
     "est"
    ],
    "p": [
     "b",
     "r",
     "a",
-    "n",
-    "d",
+    "ng-k",
     "ah-s-t"
    ],
-   "ipa": "bɹˈændʌst",
+   "ipa": "bɹˈæŋkʌst",
    "kind": "pseudo",
    "lessons": [
     "L4.13.1"
    ],
-   "arpa": "B R AE1 N D AH0 S T",
+   "arpa": "B R AE1 NG K AH0 S T",
    "vow": [
     2,
-    5
+    4
    ]
   },
   "brankish": {
@@ -5637,7 +6226,7 @@
    "ipa": "bɹˈɑɹ",
    "kind": "pseudo",
    "lessons": [
-    "L4.04.1"
+    "L4.04.2"
    ],
    "arpa": "B R AA1 R",
    "vow": [
@@ -5661,64 +6250,38 @@
    "ipa": "bɹˈɛd",
    "kind": "real",
    "lessons": [
-    "L4.13.1"
+    "L4.10.1"
    ],
    "arpa": "B R EH1 D",
    "vow": [
     2
    ]
   },
-  "brech": {
-   "w": "brech",
+  "brenkest": {
+   "w": "brenkest",
    "g": [
     "b",
     "r",
     "e",
-    "ch"
-   ],
-   "p": [
-    "b",
-    "r",
-    "e",
-    "ch"
-   ],
-   "ipa": "bɹˈɛʧ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B R EH1 CH",
-   "vow": [
-    2
-   ]
-  },
-  "brendest": {
-   "w": "brendest",
-   "g": [
-    "b",
-    "r",
-    "e",
-    "n",
-    "d",
+    "nk",
     "est"
    ],
    "p": [
     "b",
     "r",
     "e",
-    "n",
-    "d",
+    "ng-k",
     "ah-s-t"
    ],
-   "ipa": "bɹˈɛndʌst",
+   "ipa": "bɹˈɛŋkʌst",
    "kind": "pseudo",
    "lessons": [
     "L4.13.1"
    ],
-   "arpa": "B R EH1 N D AH0 S T",
+   "arpa": "B R EH1 NG K AH0 S T",
    "vow": [
     2,
-    5
+    4
    ]
   },
   "brenkish": {
@@ -5774,35 +6337,6 @@
     2
    ]
   },
-  "brobbish": {
-   "w": "brobbish",
-   "g": [
-    "b",
-    "r",
-    "o",
-    "bb",
-    "i",
-    "sh"
-   ],
-   "p": [
-    "b",
-    "r",
-    "o",
-    "b",
-    "i",
-    "sh"
-   ],
-   "ipa": "bɹˈɑbɪʃ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.13.2"
-   ],
-   "arpa": "B R AA1 B IH0 SH",
-   "vow": [
-    2,
-    4
-   ]
-  },
   "brother": {
    "w": "brother",
    "g": [
@@ -5830,30 +6364,6 @@
     4
    ]
   },
-  "brouch": {
-   "w": "brouch",
-   "g": [
-    "b",
-    "r",
-    "ou",
-    "ch"
-   ],
-   "p": [
-    "b",
-    "r",
-    "aw",
-    "ch"
-   ],
-   "ipa": "bɹˈaʊʧ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "B R AW1 CH",
-   "vow": [
-    2
-   ]
-  },
   "brought": {
    "w": "brought",
    "g": [
@@ -5871,33 +6381,33 @@
    "ipa": "bɹˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "B R AO1 T",
    "vow": [
     2
    ]
   },
-  "bug": {
-   "w": "bug",
+  "brure": {
+   "w": "brure",
    "g": [
     "b",
-    "u",
-    "g"
+    "r",
+    "ure"
    ],
    "p": [
     "b",
-    "u",
-    "g"
+    "r",
+    "uh-r"
    ],
-   "ipa": "bˈʌɡ",
-   "kind": "real",
+   "ipa": "bɹˈʊɹ",
+   "kind": "pseudo",
    "lessons": [
-    "L4.10.3"
+    "L4.04.2"
    ],
-   "arpa": "B AH1 G",
+   "arpa": "B R UH1 R",
    "vow": [
-    1
+    2
    ]
   },
   "bull": {
@@ -5961,14 +6471,14 @@
     "b",
     "u",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "bˈʌŋkeɪ",
+   "ipa": "bˈʌŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "B AH1 NG K EY0",
+   "arpa": "B AH1 NG K IY0",
    "vow": [
     1,
     3
@@ -6043,29 +6553,6 @@
     3
    ]
   },
-  "busion": {
-   "w": "busion",
-   "g": [
-    "b",
-    "u",
-    "sion"
-   ],
-   "p": [
-    "b",
-    "u",
-    "zh-ah-n"
-   ],
-   "ipa": "bˈʌʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "B AH1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
   "bustle": {
    "w": "bustle",
    "g": [
@@ -6104,7 +6591,7 @@
    "ipa": "bˈʌt",
    "kind": "real",
    "lessons": [
-    "L4.08.1"
+    "L3.15.3"
    ],
    "arpa": "B AH1 T",
    "vow": [
@@ -6208,6 +6695,32 @@
    "arpa": "K AE1 N",
    "vow": [
     1
+   ],
+   "prons": [
+    "K AE1 N",
+    "K AH0 N"
+   ]
+  },
+  "cap": {
+   "w": "cap",
+   "g": [
+    "c",
+    "a",
+    "p"
+   ],
+   "p": [
+    "k",
+    "a",
+    "p"
+   ],
+   "ipa": "kˈæp",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "K AE1 P",
+   "vow": [
+    1
    ]
   },
   "cart": {
@@ -6277,6 +6790,28 @@
     1
    ]
   },
+  "catch": {
+   "w": "catch",
+   "g": [
+    "c",
+    "a",
+    "tch"
+   ],
+   "p": [
+    "k",
+    "a",
+    "ch"
+   ],
+   "ipa": "kˈæʧ",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "K AE1 CH",
+   "vow": [
+    1
+   ]
+  },
   "caught": {
    "w": "caught",
    "g": [
@@ -6292,11 +6827,15 @@
    "ipa": "kˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.6"
    ],
    "arpa": "K AO1 T",
    "vow": [
     1
+   ],
+   "prons": [
+    "K AA1 T",
+    "K AO1 T"
    ]
   },
   "ceiling": {
@@ -6427,26 +6966,28 @@
     4
    ]
   },
-  "chin": {
-   "w": "chin",
+  "class": {
+   "w": "class",
    "g": [
-    "ch",
-    "i",
-    "n"
+    "c",
+    "l",
+    "a",
+    "ss"
    ],
    "p": [
-    "ch",
-    "i",
-    "n"
+    "k",
+    "l",
+    "a",
+    "s"
    ],
-   "ipa": "ʧˈɪn",
+   "ipa": "klˈæs",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.10.6"
    ],
-   "arpa": "CH IH1 N",
+   "arpa": "K L AE1 S",
    "vow": [
-    1
+    2
    ]
   },
   "clear": {
@@ -6495,6 +7036,28 @@
     2
    ]
   },
+  "coat": {
+   "w": "coat",
+   "g": [
+    "c",
+    "oa",
+    "t"
+   ],
+   "p": [
+    "k",
+    "ow",
+    "t"
+   ],
+   "ipa": "kˈoʊt",
+   "kind": "real",
+   "lessons": [
+    "L4.10.1"
+   ],
+   "arpa": "K OW1 T",
+   "vow": [
+    1
+   ]
+  },
   "cold": {
    "w": "cold",
    "g": [
@@ -6512,7 +7075,7 @@
    "ipa": "kˈoʊld",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L4.13.1"
    ],
    "arpa": "K OW1 L D",
    "vow": [
@@ -6602,6 +7165,10 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "K AA1 T AH0 N",
+    "K AO1 T AH0 N"
    ]
   },
   "cough": {
@@ -6617,11 +7184,15 @@
    "ipa": "kˈɔf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "K AO1 F",
    "vow": [
     1
+   ],
+   "prons": [
+    "K AA1 F",
+    "K AO1 F"
    ]
   },
   "could": {
@@ -6637,7 +7208,7 @@
    "ipa": "kˈʊd",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.3"
    ],
    "arpa": "K UH1 D",
    "vow": [
@@ -6670,6 +7241,12 @@
    "vow": [
     1,
     4
+   ],
+   "prons": [
+    "K AW1 N T AH0 D",
+    "K AW1 N T IH0 D",
+    "K AW1 N IH0 D",
+    "K AW1 N AH0 D"
    ]
   },
   "country": {
@@ -6749,6 +7326,60 @@
    "vow": [
     1,
     3
+   ]
+  },
+  "crankest": {
+   "w": "crankest",
+   "g": [
+    "c",
+    "r",
+    "a",
+    "nk",
+    "est"
+   ],
+   "p": [
+    "k",
+    "r",
+    "a",
+    "ng-k",
+    "ah-s-t"
+   ],
+   "ipa": "kɹˈæŋkʌst",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.13.1"
+   ],
+   "arpa": "K R AE1 NG K AH0 S T",
+   "vow": [
+    2,
+    4
+   ]
+  },
+  "crenkest": {
+   "w": "crenkest",
+   "g": [
+    "c",
+    "r",
+    "e",
+    "nk",
+    "est"
+   ],
+   "p": [
+    "k",
+    "r",
+    "e",
+    "ng-k",
+    "ah-s-t"
+   ],
+   "ipa": "kɹˈɛŋkʌst",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.13.1"
+   ],
+   "arpa": "K R EH1 NG K AH0 S T",
+   "vow": [
+    2,
+    4
    ]
   },
   "cross": {
@@ -6898,7 +7529,7 @@
    "ipa": "dˈæn",
    "kind": "real",
    "lessons": [
-    "L4.02.1"
+    "L3.15.3"
    ],
    "arpa": "D AE1 N",
    "vow": [
@@ -6920,34 +7551,11 @@
    "ipa": "dˈɑɹk",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "D AA1 R K",
    "vow": [
     1
-   ]
-  },
-  "dasion": {
-   "w": "dasion",
-   "g": [
-    "d",
-    "a",
-    "sion"
-   ],
-   "p": [
-    "d",
-    "a",
-    "zh-ah-n"
-   ],
-   "ipa": "dˈæʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "D AE1 ZH AH0 N",
-   "vow": [
-    1,
-    2
    ]
   },
   "dasten": {
@@ -6996,6 +7604,31 @@
     2
    ]
   },
+  "dasure": {
+   "w": "dasure",
+   "g": [
+    "d",
+    "a",
+    "s",
+    "ure"
+   ],
+   "p": [
+    "d",
+    "a",
+    "zh",
+    "er"
+   ],
+   "ipa": "dˈæʒɝ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "D AE1 ZH ER0",
+   "vow": [
+    1,
+    3
+   ]
+  },
   "daughter": {
    "w": "daughter",
    "g": [
@@ -7013,7 +7646,7 @@
    "ipa": "dˈɔtɝ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.6"
    ],
    "arpa": "D AO1 T ER0",
    "vow": [
@@ -7037,46 +7670,6 @@
     "L3.15.2"
    ],
    "arpa": "D EY1",
-   "vow": [
-    1
-   ]
-  },
-  "dear": {
-   "w": "dear",
-   "g": [
-    "d",
-    "ear"
-   ],
-   "p": [
-    "d",
-    "ih-r"
-   ],
-   "ipa": "dˈɪɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "D IH1 R",
-   "vow": [
-    1
-   ]
-  },
-  "deer": {
-   "w": "deer",
-   "g": [
-    "d",
-    "eer"
-   ],
-   "p": [
-    "d",
-    "ih-r"
-   ],
-   "ipa": "dˈɪɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "D IH1 R",
    "vow": [
     1
    ]
@@ -7127,6 +7720,10 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "D IH0 T UH1 R",
+    "D IY1 T UH0 R"
    ]
   },
   "did": {
@@ -7144,56 +7741,40 @@
    "ipa": "dˈɪd",
    "kind": "real",
    "lessons": [
-    "L4.02.1"
+    "L3.15.3"
    ],
    "arpa": "D IH1 D",
    "vow": [
     1
+   ],
+   "prons": [
+    "D IH1 D",
+    "D IH0 D"
    ]
   },
-  "dish": {
-   "w": "dish",
+  "disure": {
+   "w": "disure",
    "g": [
     "d",
     "i",
-    "sh"
+    "s",
+    "ure"
    ],
    "p": [
     "d",
     "i",
-    "sh"
+    "zh",
+    "er"
    ],
-   "ipa": "dˈɪʃ",
-   "kind": "real",
-   "lessons": [
-    "L4.13.2"
-   ],
-   "arpa": "D IH1 SH",
-   "vow": [
-    1
-   ]
-  },
-  "distle": {
-   "w": "distle",
-   "g": [
-    "d",
-    "i",
-    "stle"
-   ],
-   "p": [
-    "d",
-    "i",
-    "s-ah-l"
-   ],
-   "ipa": "dˈɪsʌl",
+   "ipa": "dˈɪʒɝ",
    "kind": "pseudo",
    "lessons": [
-    "L4.10.1"
+    "L4.11.1"
    ],
-   "arpa": "D IH1 S AH0 L",
+   "arpa": "D IH1 ZH ER0",
    "vow": [
     1,
-    2
+    3
    ]
   },
   "division": {
@@ -7237,7 +7818,7 @@
    "ipa": "dˈu",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L3.15.3"
    ],
    "arpa": "D UW1",
    "vow": [
@@ -7321,30 +7902,32 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "D AA1 NG K IY0",
+    "D AO1 NG K IY0"
    ]
   },
-  "dosion": {
-   "w": "dosion",
+  "door": {
+   "w": "door",
    "g": [
     "d",
-    "o",
-    "sion"
+    "oor"
    ],
    "p": [
     "d",
-    "o",
-    "zh-ah-n"
+    "ao-r"
    ],
-   "ipa": "dˈɑʒʌn",
-   "kind": "pseudo",
+   "ipa": "dˈɔɹ",
+   "kind": "heart",
+   "heartIdx": [
+    1
+   ],
    "lessons": [
-    "L4.11.1"
+    "L4.04.2"
    ],
-   "arpa": "D AA1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
+   "manual": true,
+   "arpa": "D AO1 R"
   },
   "double": {
    "w": "double",
@@ -7384,35 +7967,11 @@
    "ipa": "dˈoʊ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "D OW1",
    "vow": [
     1
-   ]
-  },
-  "drank": {
-   "w": "drank",
-   "g": [
-    "d",
-    "r",
-    "a",
-    "nk"
-   ],
-   "p": [
-    "d",
-    "r",
-    "a",
-    "ng-k"
-   ],
-   "ipa": "dɹˈæŋk",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "D R AE1 NG K",
-   "vow": [
-    2
    ]
   },
   "drankish": {
@@ -7512,9 +8071,63 @@
    "ipa": "dɹˈɪŋk",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "D R IH1 NG K",
+   "vow": [
+    2
+   ]
+  },
+  "drop": {
+   "w": "drop",
+   "g": [
+    "d",
+    "r",
+    "o",
+    "p"
+   ],
+   "p": [
+    "d",
+    "r",
+    "o",
+    "p"
+   ],
+   "ipa": "dɹˈɑp",
+   "kind": "real",
+   "lessons": [
+    "L3.15.2"
+   ],
+   "arpa": "D R AA1 P",
+   "vow": [
+    2
+   ],
+   "prons": [
+    "D R AA1 P",
+    "D R AO1 P"
+   ]
+  },
+  "dropped": {
+   "w": "dropped",
+   "g": [
+    "d",
+    "r",
+    "o",
+    "pp",
+    "ed"
+   ],
+   "p": [
+    "d",
+    "r",
+    "o",
+    "p",
+    "t"
+   ],
+   "ipa": "dɹˈɑpt",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "D R AA1 P T",
    "vow": [
     2
    ]
@@ -7534,14 +8147,15 @@
     "t"
    ],
    "ipa": "dɹˈaʊt",
-   "kind": "real",
-   "lessons": [
-    "L4.10.3"
-   ],
-   "arpa": "D R AW1 T",
-   "vow": [
+   "kind": "heart",
+   "heartIdx": [
     2
-   ]
+   ],
+   "lessons": [
+    "L4.10.5"
+   ],
+   "manual": true,
+   "arpa": "D R AW1 T"
   },
   "dug": {
    "w": "dug",
@@ -7765,6 +8379,10 @@
    "vow": [
     0,
     3
+   ],
+   "prons": [
+    "EH0 N D Y UH1 R",
+    "IH0 N D UH1 R"
    ]
   },
   "enough": {
@@ -7782,10 +8400,11 @@
    "ipa": "ɪnˈʌf",
    "kind": "heart",
    "heartIdx": [
-    0
+    0,
+    2
    ],
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "manual": true,
    "arpa": "IH0 N AH1 F"
@@ -7805,32 +8424,12 @@
    "ipa": "ˈɛvɝ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "EH1 V ER0",
    "vow": [
     0,
     2
-   ]
-  },
-  "fall": {
-   "w": "fall",
-   "g": [
-    "f",
-    "all"
-   ],
-   "p": [
-    "f",
-    "ao-l"
-   ],
-   "ipa": "fˈɔl",
-   "kind": "real",
-   "lessons": [
-    "L4.10.1"
-   ],
-   "arpa": "F AO1 L",
-   "vow": [
-    1
    ]
   },
   "far": {
@@ -7948,6 +8547,31 @@
    "vow": [
     1,
     4
+   ]
+  },
+  "fasure": {
+   "w": "fasure",
+   "g": [
+    "f",
+    "a",
+    "s",
+    "ure"
+   ],
+   "p": [
+    "f",
+    "a",
+    "zh",
+    "er"
+   ],
+   "ipa": "fˈæʒɝ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "F AE1 ZH ER0",
+   "vow": [
+    1,
+    3
    ]
   },
   "fat": {
@@ -8084,6 +8708,30 @@
     "L4.10.1"
    ],
    "arpa": "F EH1 L",
+   "vow": [
+    1
+   ]
+  },
+  "felt": {
+   "w": "felt",
+   "g": [
+    "f",
+    "e",
+    "l",
+    "t"
+   ],
+   "p": [
+    "f",
+    "e",
+    "l",
+    "t"
+   ],
+   "ipa": "fˈɛlt",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "F EH1 L T",
    "vow": [
     1
    ]
@@ -8255,7 +8903,7 @@
    "ipa": "fˈɝst",
    "kind": "real",
    "lessons": [
-    "L4.13.1"
+    "L4.10.6"
    ],
    "arpa": "F ER1 S T",
    "vow": [
@@ -8277,7 +8925,7 @@
    "ipa": "fˈɪʃ",
    "kind": "real",
    "lessons": [
-    "L4.13.2"
+    "L4.04.1"
    ],
    "arpa": "F IH1 SH",
    "vow": [
@@ -8305,6 +8953,31 @@
    "vow": [
     1,
     2
+   ]
+  },
+  "fisure": {
+   "w": "fisure",
+   "g": [
+    "f",
+    "i",
+    "s",
+    "ure"
+   ],
+   "p": [
+    "f",
+    "i",
+    "zh",
+    "er"
+   ],
+   "ipa": "fˈɪʒɝ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "F IH1 ZH ER0",
+   "vow": [
+    1,
+    3
    ]
   },
   "flag": {
@@ -8358,6 +9031,30 @@
     4
    ]
   },
+  "flat": {
+   "w": "flat",
+   "g": [
+    "f",
+    "l",
+    "a",
+    "t"
+   ],
+   "p": [
+    "f",
+    "l",
+    "a",
+    "t"
+   ],
+   "ipa": "flˈæt",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "F L AE1 T",
+   "vow": [
+    2
+   ]
+  },
   "flew": {
    "w": "flew",
    "g": [
@@ -8380,79 +9077,28 @@
     2
    ]
   },
-  "flid": {
-   "w": "flid",
+  "floor": {
+   "w": "floor",
    "g": [
     "f",
     "l",
-    "i",
-    "d"
+    "oor"
    ],
    "p": [
     "f",
     "l",
-    "i",
-    "d"
+    "ao-r"
    ],
-   "ipa": "flˈɪd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "F L IH1 D",
-   "vow": [
+   "ipa": "flˈɔɹ",
+   "kind": "heart",
+   "heartIdx": [
     2
-   ]
-  },
-  "floud": {
-   "w": "floud",
-   "g": [
-    "f",
-    "l",
-    "ou",
-    "d"
    ],
-   "p": [
-    "f",
-    "l",
-    "aw",
-    "d"
-   ],
-   "ipa": "flˈaʊd",
-   "kind": "pseudo",
    "lessons": [
-    "L4.10.2"
+    "L4.04.2"
    ],
-   "arpa": "F L AW1 D",
-   "vow": [
-    2
-   ]
-  },
-  "flount": {
-   "w": "flount",
-   "g": [
-    "f",
-    "l",
-    "ou",
-    "n",
-    "t"
-   ],
-   "p": [
-    "f",
-    "l",
-    "aw",
-    "n",
-    "t"
-   ],
-   "ipa": "flˈaʊnt",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "F L AW1 N T",
-   "vow": [
-    2
-   ]
+   "manual": true,
+   "arpa": "F L AO1 R"
   },
   "flunkest": {
    "w": "flunkest",
@@ -8545,7 +9191,7 @@
    "ipa": "fˈɔɹ",
    "kind": "heart",
    "lessons": [
-    "L4.02.1"
+    "L3.15.3"
    ],
    "vow": [
     1
@@ -8556,29 +9202,6 @@
     2
    ],
    "arpa": "F AO1 R"
-  },
-  "forest": {
-   "w": "forest",
-   "g": [
-    "f",
-    "or",
-    "est"
-   ],
-   "p": [
-    "f",
-    "ao-r",
-    "ah-s-t"
-   ],
-   "ipa": "fˈɔɹʌst",
-   "kind": "real",
-   "lessons": [
-    "L4.13.1"
-   ],
-   "arpa": "F AO1 R AH0 S T",
-   "vow": [
-    1,
-    2
-   ]
   },
   "fought": {
    "w": "fought",
@@ -8595,7 +9218,7 @@
    "ipa": "fˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "F AO1 T",
    "vow": [
@@ -8626,145 +9249,36 @@
     1
    ]
   },
-  "frabbish": {
-   "w": "frabbish",
+  "friend": {
+   "w": "friend",
    "g": [
     "f",
     "r",
-    "a",
-    "bb",
     "i",
-    "sh"
+    "e",
+    "n",
+    "d"
    ],
    "p": [
     "f",
     "r",
-    "a",
-    "b",
-    "i",
-    "sh"
+    "_",
+    "e",
+    "n",
+    "d"
    ],
-   "ipa": "fɹˈæbɪʃ",
-   "kind": "pseudo",
+   "ipa": "fɹˈɛnd",
+   "kind": "heart",
    "lessons": [
-    "L4.13.2"
+    "L4.10.3"
    ],
-   "arpa": "F R AE1 B IH0 SH",
    "vow": [
-    2,
-    4
-   ]
-  },
-  "frach": {
-   "w": "frach",
-   "g": [
-    "f",
-    "r",
-    "a",
-    "ch"
+    3
    ],
-   "p": [
-    "f",
-    "r",
-    "a",
-    "ch"
-   ],
-   "ipa": "fɹˈæʧ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "F R AE1 CH",
-   "vow": [
+   "heartIdx": [
     2
-   ]
-  },
-  "frandest": {
-   "w": "frandest",
-   "g": [
-    "f",
-    "r",
-    "a",
-    "n",
-    "d",
-    "est"
    ],
-   "p": [
-    "f",
-    "r",
-    "a",
-    "n",
-    "d",
-    "ah-s-t"
-   ],
-   "ipa": "fɹˈændʌst",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.13.1"
-   ],
-   "arpa": "F R AE1 N D AH0 S T",
-   "vow": [
-    2,
-    5
-   ]
-  },
-  "frendest": {
-   "w": "frendest",
-   "g": [
-    "f",
-    "r",
-    "e",
-    "n",
-    "d",
-    "est"
-   ],
-   "p": [
-    "f",
-    "r",
-    "e",
-    "n",
-    "d",
-    "ah-s-t"
-   ],
-   "ipa": "fɹˈɛndʌst",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.13.1"
-   ],
-   "arpa": "F R EH1 N D AH0 S T",
-   "vow": [
-    2,
-    5
-   ]
-  },
-  "frobbish": {
-   "w": "frobbish",
-   "g": [
-    "f",
-    "r",
-    "o",
-    "bb",
-    "i",
-    "sh"
-   ],
-   "p": [
-    "f",
-    "r",
-    "o",
-    "b",
-    "i",
-    "sh"
-   ],
-   "ipa": "fɹˈɑbɪʃ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.13.2"
-   ],
-   "arpa": "F R AA1 B IH0 SH",
-   "vow": [
-    2,
-    4
-   ]
+   "arpa": "F R EH1 N D"
   },
   "from": {
    "w": "from",
@@ -8783,7 +9297,7 @@
    "ipa": "fɹˈʌm",
    "kind": "heart",
    "lessons": [
-    "L4.04.1"
+    "L4.10.5"
    ],
    "vow": [
     2
@@ -8815,30 +9329,6 @@
     "L3.15.2"
    ],
    "arpa": "F R AH1 N T",
-   "vow": [
-    2
-   ]
-  },
-  "frouch": {
-   "w": "frouch",
-   "g": [
-    "f",
-    "r",
-    "ou",
-    "ch"
-   ],
-   "p": [
-    "f",
-    "r",
-    "aw",
-    "ch"
-   ],
-   "ipa": "fɹˈaʊʧ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "F R AW1 CH",
    "vow": [
     2
    ]
@@ -8906,7 +9396,7 @@
    "ipa": "fˈʌn",
    "kind": "real",
    "lessons": [
-    "L4.11.1"
+    "L3.15.3"
    ],
    "arpa": "F AH1 N",
    "vow": [
@@ -8989,6 +9479,36 @@
    "vow": [
     1,
     2
+   ]
+  },
+  "game": {
+   "w": "game",
+   "g": [
+    "g",
+    "a",
+    "m",
+    "e"
+   ],
+   "p": [
+    "g",
+    "ey",
+    "m",
+    "_"
+   ],
+   "ipa": "ɡˈeɪm",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "G EY1 M",
+   "vow": [
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
    ]
   },
   "garage": {
@@ -9138,6 +9658,10 @@
    "arpa": "G EH1 T",
    "vow": [
     1
+   ],
+   "prons": [
+    "G EH1 T",
+    "G IH1 T"
    ]
   },
   "gisten": {
@@ -9266,28 +9790,6 @@
     2
    ]
   },
-  "glear": {
-   "w": "glear",
-   "g": [
-    "g",
-    "l",
-    "ear"
-   ],
-   "p": [
-    "g",
-    "l",
-    "ih-r"
-   ],
-   "ipa": "ɡlˈɪɹ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "G L IH1 R",
-   "vow": [
-    2
-   ]
-  },
   "gleer": {
    "w": "gleer",
    "g": [
@@ -9355,54 +9857,6 @@
    "vow": [
     2,
     3
-   ]
-  },
-  "glon": {
-   "w": "glon",
-   "g": [
-    "g",
-    "l",
-    "o",
-    "n"
-   ],
-   "p": [
-    "g",
-    "l",
-    "o",
-    "n"
-   ],
-   "ipa": "ɡlˈɑn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "G L AA1 N",
-   "vow": [
-    2
-   ]
-  },
-  "gloun": {
-   "w": "gloun",
-   "g": [
-    "g",
-    "l",
-    "ou",
-    "n"
-   ],
-   "p": [
-    "g",
-    "l",
-    "aw",
-    "n"
-   ],
-   "ipa": "ɡlˈaʊn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "G L AW1 N",
-   "vow": [
-    2
    ]
   },
   "glove": {
@@ -9552,11 +10006,15 @@
    "ipa": "ɡˈʊd",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.4"
    ],
    "arpa": "G UH1 D",
    "vow": [
     1
+   ],
+   "prons": [
+    "G UH1 D",
+    "G IH0 D"
    ]
   },
   "got": {
@@ -9577,30 +10035,6 @@
     "L4.02.1"
    ],
    "arpa": "G AA1 T",
-   "vow": [
-    1
-   ]
-  },
-  "gound": {
-   "w": "gound",
-   "g": [
-    "g",
-    "ou",
-    "n",
-    "d"
-   ],
-   "p": [
-    "g",
-    "aw",
-    "n",
-    "d"
-   ],
-   "ipa": "ɡˈaʊnd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "G AW1 N D",
    "vow": [
     1
    ]
@@ -9628,39 +10062,6 @@
    "vow": [
     2
    ]
-  },
-  "great": {
-   "w": "great",
-   "g": [
-    "g",
-    "r",
-    "e",
-    "a",
-    "t"
-   ],
-   "p": [
-    "g",
-    "r",
-    "_",
-    "ey",
-    "t"
-   ],
-   "ipa": "ɡɹˈeɪt",
-   "kind": "heart",
-   "lessons": [
-    "L4.08.1"
-   ],
-   "vow": [
-    3
-   ],
-   "heartIdx": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "arpa": "G R EY1 T"
   },
   "green": {
    "w": "green",
@@ -9917,7 +10318,7 @@
    "ipa": "hˈɑɹd",
    "kind": "real",
    "lessons": [
-    "L4.13.1"
+    "L3.15.3"
    ],
    "arpa": "HH AA1 R D",
    "vow": [
@@ -9944,6 +10345,10 @@
    "arpa": "HH AE1 Z",
    "vow": [
     1
+   ],
+   "prons": [
+    "HH AE1 Z",
+    "HH AH0 Z"
    ]
   },
   "hat": {
@@ -10025,9 +10430,33 @@
    "ipa": "hˈiɹ",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.10.1"
    ],
    "arpa": "HH IY1 R",
+   "vow": [
+    1
+   ]
+  },
+  "held": {
+   "w": "held",
+   "g": [
+    "h",
+    "e",
+    "l",
+    "d"
+   ],
+   "p": [
+    "h",
+    "e",
+    "l",
+    "d"
+   ],
+   "ipa": "hˈɛld",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "HH EH1 L D",
    "vow": [
     1
    ]
@@ -10049,7 +10478,7 @@
    "ipa": "hˈɛlp",
    "kind": "real",
    "lessons": [
-    "L4.04.2"
+    "L3.15.3"
    ],
    "arpa": "HH EH1 L P",
    "vow": [
@@ -10166,6 +10595,36 @@
     1
    ]
   },
+  "hike": {
+   "w": "hike",
+   "g": [
+    "h",
+    "i",
+    "k",
+    "e"
+   ],
+   "p": [
+    "h",
+    "ay",
+    "k",
+    "_"
+   ],
+   "ipa": "hˈaɪk",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "HH AY1 K",
+   "vow": [
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
   "hill": {
    "w": "hill",
    "g": [
@@ -10227,11 +10686,15 @@
    "ipa": "hˈɪm",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "HH IH1 M",
    "vow": [
     1
+   ],
+   "prons": [
+    "HH IH1 M",
+    "IH0 M"
    ]
   },
   "his": {
@@ -10254,6 +10717,37 @@
    "arpa": "HH IH1 Z",
    "vow": [
     1
+   ],
+   "prons": [
+    "HH IH1 Z",
+    "HH IH0 Z"
+   ]
+  },
+  "hivet": {
+   "w": "hivet",
+   "g": [
+    "h",
+    "i",
+    "v",
+    "e",
+    "t"
+   ],
+   "p": [
+    "h",
+    "i",
+    "v",
+    "ax",
+    "t"
+   ],
+   "ipa": "hˈɪvət",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.12.1"
+   ],
+   "arpa": "HH IH1 V AH0 T",
+   "vow": [
+    1,
+    3
    ]
   },
   "hockey": {
@@ -10375,7 +10869,7 @@
    "ipa": "hˈɑt",
    "kind": "real",
    "lessons": [
-    "L4.10.1"
+    "L3.15.2"
    ],
    "arpa": "HH AA1 T",
    "vow": [
@@ -10427,6 +10921,28 @@
     "L4.11.1"
    ],
    "arpa": "HH AH1 N T",
+   "vow": [
+    1
+   ]
+  },
+  "hurt": {
+   "w": "hurt",
+   "g": [
+    "h",
+    "ur",
+    "t"
+   ],
+   "p": [
+    "h",
+    "er",
+    "t"
+   ],
+   "ipa": "hˈɝt",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "HH ER1 T",
    "vow": [
     1
    ]
@@ -10494,6 +11010,30 @@
     0
    ]
   },
+  "if": {
+   "w": "if",
+   "g": [
+    "i",
+    "f"
+   ],
+   "p": [
+    "i",
+    "f"
+   ],
+   "ipa": "ˈɪf",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "IH1 F",
+   "vow": [
+    0
+   ],
+   "prons": [
+    "IH1 F",
+    "IH0 F"
+   ]
+  },
   "in": {
    "w": "in",
    "g": [
@@ -10504,39 +11044,18 @@
     "i",
     "n"
    ],
-   "ipa": "ɪn",
+   "ipa": "ˈɪn",
    "kind": "real",
    "lessons": [
     "L3.15.1"
    ],
-   "arpa": "IH0 N",
+   "arpa": "IH1 N",
    "vow": [
     0
-   ]
-  },
-  "into": {
-   "w": "into",
-   "g": [
-    "i",
-    "n",
-    "t",
-    "o"
    ],
-   "p": [
-    "i",
-    "n",
-    "t",
-    "uw"
-   ],
-   "ipa": "ɪntˈu",
-   "kind": "real",
-   "lessons": [
-    "L4.12.1"
-   ],
-   "arpa": "IH0 N T UW1",
-   "vow": [
-    0,
-    3
+   "prons": [
+    "IH0 N",
+    "IH1 N"
    ]
   },
   "is": {
@@ -10577,6 +11096,10 @@
    "arpa": "IH1 T",
    "vow": [
     0
+   ],
+   "prons": [
+    "IH1 T",
+    "IH0 T"
    ]
   },
   "its": {
@@ -10599,6 +11122,10 @@
    "arpa": "IH1 T S",
    "vow": [
     0
+   ],
+   "prons": [
+    "IH1 T S",
+    "IH0 T S"
    ]
   },
   "jar": {
@@ -10644,6 +11171,52 @@
     2
    ]
   },
+  "jastle": {
+   "w": "jastle",
+   "g": [
+    "j",
+    "a",
+    "stle"
+   ],
+   "p": [
+    "j",
+    "a",
+    "s-ah-l"
+   ],
+   "ipa": "ʤˈæsʌl",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.10.1"
+   ],
+   "arpa": "JH AE1 S AH0 L",
+   "vow": [
+    1,
+    2
+   ]
+  },
+  "jestle": {
+   "w": "jestle",
+   "g": [
+    "j",
+    "e",
+    "stle"
+   ],
+   "p": [
+    "j",
+    "e",
+    "s-ah-l"
+   ],
+   "ipa": "ʤˈɛsʌl",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.10.1"
+   ],
+   "arpa": "JH EH1 S AH0 L",
+   "vow": [
+    1,
+    2
+   ]
+  },
   "jockey": {
    "w": "jockey",
    "g": [
@@ -10669,6 +11242,36 @@
     3
    ]
   },
+  "joke": {
+   "w": "joke",
+   "g": [
+    "j",
+    "o",
+    "k",
+    "e"
+   ],
+   "p": [
+    "j",
+    "ow",
+    "k",
+    "_"
+   ],
+   "ipa": "ʤˈoʊk",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "JH OW1 K",
+   "vow": [
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
   "jor": {
    "w": "jor",
    "g": [
@@ -10687,79 +11290,6 @@
    "arpa": "JH AO1 R",
    "vow": [
     1
-   ]
-  },
-  "kasion": {
-   "w": "kasion",
-   "g": [
-    "k",
-    "a",
-    "sion"
-   ],
-   "p": [
-    "k",
-    "a",
-    "zh-ah-n"
-   ],
-   "ipa": "kˈæʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "K AE1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
-  "kelab": {
-   "w": "kelab",
-   "g": [
-    "k",
-    "e",
-    "l",
-    "a",
-    "b"
-   ],
-   "p": [
-    "k",
-    "e",
-    "l",
-    "ax",
-    "b"
-   ],
-   "ipa": "kˈɛləb",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.12.1"
-   ],
-   "arpa": "K EH1 L AH0 B",
-   "vow": [
-    1,
-    3
-   ]
-  },
-  "kesion": {
-   "w": "kesion",
-   "g": [
-    "k",
-    "e",
-    "sion"
-   ],
-   "p": [
-    "k",
-    "e",
-    "zh-ah-n"
-   ],
-   "ipa": "kˈɛʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "K EH1 ZH AH0 N",
-   "vow": [
-    1,
-    2
    ]
   },
   "key": {
@@ -10888,30 +11418,6 @@
     ]
    ]
   },
-  "lamp": {
-   "w": "lamp",
-   "g": [
-    "l",
-    "a",
-    "m",
-    "p"
-   ],
-   "p": [
-    "l",
-    "a",
-    "m",
-    "p"
-   ],
-   "ipa": "lˈæmp",
-   "kind": "real",
-   "lessons": [
-    "L4.13.2"
-   ],
-   "arpa": "L AE1 M P",
-   "vow": [
-    1
-   ]
-  },
   "land": {
    "w": "land",
    "g": [
@@ -10934,31 +11440,6 @@
    "arpa": "L AE1 N D",
    "vow": [
     1
-   ]
-  },
-  "lankey": {
-   "w": "lankey",
-   "g": [
-    "l",
-    "a",
-    "nk",
-    "ey"
-   ],
-   "p": [
-    "l",
-    "a",
-    "ng-k",
-    "ey"
-   ],
-   "ipa": "lˈæŋkeɪ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.08.1"
-   ],
-   "arpa": "L AE1 NG K EY0",
-   "vow": [
-    1,
-    3
    ]
   },
   "largest": {
@@ -10986,29 +11467,6 @@
     3
    ]
   },
-  "lasion": {
-   "w": "lasion",
-   "g": [
-    "l",
-    "a",
-    "sion"
-   ],
-   "p": [
-    "l",
-    "a",
-    "zh-ah-n"
-   ],
-   "ipa": "lˈæʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "L AE1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
   "last": {
    "w": "last",
    "g": [
@@ -11031,6 +11489,66 @@
    "arpa": "L AE1 S T",
    "vow": [
     1
+   ],
+   "prons": [
+    "L AE1 S T",
+    "L AO1 S T",
+    "L AE1 S"
+   ]
+  },
+  "late": {
+   "w": "late",
+   "g": [
+    "l",
+    "a",
+    "t",
+    "e"
+   ],
+   "p": [
+    "l",
+    "ey",
+    "t",
+    "_"
+   ],
+   "ipa": "lˈeɪt",
+   "kind": "real",
+   "lessons": [
+    "L4.10.4"
+   ],
+   "arpa": "L EY1 T",
+   "vow": [
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "later": {
+   "w": "later",
+   "g": [
+    "l",
+    "a",
+    "t",
+    "er"
+   ],
+   "p": [
+    "l",
+    "ey",
+    "t",
+    "er"
+   ],
+   "ipa": "lˈeɪtɝ",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "L EY1 T ER0",
+   "vow": [
+    1,
+    3
    ]
   },
   "latest": {
@@ -11071,7 +11589,7 @@
    "ipa": "lˈæf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.6"
    ],
    "arpa": "L AE1 F",
    "vow": [
@@ -11094,11 +11612,34 @@
    "ipa": "lˈæft",
    "kind": "real",
    "lessons": [
-    "L4.11.1"
+    "L4.10.6"
    ],
    "arpa": "L AE1 F T",
    "vow": [
     1
+   ]
+  },
+  "laughing": {
+   "w": "laughing",
+   "g": [
+    "l",
+    "augh",
+    "ing"
+   ],
+   "p": [
+    "l",
+    "ae-f",
+    "ih-ng"
+   ],
+   "ipa": "lˈæfɪŋ",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "L AE1 F IH0 NG",
+   "vow": [
+    1,
+    2
    ]
   },
   "learn": {
@@ -11119,30 +11660,6 @@
     "L4.04.1"
    ],
    "arpa": "L ER1 N",
-   "vow": [
-    1
-   ]
-  },
-  "leaves": {
-   "w": "leaves",
-   "g": [
-    "l",
-    "ea",
-    "v",
-    "es"
-   ],
-   "p": [
-    "l",
-    "iy",
-    "v",
-    "z"
-   ],
-   "ipa": "lˈivz",
-   "kind": "real",
-   "lessons": [
-    "L4.10.1"
-   ],
-   "arpa": "L IY1 V Z",
    "vow": [
     1
    ]
@@ -11174,12 +11691,14 @@
    "g": [
     "l",
     "ei",
-    "sure"
+    "s",
+    "ure"
    ],
    "p": [
     "l",
     "iy",
-    "zh-er"
+    "zh",
+    "er"
    ],
    "ipa": "lˈiʒɝ",
    "kind": "real",
@@ -11189,7 +11708,11 @@
    "arpa": "L IY1 ZH ER0",
    "vow": [
     1,
-    2
+    3
+   ],
+   "prons": [
+    "L EH1 ZH ER0",
+    "L IY1 ZH ER0"
    ]
   },
   "lemon": {
@@ -11214,6 +11737,31 @@
     "L4.12.1"
    ],
    "arpa": "L EH1 M AH0 N",
+   "vow": [
+    1,
+    3
+   ]
+  },
+  "lenkey": {
+   "w": "lenkey",
+   "g": [
+    "l",
+    "e",
+    "nk",
+    "ey"
+   ],
+   "p": [
+    "l",
+    "e",
+    "ng-k",
+    "iy"
+   ],
+   "ipa": "lˈɛŋki",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.08.1"
+   ],
+   "arpa": "L EH1 NG K IY0",
    "vow": [
     1,
     3
@@ -11268,6 +11816,30 @@
     1
    ]
   },
+  "lift": {
+   "w": "lift",
+   "g": [
+    "l",
+    "i",
+    "f",
+    "t"
+   ],
+   "p": [
+    "l",
+    "i",
+    "f",
+    "t"
+   ],
+   "ipa": "lˈɪft",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "L IH1 F T",
+   "vow": [
+    1
+   ]
+  },
   "lifted": {
    "w": "lifted",
    "g": [
@@ -11287,12 +11859,16 @@
    "ipa": "lˈɪftʌd",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L3.15.3"
    ],
    "arpa": "L IH1 F T AH0 D",
    "vow": [
     1,
     4
+   ],
+   "prons": [
+    "L IH1 F T AH0 D",
+    "L IH1 F T IH0 D"
    ]
   },
   "like": {
@@ -11325,27 +11901,34 @@
     ]
    ]
   },
-  "lision": {
-   "w": "lision",
+  "line": {
+   "w": "line",
    "g": [
     "l",
     "i",
-    "sion"
+    "n",
+    "e"
    ],
    "p": [
     "l",
-    "i",
-    "zh-ah-n"
+    "ay",
+    "n",
+    "_"
    ],
-   "ipa": "lˈɪʒʌn",
-   "kind": "pseudo",
+   "ipa": "lˈaɪn",
+   "kind": "real",
    "lessons": [
-    "L4.11.1"
+    "L4.04.1"
    ],
-   "arpa": "L IH1 ZH AH0 N",
+   "arpa": "L AY1 N",
    "vow": [
-    1,
-    2
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
    ]
   },
   "listen": {
@@ -11381,18 +11964,22 @@
    ],
    "p": [
     "l",
-    "ay",
+    "i",
     "v",
     "d"
    ],
-   "ipa": "lˈaɪvd",
+   "ipa": "lˈɪvd",
    "kind": "real",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "L AY1 V D",
+   "arpa": "L IH1 V D",
    "vow": [
     1
+   ],
+   "prons": [
+    "L AY1 V D",
+    "L IH1 V D"
    ]
   },
   "loaf": {
@@ -11410,7 +11997,7 @@
    "ipa": "lˈoʊf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "L OW1 F",
    "vow": [
@@ -11454,7 +12041,7 @@
    "ipa": "lˈɔŋ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "L AO1 NG",
    "vow": [
@@ -11502,7 +12089,7 @@
    "ipa": "lˈuz",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L3.15.3"
    ],
    "arpa": "L UW1 Z",
    "vow": [
@@ -11513,6 +12100,31 @@
      1,
      3
     ]
+   ]
+  },
+  "losing": {
+   "w": "losing",
+   "g": [
+    "l",
+    "o",
+    "s",
+    "ing"
+   ],
+   "p": [
+    "l",
+    "uw",
+    "z",
+    "ih-ng"
+   ],
+   "ipa": "lˈuzɪŋ",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "L UW1 Z IH0 NG",
+   "vow": [
+    1,
+    3
    ]
   },
   "lot": {
@@ -11535,6 +12147,10 @@
    "arpa": "L AA1 T",
    "vow": [
     1
+   ],
+   "prons": [
+    "L AA1 T",
+    "L AO1 T"
    ]
   },
   "loud": {
@@ -11649,14 +12265,14 @@
     "l",
     "u",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "lˈʌŋkeɪ",
+   "ipa": "lˈʌŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "L AH1 NG K EY0",
+   "arpa": "L AH1 NG K IY0",
    "vow": [
     1,
     3
@@ -11751,7 +12367,7 @@
    "ipa": "mˈeɪk",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.10.1"
    ],
    "arpa": "M EY1 K",
    "vow": [
@@ -11779,7 +12395,7 @@
    "ipa": "mˈæn",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L3.15.3"
    ],
    "arpa": "M AE1 N",
    "vow": [
@@ -11808,17 +12424,37 @@
     1
    ]
   },
+  "me": {
+   "w": "me",
+   "g": [
+    "m",
+    "e"
+   ],
+   "p": [
+    "m",
+    "e"
+   ],
+   "ipa": "mˈi",
+   "kind": "heart",
+   "heartIdx": [],
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "M IY1"
+  },
   "measure": {
    "w": "measure",
    "g": [
     "m",
     "ea",
-    "sure"
+    "s",
+    "ure"
    ],
    "p": [
     "m",
     "e",
-    "zh-er"
+    "zh",
+    "er"
    ],
    "ipa": "mˈɛʒɝ",
    "kind": "real",
@@ -11828,7 +12464,7 @@
    "arpa": "M EH1 ZH ER0",
    "vow": [
     1,
-    2
+    3
    ]
   },
   "meg": {
@@ -12150,7 +12786,7 @@
    "ipa": "mˈuv",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L3.15.3"
    ],
    "arpa": "M UW1 V",
    "vow": [
@@ -12161,6 +12797,80 @@
      1,
      3
     ]
+   ]
+  },
+  "moved": {
+   "w": "moved",
+   "g": [
+    "m",
+    "o",
+    "v",
+    "ed"
+   ],
+   "p": [
+    "m",
+    "uw",
+    "v",
+    "d"
+   ],
+   "ipa": "mˈuvd",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "M UW1 V D",
+   "vow": [
+    1
+   ]
+  },
+  "movie": {
+   "w": "movie",
+   "g": [
+    "m",
+    "o",
+    "v",
+    "ie"
+   ],
+   "p": [
+    "m",
+    "uw",
+    "v",
+    "iy"
+   ],
+   "ipa": "mˈuvi",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "M UW1 V IY0",
+   "vow": [
+    1,
+    3
+   ]
+  },
+  "moving": {
+   "w": "moving",
+   "g": [
+    "m",
+    "o",
+    "v",
+    "ing"
+   ],
+   "p": [
+    "m",
+    "uw",
+    "v",
+    "ih-ng"
+   ],
+   "ipa": "mˈuvɪŋ",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "M UW1 V IH0 NG",
+   "vow": [
+    1,
+    3
    ]
   },
   "much": {
@@ -12222,7 +12932,7 @@
    "ipa": "nˈɔti",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.6"
    ],
    "arpa": "N AO1 T IY0",
    "vow": [
@@ -12343,6 +13053,34 @@
    "vow": [
     1,
     2
+   ],
+   "prons": [
+    "N EH1 S AH0 L",
+    "N EH1 S L IY1"
+   ]
+  },
+  "new": {
+   "w": "new",
+   "g": [
+    "n",
+    "ew"
+   ],
+   "p": [
+    "n",
+    "uw"
+   ],
+   "ipa": "nˈu",
+   "kind": "real",
+   "lessons": [
+    "L4.10.6"
+   ],
+   "arpa": "N UW1",
+   "vow": [
+    1
+   ],
+   "prons": [
+    "N UW1",
+    "N Y UW1"
    ]
   },
   "next": {
@@ -12367,6 +13105,10 @@
    "arpa": "N EH1 K S T",
    "vow": [
     1
+   ],
+   "prons": [
+    "N EH1 K S T",
+    "N EH1 K S"
    ]
   },
   "nicer": {
@@ -12569,26 +13311,6 @@
     3
    ]
   },
-  "now": {
-   "w": "now",
-   "g": [
-    "n",
-    "ow"
-   ],
-   "p": [
-    "n",
-    "aw"
-   ],
-   "ipa": "nˈaʊ",
-   "kind": "real",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "N AW1",
-   "vow": [
-    1
-   ]
-  },
   "obey": {
    "w": "obey",
    "g": [
@@ -12672,6 +13394,32 @@
    "vow": [
     0,
     1
+   ],
+   "prons": [
+    "AO1 F AH0 N",
+    "AO1 F T AH0 N"
+   ]
+  },
+  "old": {
+   "w": "old",
+   "g": [
+    "o",
+    "l",
+    "d"
+   ],
+   "p": [
+    "ow",
+    "l",
+    "d"
+   ],
+   "ipa": "ˈoʊld",
+   "kind": "real",
+   "lessons": [
+    "L4.10.1"
+   ],
+   "arpa": "OW1 L D",
+   "vow": [
+    0
    ]
   },
   "oldest": {
@@ -12717,6 +13465,10 @@
    "arpa": "AA1 N",
    "vow": [
     0
+   ],
+   "prons": [
+    "AA1 N",
+    "AO1 N"
    ]
   },
   "one": {
@@ -12784,6 +13536,10 @@
    "arpa": "AO1 R",
    "vow": [
     0
+   ],
+   "prons": [
+    "AO1 R",
+    "ER0"
    ]
   },
   "other": {
@@ -12822,7 +13578,7 @@
    "ipa": "ˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "AO1 T",
    "vow": [
@@ -12961,51 +13717,6 @@
     1
    ]
   },
-  "part": {
-   "w": "part",
-   "g": [
-    "p",
-    "ar",
-    "t"
-   ],
-   "p": [
-    "p",
-    "aa-r",
-    "t"
-   ],
-   "ipa": "pˈɑɹt",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "P AA1 R T",
-   "vow": [
-    1
-   ]
-  },
-  "pastle": {
-   "w": "pastle",
-   "g": [
-    "p",
-    "a",
-    "stle"
-   ],
-   "p": [
-    "p",
-    "a",
-    "s-ah-l"
-   ],
-   "ipa": "pˈæsʌl",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.1"
-   ],
-   "arpa": "P AE1 S AH0 L",
-   "vow": [
-    1,
-    2
-   ]
-  },
   "path": {
    "w": "path",
    "g": [
@@ -13021,51 +13732,9 @@
    "ipa": "pˈæθ",
    "kind": "real",
    "lessons": [
-    "L4.13.1"
+    "L4.10.3"
    ],
    "arpa": "P AE1 TH",
-   "vow": [
-    1
-   ]
-  },
-  "pear": {
-   "w": "pear",
-   "g": [
-    "p",
-    "ear"
-   ],
-   "p": [
-    "p",
-    "eh-r"
-   ],
-   "ipa": "pˈɛɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "P EH1 R",
-   "vow": [
-    1
-   ]
-  },
-  "peep": {
-   "w": "peep",
-   "g": [
-    "p",
-    "ee",
-    "p"
-   ],
-   "p": [
-    "p",
-    "iy",
-    "p"
-   ],
-   "ipa": "pˈip",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "P IY1 P",
    "vow": [
     1
    ]
@@ -13146,6 +13815,29 @@
     3
    ]
   },
+  "pesion": {
+   "w": "pesion",
+   "g": [
+    "p",
+    "e",
+    "sion"
+   ],
+   "p": [
+    "p",
+    "e",
+    "zh-ah-n"
+   ],
+   "ipa": "pˈɛʒʌn",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "P EH1 ZH AH0 N",
+   "vow": [
+    1,
+    2
+   ]
+  },
   "pet": {
    "w": "pet",
    "g": [
@@ -13166,33 +13858,6 @@
    "arpa": "P EH1 T",
    "vow": [
     1
-   ]
-  },
-  "pidon": {
-   "w": "pidon",
-   "g": [
-    "p",
-    "i",
-    "d",
-    "o",
-    "n"
-   ],
-   "p": [
-    "p",
-    "i",
-    "d",
-    "ax",
-    "n"
-   ],
-   "ipa": "pˈɪdən",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.12.1"
-   ],
-   "arpa": "P IH1 D AH0 N",
-   "vow": [
-    1,
-    3
    ]
   },
   "pier": {
@@ -13291,24 +13956,24 @@
     3
    ]
   },
-  "pistle": {
-   "w": "pistle",
+  "pision": {
+   "w": "pision",
    "g": [
     "p",
     "i",
-    "stle"
+    "sion"
    ],
    "p": [
     "p",
     "i",
-    "s-ah-l"
+    "zh-ah-n"
    ],
-   "ipa": "pˈɪsʌl",
+   "ipa": "pˈɪʒʌn",
    "kind": "pseudo",
    "lessons": [
-    "L4.10.1"
+    "L4.11.1"
    ],
-   "arpa": "P IH1 S AH0 L",
+   "arpa": "P IH1 ZH AH0 N",
    "vow": [
     1,
     2
@@ -13338,63 +14003,21 @@
     2
    ]
   },
-  "plar": {
-   "w": "plar",
-   "g": [
-    "p",
-    "l",
-    "ar"
-   ],
-   "p": [
-    "p",
-    "l",
-    "aa-r"
-   ],
-   "ipa": "plˈɑɹ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "P L AA1 R",
-   "vow": [
-    2
-   ]
-  },
-  "plear": {
-   "w": "plear",
-   "g": [
-    "p",
-    "l",
-    "ear"
-   ],
-   "p": [
-    "p",
-    "l",
-    "ih-r"
-   ],
-   "ipa": "plˈɪɹ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "P L IH1 R",
-   "vow": [
-    2
-   ]
-  },
   "pleasure": {
    "w": "pleasure",
    "g": [
     "p",
     "l",
     "ea",
-    "sure"
+    "s",
+    "ure"
    ],
    "p": [
     "p",
     "l",
     "e",
-    "zh-er"
+    "zh",
+    "er"
    ],
    "ipa": "plˈɛʒɝ",
    "kind": "real",
@@ -13404,57 +14027,27 @@
    "arpa": "P L EH1 ZH ER0",
    "vow": [
     2,
-    3
+    4
    ]
   },
-  "plint": {
-   "w": "plint",
+  "plure": {
+   "w": "plure",
    "g": [
     "p",
     "l",
-    "i",
-    "n",
-    "t"
+    "ure"
    ],
    "p": [
     "p",
     "l",
-    "i",
-    "n",
-    "t"
+    "uh-r"
    ],
-   "ipa": "plˈɪnt",
+   "ipa": "plˈʊɹ",
    "kind": "pseudo",
    "lessons": [
-    "L4.10.2"
+    "L4.04.2"
    ],
-   "arpa": "P L IH1 N T",
-   "vow": [
-    2
-   ]
-  },
-  "plount": {
-   "w": "plount",
-   "g": [
-    "p",
-    "l",
-    "ou",
-    "n",
-    "t"
-   ],
-   "p": [
-    "p",
-    "l",
-    "aw",
-    "n",
-    "t"
-   ],
-   "ipa": "plˈaʊnt",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "P L AW1 N T",
+   "arpa": "P L UH1 R",
    "vow": [
     2
    ]
@@ -13484,6 +14077,10 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "P AA1 L IH0 SH",
+    "P OW1 L IH0 SH"
    ]
   },
   "pond": {
@@ -13503,7 +14100,7 @@
    "ipa": "pˈɑnd",
    "kind": "real",
    "lessons": [
-    "L3.15.1"
+    "L4.02.1"
    ],
    "arpa": "P AA1 N D",
    "vow": [
@@ -13598,6 +14195,36 @@
     1
    ]
   },
+  "pounds": {
+   "w": "pounds",
+   "g": [
+    "p",
+    "ou",
+    "n",
+    "d",
+    "s"
+   ],
+   "p": [
+    "p",
+    "aw",
+    "n",
+    "d",
+    "z"
+   ],
+   "ipa": "pˈaʊndz",
+   "kind": "real",
+   "lessons": [
+    "L4.08.1"
+   ],
+   "arpa": "P AW1 N D Z",
+   "vow": [
+    1
+   ],
+   "prons": [
+    "P AW1 N D Z",
+    "P AW1 N Z"
+   ]
+  },
   "prey": {
    "w": "prey",
    "g": [
@@ -13670,7 +14297,7 @@
    "ipa": "pɹˈuv",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L3.15.3"
    ],
    "arpa": "P R UW1 V",
    "vow": [
@@ -13681,6 +14308,33 @@
      2,
      4
     ]
+   ]
+  },
+  "proving": {
+   "w": "proving",
+   "g": [
+    "p",
+    "r",
+    "o",
+    "v",
+    "ing"
+   ],
+   "p": [
+    "p",
+    "r",
+    "uw",
+    "v",
+    "ih-ng"
+   ],
+   "ipa": "pɹˈuvɪŋ",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "P R UW1 V IH0 NG",
+   "vow": [
+    2,
+    4
    ]
   },
   "publish": {
@@ -13759,6 +14413,30 @@
     1
    ],
    "heartBefore": "L2.07"
+  },
+  "pulled": {
+   "w": "pulled",
+   "g": [
+    "p",
+    "u",
+    "ll",
+    "ed"
+   ],
+   "p": [
+    "p",
+    "uh",
+    "l",
+    "d"
+   ],
+   "ipa": "pˈʊld",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "P UH1 L D",
+   "vow": [
+    1
+   ]
   },
   "pulling": {
    "w": "pulling",
@@ -13989,7 +14667,7 @@
    "ipa": "kwˈɪt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "K W IH1 T",
    "vow": [
@@ -14023,6 +14701,28 @@
     3
    ]
   },
+  "rain": {
+   "w": "rain",
+   "g": [
+    "r",
+    "ai",
+    "n"
+   ],
+   "p": [
+    "r",
+    "ey",
+    "n"
+   ],
+   "ipa": "ɹˈeɪn",
+   "kind": "real",
+   "lessons": [
+    "L4.10.1"
+   ],
+   "arpa": "R EY1 N",
+   "vow": [
+    1
+   ]
+  },
   "ran": {
    "w": "ran",
    "g": [
@@ -14041,48 +14741,6 @@
     "L3.15.1"
    ],
    "arpa": "R AE1 N",
-   "vow": [
-    1
-   ]
-  },
-  "rare": {
-   "w": "rare",
-   "g": [
-    "r",
-    "are"
-   ],
-   "p": [
-    "r",
-    "eh-r"
-   ],
-   "ipa": "ɹˈɛɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "R EH1 R",
-   "vow": [
-    1
-   ]
-  },
-  "read": {
-   "w": "read",
-   "g": [
-    "r",
-    "ea",
-    "d"
-   ],
-   "p": [
-    "r",
-    "e",
-    "d"
-   ],
-   "ipa": "ɹˈɛd",
-   "kind": "real",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "R EH1 D",
    "vow": [
     1
    ]
@@ -14244,7 +14902,7 @@
    "ipa": "ɹˈoʊd",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "R OW1 D",
    "vow": [
@@ -14276,6 +14934,10 @@
    "vow": [
     1,
     3
+   ],
+   "prons": [
+    "R AA1 B AH0 N",
+    "R AA1 B IH0 N"
    ]
   },
   "rope": {
@@ -14321,7 +14983,7 @@
    "ipa": "ɹˈʌf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "R AH1 F",
    "vow": [
@@ -14441,33 +15103,6 @@
    "vow": [
     1,
     2
-   ]
-  },
-  "sabon": {
-   "w": "sabon",
-   "g": [
-    "s",
-    "a",
-    "b",
-    "o",
-    "n"
-   ],
-   "p": [
-    "s",
-    "a",
-    "b",
-    "ax",
-    "n"
-   ],
-   "ipa": "sˈæbən",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.12.1"
-   ],
-   "arpa": "S AE1 B AH0 N",
-   "vow": [
-    1,
-    3
    ]
   },
   "saddest": {
@@ -14609,7 +15244,7 @@
    "ipa": "sˈæm",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "S AE1 M",
    "vow": [
@@ -14682,6 +15317,26 @@
     1
    ]
   },
+  "sea": {
+   "w": "sea",
+   "g": [
+    "s",
+    "ea"
+   ],
+   "p": [
+    "s",
+    "iy"
+   ],
+   "ipa": "sˈi",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "S IY1",
+   "vow": [
+    1
+   ]
+  },
   "search": {
    "w": "search",
    "g": [
@@ -14700,6 +15355,26 @@
     "L4.04.1"
    ],
    "arpa": "S ER1 CH",
+   "vow": [
+    1
+   ]
+  },
+  "see": {
+   "w": "see",
+   "g": [
+    "s",
+    "ee"
+   ],
+   "p": [
+    "s",
+    "iy"
+   ],
+   "ipa": "sˈi",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "S IY1",
    "vow": [
     1
    ]
@@ -14748,7 +15423,7 @@
    "ipa": "sˈɛt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "S EH1 T",
    "vow": [
@@ -14923,6 +15598,28 @@
     1
    ]
   },
+  "shop": {
+   "w": "shop",
+   "g": [
+    "sh",
+    "o",
+    "p"
+   ],
+   "p": [
+    "sh",
+    "o",
+    "p"
+   ],
+   "ipa": "ʃˈɑp",
+   "kind": "real",
+   "lessons": [
+    "L4.10.4"
+   ],
+   "arpa": "SH AA1 P",
+   "vow": [
+    1
+   ]
+  },
   "should": {
    "w": "should",
    "g": [
@@ -14936,7 +15633,7 @@
    "ipa": "ʃˈʊd",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.3"
    ],
    "arpa": "SH UH1 D",
    "vow": [
@@ -14963,12 +15660,34 @@
    "ipa": "ʃˈoʊldɝ",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.3"
    ],
    "arpa": "SH OW1 L D ER0",
    "vow": [
     1,
     4
+   ]
+  },
+  "shout": {
+   "w": "shout",
+   "g": [
+    "sh",
+    "ou",
+    "t"
+   ],
+   "p": [
+    "sh",
+    "aw",
+    "t"
+   ],
+   "ipa": "ʃˈaʊt",
+   "kind": "real",
+   "lessons": [
+    "L4.10.2"
+   ],
+   "arpa": "SH AW1 T",
+   "vow": [
+    1
    ]
   },
   "sick": {
@@ -14989,28 +15708,6 @@
     "L4.04.2"
    ],
    "arpa": "S IH1 K",
-   "vow": [
-    1
-   ]
-  },
-  "sight": {
-   "w": "sight",
-   "g": [
-    "s",
-    "igh",
-    "t"
-   ],
-   "p": [
-    "s",
-    "ay",
-    "t"
-   ],
-   "ipa": "sˈaɪt",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "S AY1 T",
    "vow": [
     1
    ]
@@ -15052,9 +15749,31 @@
    "ipa": "skˈaɪ",
    "kind": "real",
    "lessons": [
-    "L4.13.2"
+    "L4.04.1"
    ],
    "arpa": "S K AY1",
+   "vow": [
+    2
+   ]
+  },
+  "slar": {
+   "w": "slar",
+   "g": [
+    "s",
+    "l",
+    "ar"
+   ],
+   "p": [
+    "s",
+    "l",
+    "aa-r"
+   ],
+   "ipa": "slˈɑɹ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.04.2"
+   ],
+   "arpa": "S L AA1 R",
    "vow": [
     2
    ]
@@ -15077,6 +15796,28 @@
     "L4.08.1"
    ],
    "arpa": "S L EY1",
+   "vow": [
+    2
+   ]
+  },
+  "slure": {
+   "w": "slure",
+   "g": [
+    "s",
+    "l",
+    "ure"
+   ],
+   "p": [
+    "s",
+    "l",
+    "uh-r"
+   ],
+   "ipa": "slˈʊɹ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.04.2"
+   ],
+   "arpa": "S L UH1 R",
    "vow": [
     2
    ]
@@ -15128,6 +15869,30 @@
     3
    ]
   },
+  "snack": {
+   "w": "snack",
+   "g": [
+    "s",
+    "n",
+    "a",
+    "ck"
+   ],
+   "p": [
+    "s",
+    "n",
+    "a",
+    "k"
+   ],
+   "ipa": "snˈæk",
+   "kind": "real",
+   "lessons": [
+    "L4.10.3"
+   ],
+   "arpa": "S N AE1 K",
+   "vow": [
+    2
+   ]
+  },
   "snobbish": {
    "w": "snobbish",
    "g": [
@@ -15156,6 +15921,26 @@
     2,
     4
    ]
+  },
+  "so": {
+   "w": "so",
+   "g": [
+    "s",
+    "o"
+   ],
+   "p": [
+    "s",
+    "o"
+   ],
+   "ipa": "sˈoʊ",
+   "kind": "heart",
+   "heartIdx": [
+    1
+   ],
+   "lessons": [
+    "L4.10.5"
+   ],
+   "arpa": "S OW1"
   },
   "sofa": {
    "w": "sofa",
@@ -15204,6 +15989,10 @@
    "arpa": "S AA1 F T",
    "vow": [
     1
+   ],
+   "prons": [
+    "S AA1 F T",
+    "S AO1 F T"
    ]
   },
   "soften": {
@@ -15227,6 +16016,10 @@
    "vow": [
     1,
     2
+   ],
+   "prons": [
+    "S AA1 F AH0 N",
+    "S AO1 F AH0 N"
    ]
   },
   "some": {
@@ -15280,6 +16073,31 @@
    "arpa": "S AH1 N",
    "vow": [
     1
+   ]
+  },
+  "sorry": {
+   "w": "sorry",
+   "g": [
+    "s",
+    "o",
+    "rr",
+    "y"
+   ],
+   "p": [
+    "s",
+    "o",
+    "r",
+    "iy"
+   ],
+   "ipa": "sˈɑɹi",
+   "kind": "real",
+   "lessons": [
+    "L4.10.4"
+   ],
+   "arpa": "S AA1 R IY0",
+   "vow": [
+    1,
+    3
    ]
   },
   "soup": {
@@ -15488,31 +16306,9 @@
    "ipa": "stˈip",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "S T IY1 P",
-   "vow": [
-    2
-   ]
-  },
-  "steer": {
-   "w": "steer",
-   "g": [
-    "s",
-    "t",
-    "eer"
-   ],
-   "p": [
-    "s",
-    "t",
-    "ih-r"
-   ],
-   "ipa": "stˈɪɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "S T IH1 R",
    "vow": [
     2
    ]
@@ -15668,57 +16464,6 @@
     2
    ]
   },
-  "story": {
-   "w": "story",
-   "g": [
-    "s",
-    "t",
-    "or",
-    "y"
-   ],
-   "p": [
-    "s",
-    "t",
-    "ao-r",
-    "iy"
-   ],
-   "ipa": "stˈɔɹi",
-   "kind": "real",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "S T AO1 R IY0",
-   "vow": [
-    2,
-    3
-   ]
-  },
-  "strap": {
-   "w": "strap",
-   "g": [
-    "s",
-    "t",
-    "r",
-    "a",
-    "p"
-   ],
-   "p": [
-    "s",
-    "t",
-    "r",
-    "a",
-    "p"
-   ],
-   "ipa": "stɹˈæp",
-   "kind": "real",
-   "lessons": [
-    "L4.10.1"
-   ],
-   "arpa": "S T R AE1 P",
-   "vow": [
-    3
-   ]
-  },
   "stream": {
    "w": "stream",
    "g": [
@@ -15738,7 +16483,7 @@
    "ipa": "stɹˈim",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.04.2"
    ],
    "arpa": "S T R IY1 M",
    "vow": [
@@ -15810,7 +16555,7 @@
    "ipa": "sˈʌn",
    "kind": "real",
    "lessons": [
-    "L4.08.1"
+    "L3.15.2"
    ],
    "arpa": "S AH1 N",
    "vow": [
@@ -15837,28 +16582,6 @@
    ],
    "manual": true,
    "arpa": "SH UH1 R"
-  },
-  "swad": {
-   "w": "swad",
-   "g": [
-    "s",
-    "wa",
-    "d"
-   ],
-   "p": [
-    "s",
-    "w-aa",
-    "d"
-   ],
-   "ipa": "swˈɑd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.02.1"
-   ],
-   "arpa": "S W AA1 D",
-   "vow": [
-    1
-   ]
   },
   "swam": {
    "w": "swam",
@@ -15904,6 +16627,10 @@
    "arpa": "S W AA1 N",
    "vow": [
     1
+   ],
+   "prons": [
+    "S W AA1 N",
+    "S W AO1 N"
    ]
   },
   "swant": {
@@ -16034,40 +16761,47 @@
     "t",
     "a",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "tˈæŋkeɪ",
+   "ipa": "tˈæŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "T AE1 NG K EY0",
+   "arpa": "T AE1 NG K IY0",
    "vow": [
     1,
     3
    ]
   },
-  "tasion": {
-   "w": "tasion",
+  "tape": {
+   "w": "tape",
    "g": [
     "t",
     "a",
-    "sion"
+    "p",
+    "e"
    ],
    "p": [
     "t",
-    "a",
-    "zh-ah-n"
+    "ey",
+    "p",
+    "_"
    ],
-   "ipa": "tˈæʒʌn",
-   "kind": "pseudo",
+   "ipa": "tˈeɪp",
+   "kind": "real",
    "lessons": [
     "L4.11.1"
    ],
-   "arpa": "T AE1 ZH AH0 N",
+   "arpa": "T EY1 P",
    "vow": [
-    1,
-    2
+    1
+   ],
+   "split": [
+    [
+     1,
+     3
+    ]
    ]
   },
   "taught": {
@@ -16085,7 +16819,7 @@
    "ipa": "tˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.6"
    ],
    "arpa": "T AO1 T",
    "vow": [
@@ -16151,11 +16885,15 @@
    "ipa": "ðˈæt",
    "kind": "real",
    "lessons": [
-    "L4.02.1"
+    "L3.15.3"
    ],
    "arpa": "DH AE1 T",
    "vow": [
     1
+   ],
+   "prons": [
+    "DH AE1 T",
+    "DH AH0 T"
    ]
   },
   "the": {
@@ -16181,28 +16919,6 @@
     "L3.15.1"
    ],
    "arpa": "DH AH0"
-  },
-  "them": {
-   "w": "them",
-   "g": [
-    "th",
-    "e",
-    "m"
-   ],
-   "p": [
-    "dh",
-    "e",
-    "m"
-   ],
-   "ipa": "ðˈɛm",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "DH EH1 M",
-   "vow": [
-    1
-   ]
   },
   "then": {
    "w": "then",
@@ -16313,6 +17029,10 @@
    "arpa": "DH IH1 S",
    "vow": [
     1
+   ],
+   "prons": [
+    "DH IH1 S",
+    "DH IH0 S"
    ]
   },
   "thistle": {
@@ -16351,7 +17071,7 @@
    "ipa": "ðˈoʊ",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "DH OW1",
    "vow": [
@@ -16373,7 +17093,7 @@
    "ipa": "θˈɔt",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.4"
    ],
    "arpa": "TH AO1 T",
    "vow": [
@@ -16415,14 +17135,15 @@
     "uw"
    ],
    "ipa": "θɹˈu",
-   "kind": "real",
-   "lessons": [
-    "L4.10.3"
-   ],
-   "arpa": "TH R UW1",
-   "vow": [
+   "kind": "heart",
+   "heartIdx": [
     2
-   ]
+   ],
+   "lessons": [
+    "L4.10.5"
+   ],
+   "manual": true,
+   "arpa": "TH R UW1"
   },
   "tide": {
    "w": "tide",
@@ -16509,11 +17230,16 @@
    "ipa": "tˈu",
    "kind": "real",
    "lessons": [
-    "L3.15.2"
+    "L3.15.3"
    ],
    "arpa": "T UW1",
    "vow": [
     1
+   ],
+   "prons": [
+    "T UW1",
+    "T IH0",
+    "T AH0"
    ],
    "heartBefore": "L1.04"
   },
@@ -16574,14 +17300,14 @@
     "t",
     "o",
     "ng-k",
-    "ey"
+    "iy"
    ],
-   "ipa": "tˈɑŋkeɪ",
+   "ipa": "tˈɑŋki",
    "kind": "pseudo",
    "lessons": [
     "L4.08.1"
    ],
-   "arpa": "T AA1 NG K EY0",
+   "arpa": "T AA1 NG K IY0",
    "vow": [
     1,
     3
@@ -16600,7 +17326,7 @@
    "ipa": "tˈu",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L3.15.3"
    ],
    "arpa": "T UW1",
    "vow": [
@@ -16649,6 +17375,10 @@
    "arpa": "T AA1 P",
    "vow": [
     1
+   ],
+   "prons": [
+    "T AA1 P",
+    "T AO1 P"
    ]
   },
   "touch": {
@@ -16711,7 +17441,7 @@
    "ipa": "tˈʌf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "T AH1 F",
    "vow": [
@@ -16758,6 +17488,10 @@
    "arpa": "T UH1 R Z",
    "vow": [
     1
+   ],
+   "prons": [
+    "T UH1 R Z",
+    "T AO1 R Z"
    ]
   },
   "trar": {
@@ -16775,7 +17509,7 @@
    "ipa": "tɹˈɑɹ",
    "kind": "pseudo",
    "lessons": [
-    "L4.04.1"
+    "L4.04.2"
    ],
    "arpa": "T R AA1 R",
    "vow": [
@@ -16788,13 +17522,15 @@
     "t",
     "r",
     "ea",
-    "sure"
+    "s",
+    "ure"
    ],
    "p": [
     "t",
     "r",
     "e",
-    "zh-er"
+    "zh",
+    "er"
    ],
    "ipa": "tɹˈɛʒɝ",
    "kind": "real",
@@ -16804,7 +17540,7 @@
    "arpa": "T R EH1 ZH ER0",
    "vow": [
     2,
-    3
+    4
    ]
   },
   "tree": {
@@ -16847,30 +17583,6 @@
     "L4.04.1"
    ],
    "arpa": "T R IH1 R",
-   "vow": [
-    2
-   ]
-  },
-  "trees": {
-   "w": "trees",
-   "g": [
-    "t",
-    "r",
-    "ee",
-    "s"
-   ],
-   "p": [
-    "t",
-    "r",
-    "iy",
-    "z"
-   ],
-   "ipa": "tɹˈiz",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "T R IY1 Z",
    "vow": [
     2
    ]
@@ -16941,11 +17653,55 @@
    "ipa": "tɹˈɔf",
    "kind": "real",
    "lessons": [
-    "L4.10.3"
+    "L4.10.5"
    ],
    "arpa": "T R AO1 F",
    "vow": [
     2
+   ]
+  },
+  "trure": {
+   "w": "trure",
+   "g": [
+    "t",
+    "r",
+    "ure"
+   ],
+   "p": [
+    "t",
+    "r",
+    "uh-r"
+   ],
+   "ipa": "tɹˈʊɹ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.04.2"
+   ],
+   "arpa": "T R UH1 R",
+   "vow": [
+    2
+   ]
+  },
+  "tug": {
+   "w": "tug",
+   "g": [
+    "t",
+    "u",
+    "g"
+   ],
+   "p": [
+    "t",
+    "u",
+    "g"
+   ],
+   "ipa": "tˈʌɡ",
+   "kind": "real",
+   "lessons": [
+    "L4.04.1"
+   ],
+   "arpa": "T AH1 G",
+   "vow": [
+    1
    ]
   },
   "turn": {
@@ -16968,75 +17724,6 @@
    "arpa": "T ER1 N",
    "vow": [
     1
-   ]
-  },
-  "turned": {
-   "w": "turned",
-   "g": [
-    "t",
-    "ur",
-    "n",
-    "ed"
-   ],
-   "p": [
-    "t",
-    "er",
-    "n",
-    "d"
-   ],
-   "ipa": "tˈɝnd",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "T ER1 N D",
-   "vow": [
-    1
-   ]
-  },
-  "tusion": {
-   "w": "tusion",
-   "g": [
-    "t",
-    "u",
-    "sion"
-   ],
-   "p": [
-    "t",
-    "u",
-    "zh-ah-n"
-   ],
-   "ipa": "tˈʌʒʌn",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "T AH1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
-  "twey": {
-   "w": "twey",
-   "g": [
-    "t",
-    "w",
-    "ey"
-   ],
-   "p": [
-    "t",
-    "w",
-    "ey"
-   ],
-   "ipa": "twˈeɪ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.08.1"
-   ],
-   "arpa": "T W EY1",
-   "vow": [
-    2
    ]
   },
   "two": {
@@ -17103,6 +17790,42 @@
    "arpa": "AH1 S",
    "vow": [
     0
+   ],
+   "prons": [
+    "AH1 S",
+    "Y UW1 EH1 S"
+   ]
+  },
+  "use": {
+   "w": "use",
+   "g": [
+    "u",
+    "s",
+    "e"
+   ],
+   "p": [
+    "y-uw",
+    "s",
+    "_"
+   ],
+   "ipa": "jˈus",
+   "kind": "real",
+   "lessons": [
+    "L4.11.1"
+   ],
+   "arpa": "Y UW1 S",
+   "vow": [
+    0
+   ],
+   "split": [
+    [
+     0,
+     2
+    ]
+   ],
+   "prons": [
+    "Y UW1 S",
+    "Y UW1 Z"
    ]
   },
   "vair": {
@@ -17148,6 +17871,28 @@
    "vow": [
     1,
     3
+   ]
+  },
+  "van": {
+   "w": "van",
+   "g": [
+    "v",
+    "a",
+    "n"
+   ],
+   "p": [
+    "v",
+    "a",
+    "n"
+   ],
+   "ipa": "vˈæn",
+   "kind": "real",
+   "lessons": [
+    "L3.15.3"
+   ],
+   "arpa": "V AE1 N",
+   "vow": [
+    1
    ]
   },
   "vanish": {
@@ -17221,53 +17966,6 @@
     1
    ]
   },
-  "version": {
-   "w": "version",
-   "g": [
-    "v",
-    "er",
-    "sion"
-   ],
-   "p": [
-    "v",
-    "er",
-    "zh-ah-n"
-   ],
-   "ipa": "vˈɝʒʌn",
-   "kind": "real",
-   "lessons": [
-    "L4.11.1"
-   ],
-   "arpa": "V ER1 ZH AH0 N",
-   "vow": [
-    1,
-    2
-   ]
-  },
-  "vind": {
-   "w": "vind",
-   "g": [
-    "v",
-    "i",
-    "n",
-    "d"
-   ],
-   "p": [
-    "v",
-    "i",
-    "n",
-    "d"
-   ],
-   "ipa": "vˈɪnd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "V IH1 N D",
-   "vow": [
-    1
-   ]
-  },
   "vision": {
    "w": "vision",
    "g": [
@@ -17289,30 +17987,6 @@
    "vow": [
     1,
     2
-   ]
-  },
-  "vound": {
-   "w": "vound",
-   "g": [
-    "v",
-    "ou",
-    "n",
-    "d"
-   ],
-   "p": [
-    "v",
-    "aw",
-    "n",
-    "d"
-   ],
-   "ipa": "vˈaʊnd",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.10.2"
-   ],
-   "arpa": "V AW1 N D",
-   "vow": [
-    1
    ]
   },
   "vure": {
@@ -17404,6 +18078,34 @@
     3
    ]
   },
+  "walk": {
+   "w": "walk",
+   "g": [
+    "w",
+    "a",
+    "l",
+    "k"
+   ],
+   "p": [
+    "w",
+    "ao",
+    "_",
+    "k"
+   ],
+   "ipa": "wˈɔk",
+   "kind": "heart",
+   "lessons": [
+    "L4.10.5"
+   ],
+   "vow": [
+    1
+   ],
+   "heartIdx": [
+    1,
+    2
+   ],
+   "arpa": "W AO1 K"
+  },
   "wall": {
    "w": "wall",
    "g": [
@@ -17468,6 +18170,28 @@
     0
    ]
   },
+  "wanch": {
+   "w": "wanch",
+   "g": [
+    "wa",
+    "n",
+    "ch"
+   ],
+   "p": [
+    "w-aa",
+    "n",
+    "ch"
+   ],
+   "ipa": "wˈɑnʧ",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.02.1"
+   ],
+   "arpa": "W AA1 N CH",
+   "vow": [
+    0
+   ]
+  },
   "wand": {
    "w": "wand",
    "g": [
@@ -17511,29 +18235,11 @@
    "vow": [
     0
    ],
+   "prons": [
+    "W AA1 N T",
+    "W AO1 N T"
+   ],
    "heartBefore": "L2.05"
-  },
-  "wapt": {
-   "w": "wapt",
-   "g": [
-    "wa",
-    "p",
-    "t"
-   ],
-   "p": [
-    "w-aa",
-    "p",
-    "t"
-   ],
-   "ipa": "wˈɑpt",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.02.1"
-   ],
-   "arpa": "W AA1 P T",
-   "vow": [
-    0
-   ]
   },
   "was": {
    "w": "was",
@@ -17576,6 +18282,10 @@
    "arpa": "W AA1 SH",
    "vow": [
     0
+   ],
+   "prons": [
+    "W AA1 SH",
+    "W AO1 SH"
    ]
   },
   "wasp": {
@@ -17618,6 +18328,10 @@
    "arpa": "W AA1 CH",
    "vow": [
     0
+   ],
+   "prons": [
+    "W AA1 CH",
+    "W AO1 CH"
    ]
   },
   "water": {
@@ -17726,29 +18440,9 @@
     1
    ],
    "lessons": [
-    "L4.10.1"
+    "L3.15.3"
    ],
    "arpa": "W IY1"
-  },
-  "wear": {
-   "w": "wear",
-   "g": [
-    "w",
-    "ear"
-   ],
-   "p": [
-    "w",
-    "eh-r"
-   ],
-   "ipa": "wˈɛɹ",
-   "kind": "real",
-   "lessons": [
-    "L4.04.1"
-   ],
-   "arpa": "W EH1 R",
-   "vow": [
-    1
-   ]
   },
   "week": {
    "w": "week",
@@ -17812,6 +18506,33 @@
    "arpa": "W EY1 T",
    "vow": [
     1
+   ]
+  },
+  "wemit": {
+   "w": "wemit",
+   "g": [
+    "w",
+    "e",
+    "m",
+    "i",
+    "t"
+   ],
+   "p": [
+    "w",
+    "e",
+    "m",
+    "ax",
+    "t"
+   ],
+   "ipa": "wˈɛmət",
+   "kind": "pseudo",
+   "lessons": [
+    "L4.12.1"
+   ],
+   "arpa": "W EH1 M AH0 T",
+   "vow": [
+    1,
+    3
    ]
   },
   "went": {
@@ -17907,6 +18628,12 @@
    "arpa": "W EH1 N",
    "vow": [
     1
+   ],
+   "prons": [
+    "W EH1 N",
+    "HH W EH1 N",
+    "W IH1 N",
+    "HH W IH1 N"
    ]
   },
   "where": {
@@ -17951,6 +18678,10 @@
    "vow": [
     1,
     2
+   ],
+   "prons": [
+    "W IH1 S AH0 L",
+    "HH W IH1 S AH0 L"
    ]
   },
   "who": {
@@ -17965,13 +18696,16 @@
    ],
    "ipa": "hˈu",
    "kind": "heart",
-   "heartIdx": [
-    0
-   ],
    "lessons": [
     "L3.15.2"
    ],
-   "manual": true,
+   "vow": [
+    1
+   ],
+   "heartIdx": [
+    0,
+    1
+   ],
    "arpa": "HH UW1"
   },
   "whole": {
@@ -18052,6 +18786,10 @@
    "arpa": "W IH1 L",
    "vow": [
     1
+   ],
+   "prons": [
+    "W IH1 L",
+    "W AH0 L"
    ]
   },
   "wind": {
@@ -18064,18 +18802,22 @@
    ],
    "p": [
     "w",
-    "ay",
+    "i",
     "n",
     "d"
    ],
-   "ipa": "wˈaɪnd",
+   "ipa": "wˈɪnd",
    "kind": "real",
    "lessons": [
     "L3.15.2"
    ],
-   "arpa": "W AY1 N D",
+   "arpa": "W IH1 N D",
    "vow": [
     1
+   ],
+   "prons": [
+    "W AY1 N D",
+    "W IH1 N D"
    ]
   },
   "wings": {
@@ -18142,6 +18884,12 @@
    "arpa": "W IH1 DH",
    "vow": [
     1
+   ],
+   "prons": [
+    "W IH1 DH",
+    "W IH1 TH",
+    "W IH0 TH",
+    "W IH0 DH"
    ]
   },
   "won": {
@@ -18164,6 +18912,10 @@
    "arpa": "W AH1 N",
    "vow": [
     1
+   ],
+   "prons": [
+    "W AH1 N",
+    "W AA1 N"
    ]
   },
   "wonder": {
@@ -18228,7 +18980,7 @@
    "ipa": "wˈʊd",
    "kind": "real",
    "lessons": [
-    "L4.10.2"
+    "L4.10.3"
    ],
    "arpa": "W UH1 D",
    "vow": [
@@ -18314,7 +19066,7 @@
    "ipa": "jˈɪɹ",
    "kind": "real",
    "lessons": [
-    "L4.04.1"
+    "L4.13.1"
    ],
    "arpa": "Y IH1 R",
    "vow": [
@@ -18377,7 +19129,7 @@
    "ipa": "jˈɔɹ",
    "kind": "heart",
    "lessons": [
-    "L4.10.2"
+    "L4.10.1"
    ],
    "vow": [
     1
@@ -18487,46 +19239,6 @@
     1,
     3
    ]
-  },
-  "zor": {
-   "w": "zor",
-   "g": [
-    "z",
-    "or"
-   ],
-   "p": [
-    "z",
-    "ao-r"
-   ],
-   "ipa": "zˈɔɹ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.04.2"
-   ],
-   "arpa": "Z AO1 R",
-   "vow": [
-    1
-   ]
-  },
-  "zure": {
-   "w": "zure",
-   "g": [
-    "z",
-    "ure"
-   ],
-   "p": [
-    "z",
-    "uh-r"
-   ],
-   "ipa": "zˈʊɹ",
-   "kind": "pseudo",
-   "lessons": [
-    "L4.04.2"
-   ],
-   "arpa": "Z UH1 R",
-   "vow": [
-    1
-   ]
   }
  },
  "g2p": {
@@ -18535,14 +19247,13 @@
   "o_e": "u",
   "wa": "w-aa",
   "qua": "k-w-aa",
-  "ear": "ih-r",
-  "eer": "ih-r",
   "ere": "ih-r",
   "ier": "ih-r",
+  "ear": "er",
   "ure": "uh-r",
   "our": "uh-r",
   "oor": "uh-r",
-  "ey": "ey",
+  "ey": "iy",
   "eigh": "ey",
   "ei": "ey",
   "stle": "s-ah-l",
@@ -18550,9 +19261,9 @@
   "ften": "f-ah-n",
   "ou": "aw",
   "ould": "uh-d",
-  "ough": "ow",
-  "augh": "ae-f",
-  "sure": "zh-er",
+  "ough": "ao",
+  "augh": "ao",
+  "s": "zh",
   "sion": "zh-ah-n",
   "ge": "zh",
   "ə": "ax",
@@ -18574,18 +19285,18 @@
   },
   {
    "lesson": "L3.15.2",
-   "g": "o",
-   "phones": "UW",
-   "pid": "uw"
-  },
-  {
-   "lesson": "L3.15.2",
    "g": "o_e",
    "phones": "AH",
    "pid": "ah"
   },
   {
-   "lesson": "L3.15.2",
+   "lesson": "L3.15.3",
+   "g": "o",
+   "phones": "UW",
+   "pid": "uw"
+  },
+  {
+   "lesson": "L3.15.3",
    "g": "o_e",
    "phones": "UW",
    "pid": "uw"
@@ -18677,14 +19388,14 @@
   {
    "lesson": "L4.08.1",
    "g": "ey",
-   "phones": "EY",
-   "pid": "ey"
+   "phones": "IY",
+   "pid": "iy"
   },
   {
    "lesson": "L4.08.1",
    "g": "ey",
-   "phones": "IY",
-   "pid": "iy"
+   "phones": "EY",
+   "pid": "ey"
   },
   {
    "lesson": "L4.08.1",
@@ -18735,70 +19446,64 @@
    "pid": "ah"
   },
   {
-   "lesson": "L4.10.2",
+   "lesson": "L4.10.3",
    "g": "ould",
    "phones": "UH D",
    "pid": "uh-d"
   },
   {
-   "lesson": "L4.10.2",
+   "lesson": "L4.10.3",
    "g": "ou",
    "phones": "OW",
    "pid": "ow"
   },
   {
-   "lesson": "L4.10.3",
-   "g": "ough",
-   "phones": "OW",
-   "pid": "ow"
-  },
-  {
-   "lesson": "L4.10.3",
-   "g": "ough",
-   "phones": "UW",
-   "pid": "uw"
-  },
-  {
-   "lesson": "L4.10.3",
-   "g": "ough",
-   "phones": "AH F",
-   "pid": "ah-f"
-  },
-  {
-   "lesson": "L4.10.3",
-   "g": "ough",
-   "phones": "AO F",
-   "pid": "ao-f"
-  },
-  {
-   "lesson": "L4.10.3",
+   "lesson": "L4.10.4",
    "g": "ough",
    "phones": "AO",
    "pid": "ao"
   },
   {
-   "lesson": "L4.10.3",
+   "lesson": "L4.10.4",
    "g": "ough",
-   "phones": "AW",
-   "pid": "aw"
+   "phones": "OW",
+   "pid": "ow"
   },
   {
-   "lesson": "L4.10.3",
+   "lesson": "L4.10.5",
+   "g": "ough",
+   "phones": "AH F",
+   "pid": "ah-f"
+  },
+  {
+   "lesson": "L4.10.5",
+   "g": "ough",
+   "phones": "AO F",
+   "pid": "ao-f"
+  },
+  {
+   "lesson": "L4.10.6",
    "g": "augh",
    "phones": "AE F",
    "pid": "ae-f"
   },
   {
-   "lesson": "L4.10.3",
+   "lesson": "L4.10.6",
    "g": "augh",
    "phones": "AO",
    "pid": "ao"
   },
   {
    "lesson": "L4.11.1",
-   "g": "sure",
-   "phones": "ZH ER",
-   "pid": "zh-er"
+   "g": "s",
+   "phones": "ZH",
+   "pid": "zh"
+  },
+  {
+   "lesson": "L4.11.1",
+   "g": "ure",
+   "phones": "ER",
+   "pid": "er"
   },
   {
    "lesson": "L4.11.1",
@@ -18970,25 +19675,49 @@
    "kind": "real",
    "lesson": "L3.15.2"
   },
-  "do": {
+  "hot": {
    "kind": "real",
    "lesson": "L3.15.2"
+  },
+  "top": {
+   "kind": "real",
+   "lesson": "L3.15.2"
+  },
+  "do": {
+   "kind": "real",
+   "lesson": "L3.15.3"
   },
   "to": {
    "kind": "real",
-   "lesson": "L3.15.2"
+   "lesson": "L3.15.3"
   },
   "move": {
    "kind": "real",
-   "lesson": "L3.15.2"
+   "lesson": "L3.15.3"
   },
   "lose": {
    "kind": "real",
-   "lesson": "L3.15.2"
+   "lesson": "L3.15.3"
   },
   "prove": {
    "kind": "real",
-   "lesson": "L3.15.2"
+   "lesson": "L3.15.3"
+  },
+  "movie": {
+   "kind": "real",
+   "lesson": "L3.15.3"
+  },
+  "moving": {
+   "kind": "real",
+   "lesson": "L3.15.3"
+  },
+  "losing": {
+   "kind": "real",
+   "lesson": "L3.15.3"
+  },
+  "proving": {
+   "kind": "real",
+   "lesson": "L3.15.3"
   },
   "want": {
    "kind": "real",
@@ -19062,61 +19791,9 @@
    "kind": "pseudo",
    "lesson": "L4.02.1"
   },
-  "wapt": {
+  "wanch": {
    "kind": "pseudo",
    "lesson": "L4.02.1"
-  },
-  "swad": {
-   "kind": "pseudo",
-   "lesson": "L4.02.1"
-  },
-  "near": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "hear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "year": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "dear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "fear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "clear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "gear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "beard": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "deer": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "cheer": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "steer": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "peer": {
-   "kind": "real",
-   "lesson": "L4.04.1"
   },
   "here": {
    "kind": "real",
@@ -19138,19 +19815,19 @@
    "kind": "real",
    "lesson": "L4.04.1"
   },
+  "gear": {
+   "kind": "real",
+   "lesson": "L4.04.1"
+  },
+  "beard": {
+   "kind": "real",
+   "lesson": "L4.04.1"
+  },
+  "peer": {
+   "kind": "real",
+   "lesson": "L4.04.1"
+  },
   "nearly": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "bear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "wear": {
-   "kind": "real",
-   "lesson": "L4.04.1"
-  },
-  "pear": {
    "kind": "real",
    "lesson": "L4.04.1"
   },
@@ -19170,12 +19847,12 @@
    "kind": "real",
    "lesson": "L4.04.1"
   },
-  "plear": {
-   "kind": "pseudo",
+  "near": {
+   "kind": "real",
    "lesson": "L4.04.1"
   },
-  "spleer": {
-   "kind": "pseudo",
+  "cheer": {
+   "kind": "real",
    "lesson": "L4.04.1"
   },
   "treer": {
@@ -19190,15 +19867,19 @@
    "kind": "pseudo",
    "lesson": "L4.04.1"
   },
+  "spleer": {
+   "kind": "pseudo",
+   "lesson": "L4.04.1"
+  },
+  "lure": {
+   "kind": "real",
+   "lesson": "L4.04.2"
+  },
   "pure": {
    "kind": "real",
    "lesson": "L4.04.2"
   },
   "cure": {
-   "kind": "real",
-   "lesson": "L4.04.2"
-  },
-  "lure": {
    "kind": "real",
    "lesson": "L4.04.2"
   },
@@ -19211,6 +19892,10 @@
    "lesson": "L4.04.2"
   },
   "lured": {
+   "kind": "real",
+   "lesson": "L4.04.2"
+  },
+  "endure": {
    "kind": "real",
    "lesson": "L4.04.2"
   },
@@ -19234,19 +19919,7 @@
    "kind": "real",
    "lesson": "L4.04.2"
   },
-  "endure": {
-   "kind": "real",
-   "lesson": "L4.04.2"
-  },
-  "gure": {
-   "kind": "pseudo",
-   "lesson": "L4.04.2"
-  },
   "vure": {
-   "kind": "pseudo",
-   "lesson": "L4.04.2"
-  },
-  "zure": {
    "kind": "pseudo",
    "lesson": "L4.04.2"
   },
@@ -19254,53 +19927,13 @@
    "kind": "pseudo",
    "lesson": "L4.04.2"
   },
-  "they": {
-   "kind": "real",
-   "lesson": "L4.08.1"
+  "slure": {
+   "kind": "pseudo",
+   "lesson": "L4.04.2"
   },
-  "grey": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "obey": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "prey": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "hey": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "eight": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "weigh": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "weight": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "sleigh": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "vein": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "veil": {
-   "kind": "real",
-   "lesson": "L4.08.1"
-  },
-  "reign": {
-   "kind": "real",
-   "lesson": "L4.08.1"
+  "trure": {
+   "kind": "pseudo",
+   "lesson": "L4.04.2"
   },
   "key": {
    "kind": "real",
@@ -19342,7 +19975,39 @@
    "kind": "real",
    "lesson": "L4.08.1"
   },
-  "ceiling": {
+  "they": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "grey": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "obey": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "prey": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "hey": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "eight": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "weigh": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "weight": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "sleigh": {
    "kind": "real",
    "lesson": "L4.08.1"
   },
@@ -19350,12 +20015,20 @@
    "kind": "real",
    "lesson": "L4.08.1"
   },
-  "twey": {
-   "kind": "pseudo",
+  "vein": {
+   "kind": "real",
    "lesson": "L4.08.1"
   },
-  "gleigh": {
-   "kind": "pseudo",
+  "veil": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "reign": {
+   "kind": "real",
+   "lesson": "L4.08.1"
+  },
+  "ceiling": {
+   "kind": "real",
    "lesson": "L4.08.1"
   },
   "tonkey": {
@@ -19363,6 +20036,10 @@
    "lesson": "L4.08.1"
   },
   "lunkey": {
+   "kind": "pseudo",
+   "lesson": "L4.08.1"
+  },
+  "gleigh": {
    "kind": "pseudo",
    "lesson": "L4.08.1"
   },
@@ -19422,7 +20099,7 @@
    "kind": "pseudo",
    "lesson": "L4.10.1"
   },
-  "pistle": {
+  "jastle": {
    "kind": "pseudo",
    "lesson": "L4.10.1"
   },
@@ -19490,26 +20167,6 @@
    "kind": "real",
    "lesson": "L4.10.2"
   },
-  "shoulder": {
-   "kind": "real",
-   "lesson": "L4.10.2"
-  },
-  "boulder": {
-   "kind": "real",
-   "lesson": "L4.10.2"
-  },
-  "could": {
-   "kind": "real",
-   "lesson": "L4.10.2"
-  },
-  "would": {
-   "kind": "real",
-   "lesson": "L4.10.2"
-  },
-  "should": {
-   "kind": "real",
-   "lesson": "L4.10.2"
-  },
   "mouth": {
    "kind": "real",
    "lesson": "L4.10.2"
@@ -19518,105 +20175,101 @@
    "kind": "real",
    "lesson": "L4.10.2"
   },
-  "bloud": {
-   "kind": "pseudo",
-   "lesson": "L4.10.2"
-  },
-  "vound": {
-   "kind": "pseudo",
-   "lesson": "L4.10.2"
-  },
-  "gloun": {
-   "kind": "pseudo",
-   "lesson": "L4.10.2"
-  },
-  "plount": {
-   "kind": "pseudo",
-   "lesson": "L4.10.2"
-  },
-  "frouch": {
-   "kind": "pseudo",
-   "lesson": "L4.10.2"
-  },
-  "though": {
+  "could": {
    "kind": "real",
    "lesson": "L4.10.3"
   },
-  "dough": {
+  "would": {
    "kind": "real",
    "lesson": "L4.10.3"
   },
-  "although": {
+  "should": {
    "kind": "real",
    "lesson": "L4.10.3"
   },
-  "through": {
+  "shoulder": {
    "kind": "real",
    "lesson": "L4.10.3"
   },
-  "tough": {
-   "kind": "real",
-   "lesson": "L4.10.3"
-  },
-  "rough": {
-   "kind": "real",
-   "lesson": "L4.10.3"
-  },
-  "cough": {
+  "boulder": {
    "kind": "real",
    "lesson": "L4.10.3"
   },
   "bought": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.5"
   },
   "thought": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
   },
   "brought": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
   },
   "fought": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
   },
   "ought": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
   },
-  "bough": {
+  "though": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
   },
-  "drought": {
+  "dough": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.4"
+  },
+  "although": {
+   "kind": "real",
+   "lesson": "L4.10.4"
+  },
+  "tough": {
+   "kind": "real",
+   "lesson": "L4.10.5"
+  },
+  "rough": {
+   "kind": "real",
+   "lesson": "L4.10.5"
+  },
+  "cough": {
+   "kind": "real",
+   "lesson": "L4.10.5"
   },
   "trough": {
    "kind": "real",
-   "lesson": "L4.10.3"
-  },
-  "laugh": {
-   "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.5"
   },
   "caught": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.6"
   },
   "taught": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.6"
   },
   "daughter": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.6"
   },
   "naughty": {
    "kind": "real",
-   "lesson": "L4.10.3"
+   "lesson": "L4.10.6"
+  },
+  "laugh": {
+   "kind": "real",
+   "lesson": "L4.10.6"
+  },
+  "laughed": {
+   "kind": "real",
+   "lesson": "L4.10.6"
+  },
+  "laughing": {
+   "kind": "real",
+   "lesson": "L4.10.6"
   },
   "measure": {
    "kind": "real",
@@ -19630,6 +20283,10 @@
    "kind": "real",
    "lesson": "L4.11.1"
   },
+  "leisure": {
+   "kind": "real",
+   "lesson": "L4.11.1"
+  },
   "vision": {
    "kind": "real",
    "lesson": "L4.11.1"
@@ -19638,15 +20295,7 @@
    "kind": "real",
    "lesson": "L4.11.1"
   },
-  "leisure": {
-   "kind": "real",
-   "lesson": "L4.11.1"
-  },
   "fusion": {
-   "kind": "real",
-   "lesson": "L4.11.1"
-  },
-  "version": {
    "kind": "real",
    "lesson": "L4.11.1"
   },
@@ -19654,23 +20303,19 @@
    "kind": "real",
    "lesson": "L4.11.1"
   },
-  "lision": {
+  "fasure": {
    "kind": "pseudo",
    "lesson": "L4.11.1"
   },
-  "bosion": {
-   "kind": "pseudo",
-   "lesson": "L4.11.1"
-  },
-  "tusion": {
-   "kind": "pseudo",
-   "lesson": "L4.11.1"
-  },
-  "kesion": {
+  "dasure": {
    "kind": "pseudo",
    "lesson": "L4.11.1"
   },
   "nision": {
+   "kind": "pseudo",
+   "lesson": "L4.11.1"
+  },
+  "pision": {
    "kind": "pseudo",
    "lesson": "L4.11.1"
   },
@@ -19766,7 +20411,7 @@
    "kind": "pseudo",
    "lesson": "L4.12.1"
   },
-  "pidon": {
+  "hivet": {
    "kind": "pseudo",
    "lesson": "L4.12.1"
   },
@@ -19774,11 +20419,7 @@
    "kind": "pseudo",
    "lesson": "L4.12.1"
   },
-  "kelab": {
-   "kind": "pseudo",
-   "lesson": "L4.12.1"
-  },
-  "sabon": {
+  "wemit": {
    "kind": "pseudo",
    "lesson": "L4.12.1"
   },
@@ -19858,10 +20499,6 @@
    "kind": "real",
    "lesson": "L4.13.1"
   },
-  "forest": {
-   "kind": "real",
-   "lesson": "L4.13.1"
-  },
   "taller": {
    "kind": "real",
    "lesson": "L4.13.1"
@@ -19886,7 +20523,7 @@
    "kind": "pseudo",
    "lesson": "L4.13.1"
   },
-  "frendest": {
+  "crenkest": {
    "kind": "pseudo",
    "lesson": "L4.13.1"
   },
@@ -19974,18 +20611,6 @@
    "kind": "real",
    "lesson": "L4.13.2"
   },
-  "fish": {
-   "kind": "real",
-   "lesson": "L4.13.2"
-  },
-  "wish": {
-   "kind": "real",
-   "lesson": "L4.13.2"
-  },
-  "dish": {
-   "kind": "real",
-   "lesson": "L4.13.2"
-  },
   "zibbish": {
    "kind": "pseudo",
    "lesson": "L4.13.2"
@@ -20001,10 +20626,6 @@
   "stampish": {
    "kind": "pseudo",
    "lesson": "L4.13.2"
-  },
-  "frobbish": {
-   "kind": "pseudo",
-   "lesson": "L4.13.2"
   }
  },
  "ui": {},
@@ -20012,6 +20633,7 @@
  "audioKeys": [
   "intro:L3.15.1",
   "intro:L3.15.2",
+  "intro:L3.15.3",
   "intro:L4.02.1",
   "intro:L4.04.1",
   "intro:L4.04.2",
@@ -20019,140 +20641,113 @@
   "intro:L4.10.1",
   "intro:L4.10.2",
   "intro:L4.10.3",
+  "intro:L4.10.4",
+  "intro:L4.10.5",
+  "intro:L4.10.6",
   "intro:L4.11.1",
   "intro:L4.12.1",
   "intro:L4.13.1",
   "intro:L4.13.2",
-  "ipa:blˈaʊd",
-  "ipa:blˈaʊn",
-  "ipa:blˈæd",
   "ipa:blˈæmpʌst",
-  "ipa:blˈænt",
   "ipa:blˈæŋkɪʃ",
-  "ipa:blˈɑn",
   "ipa:blˈɪŋkʌst",
   "ipa:blˈɪɹ",
   "ipa:blˈʌmpʌst",
   "ipa:blˈʌŋkɪʃ",
   "ipa:blˈʌŋkʌst",
-  "ipa:bɹˈaʊʧ",
-  "ipa:bɹˈæbɪʃ",
-  "ipa:bɹˈændʌst",
   "ipa:bɹˈæŋkɪʃ",
-  "ipa:bɹˈɑbɪʃ",
-  "ipa:bɹˈɛndʌst",
+  "ipa:bɹˈæŋkʌst",
   "ipa:bɹˈɛŋkɪʃ",
-  "ipa:bɹˈɛʧ",
-  "ipa:bˈaʊ",
+  "ipa:bɹˈɛŋkʌst",
+  "ipa:bɹˈʊɹ",
   "ipa:bˈeɪst",
-  "ipa:bˈind",
   "ipa:bˈisʌn",
+  "ipa:bˈæʒɝ",
   "ipa:bˈæʒʌn",
   "ipa:bˈɑs",
-  "ipa:bˈɑŋkeɪ",
-  "ipa:bˈɑʒʌn",
+  "ipa:bˈɑŋki",
   "ipa:bˈɔt",
   "ipa:bˈɛbɪʃ",
   "ipa:bˈɛst",
   "ipa:bˈɛsʌl",
-  "ipa:bˈɛŋkeɪ",
-  "ipa:bˈɛʒʌn",
+  "ipa:bˈɛŋki",
   "ipa:bˈɪbɪʃ",
+  "ipa:bˈɪʒɝ",
   "ipa:bˈɪʒʌn",
   "ipa:bˈʌs",
   "ipa:bˈʌsʌl",
-  "ipa:bˈʌŋkeɪ",
-  "ipa:bˈʌʒʌn",
+  "ipa:bˈʌŋki",
   "ipa:dɹˈæŋkɪʃ",
   "ipa:dɹˈɛŋkɪʃ",
   "ipa:dɹˈɪɹ",
   "ipa:dˈæsʌl",
   "ipa:dˈæsʌn",
-  "ipa:dˈæʒʌn",
-  "ipa:dˈɑʒʌn",
+  "ipa:dˈæʒɝ",
   "ipa:dˈɛsʌn",
-  "ipa:dˈɪsʌl",
+  "ipa:dˈɪʒɝ",
   "ipa:dˈʌl",
-  "ipa:flˈaʊd",
-  "ipa:flˈaʊnt",
   "ipa:flˈæŋkʌst",
-  "ipa:flˈɪd",
   "ipa:flˈʌŋkʌst",
-  "ipa:fɹˈaʊʧ",
-  "ipa:fɹˈæbɪʃ",
-  "ipa:fɹˈændʌst",
-  "ipa:fɹˈæʧ",
-  "ipa:fɹˈɑbɪʃ",
-  "ipa:fɹˈɛndʌst",
   "ipa:fˈilɪŋ",
+  "ipa:fˈæʒɝ",
   "ipa:fˈɔt",
   "ipa:fˈɛsʌn",
   "ipa:fˈɪsʌn",
+  "ipa:fˈɪʒɝ",
   "ipa:fˈʌs",
   "ipa:hˈeɪ",
   "ipa:jˈuθ",
   "ipa:jˈʌŋ",
+  "ipa:kɹˈæŋkʌst",
+  "ipa:kɹˈɛŋkʌst",
   "ipa:kˈæsʌl",
-  "ipa:kˈæʒʌn",
   "ipa:kˈɔt",
-  "ipa:kˈɛʒʌn",
   "ipa:lˈaɪz",
   "ipa:lˈup",
   "ipa:lˈuz",
-  "ipa:lˈæŋkeɪ",
-  "ipa:lˈæʒʌn",
-  "ipa:lˈɪʒʌn",
+  "ipa:lˈɛŋki",
   "ipa:lˈʊɹ",
-  "ipa:lˈʌŋkeɪ",
+  "ipa:lˈʌŋki",
   "ipa:mˈɪɹ",
   "ipa:mˈʌni",
   "ipa:nˈɛsʌl",
   "ipa:nˈɛʒʌn",
   "ipa:nˈɪʒʌn",
   "ipa:nˈʌn",
-  "ipa:plˈaʊnt",
-  "ipa:plˈɑɹ",
-  "ipa:plˈɪnt",
-  "ipa:plˈɪɹ",
-  "ipa:pˈæsʌl",
   "ipa:pˈɑnd",
-  "ipa:pˈɪsʌl",
+  "ipa:pˈɛʒʌn",
+  "ipa:pˈɪʒʌn",
   "ipa:pˈʊɹ",
+  "ipa:slˈɑɹ",
+  "ipa:slˈʊɹ",
   "ipa:sˈilɪŋ",
   "ipa:sˈup",
   "ipa:sˈɛlɪŋ",
   "ipa:tɹˈɑɹ",
   "ipa:tɹˈɪɹ",
+  "ipa:tɹˈʊɹ",
   "ipa:tˈiɹ",
   "ipa:tˈiʧ",
   "ipa:tˈuθ",
-  "ipa:tˈæŋkeɪ",
-  "ipa:tˈæʒʌn",
-  "ipa:tˈɑŋkeɪ",
+  "ipa:tˈæŋki",
+  "ipa:tˈɑŋki",
   "ipa:tˈɔt",
   "ipa:tˈʊɹ",
-  "ipa:tˈʌʒʌn",
   "ipa:tˈʌʧ",
-  "ipa:vˈaʊnd",
   "ipa:vˈeɪl",
   "ipa:vˈeɪn",
   "ipa:vˈɛɹ",
-  "ipa:vˈɪnd",
   "ipa:vˈʊɹ",
   "ipa:wˈɑd",
   "ipa:wˈɔks",
   "ipa:zˈæbɪʃ",
-  "ipa:zˈɔɹ",
   "ipa:zˈɪbɪʃ",
-  "ipa:zˈʊɹ",
-  "ipa:ɡlˈaʊn",
   "ipa:ɡlˈæmpʌst",
   "ipa:ɡlˈæŋkɪʃ",
   "ipa:ɡlˈɑɹ",
   "ipa:ɡlˈɪɹ",
   "ipa:ɡlˈʌmpʌst",
   "ipa:ɡlˈʌŋkɪʃ",
-  "ipa:ɡˈaʊnd",
   "ipa:ɡˈæsʌl",
   "ipa:ɡˈɪsʌl",
   "ipa:ɡˈɪsʌn",
@@ -20160,8 +20755,10 @@
   "ipa:ɡˈʌl",
   "ipa:ɹˈɛsʌl",
   "ipa:ɹˈʌsʌl",
+  "ipa:ʤˈæsʌl",
   "ipa:ʤˈæsʌn",
   "ipa:ʤˈɔɹ",
+  "ipa:ʤˈɛsʌl",
   "ipa:ʤˈɝni",
   "ph:aa",
   "ph:ae-f",
@@ -20184,7 +20781,6 @@
   "ph:w-aa",
   "ph:w-ao",
   "ph:y-uh-r",
-  "ph:zh-er",
   "ph:zh:anchor",
   "ph:zh:pure",
   "ph:zh:stretch",
@@ -20224,6 +20820,20 @@
   "read:L3.15.2:B:6",
   "read:L3.15.2:B:7",
   "read:L3.15.2:B:8",
+  "read:L3.15.3:A:0",
+  "read:L3.15.3:A:1",
+  "read:L3.15.3:A:2",
+  "read:L3.15.3:A:3",
+  "read:L3.15.3:A:4",
+  "read:L3.15.3:A:5",
+  "read:L3.15.3:A:6",
+  "read:L3.15.3:B:0",
+  "read:L3.15.3:B:1",
+  "read:L3.15.3:B:2",
+  "read:L3.15.3:B:3",
+  "read:L3.15.3:B:4",
+  "read:L3.15.3:B:5",
+  "read:L3.15.3:B:6",
   "read:L4.02.1:A:0",
   "read:L4.02.1:A:1",
   "read:L4.02.1:A:2",
@@ -20250,6 +20860,8 @@
   "read:L4.04.1:A:5",
   "read:L4.04.1:A:6",
   "read:L4.04.1:A:7",
+  "read:L4.04.1:A:8",
+  "read:L4.04.1:A:9",
   "read:L4.04.1:B:0",
   "read:L4.04.1:B:1",
   "read:L4.04.1:B:2",
@@ -20258,6 +20870,8 @@
   "read:L4.04.1:B:5",
   "read:L4.04.1:B:6",
   "read:L4.04.1:B:7",
+  "read:L4.04.1:B:8",
+  "read:L4.04.1:B:9",
   "read:L4.04.2:A:0",
   "read:L4.04.2:A:1",
   "read:L4.04.2:A:2",
@@ -20300,7 +20914,6 @@
   "read:L4.10.1:A:5",
   "read:L4.10.1:A:6",
   "read:L4.10.1:A:7",
-  "read:L4.10.1:A:8",
   "read:L4.10.1:B:0",
   "read:L4.10.1:B:1",
   "read:L4.10.1:B:2",
@@ -20309,7 +20922,6 @@
   "read:L4.10.1:B:5",
   "read:L4.10.1:B:6",
   "read:L4.10.1:B:7",
-  "read:L4.10.1:B:8",
   "read:L4.10.2:A:0",
   "read:L4.10.2:A:1",
   "read:L4.10.2:A:2",
@@ -20319,6 +20931,7 @@
   "read:L4.10.2:A:6",
   "read:L4.10.2:A:7",
   "read:L4.10.2:A:8",
+  "read:L4.10.2:A:9",
   "read:L4.10.2:B:0",
   "read:L4.10.2:B:1",
   "read:L4.10.2:B:2",
@@ -20328,20 +20941,55 @@
   "read:L4.10.2:B:6",
   "read:L4.10.2:B:7",
   "read:L4.10.2:B:8",
+  "read:L4.10.2:B:9",
   "read:L4.10.3:A:0",
   "read:L4.10.3:A:1",
   "read:L4.10.3:A:2",
   "read:L4.10.3:A:3",
   "read:L4.10.3:A:4",
   "read:L4.10.3:A:5",
-  "read:L4.10.3:A:6",
   "read:L4.10.3:B:0",
   "read:L4.10.3:B:1",
   "read:L4.10.3:B:2",
   "read:L4.10.3:B:3",
   "read:L4.10.3:B:4",
   "read:L4.10.3:B:5",
-  "read:L4.10.3:B:6",
+  "read:L4.10.4:A:0",
+  "read:L4.10.4:A:1",
+  "read:L4.10.4:A:2",
+  "read:L4.10.4:A:3",
+  "read:L4.10.4:A:4",
+  "read:L4.10.4:A:5",
+  "read:L4.10.4:B:0",
+  "read:L4.10.4:B:1",
+  "read:L4.10.4:B:2",
+  "read:L4.10.4:B:3",
+  "read:L4.10.4:B:4",
+  "read:L4.10.4:B:5",
+  "read:L4.10.5:A:0",
+  "read:L4.10.5:A:1",
+  "read:L4.10.5:A:2",
+  "read:L4.10.5:A:3",
+  "read:L4.10.5:A:4",
+  "read:L4.10.5:A:5",
+  "read:L4.10.5:A:6",
+  "read:L4.10.5:B:0",
+  "read:L4.10.5:B:1",
+  "read:L4.10.5:B:2",
+  "read:L4.10.5:B:3",
+  "read:L4.10.5:B:4",
+  "read:L4.10.5:B:5",
+  "read:L4.10.5:B:6",
+  "read:L4.10.6:A:0",
+  "read:L4.10.6:A:1",
+  "read:L4.10.6:A:2",
+  "read:L4.10.6:A:3",
+  "read:L4.10.6:A:4",
+  "read:L4.10.6:B:0",
+  "read:L4.10.6:B:1",
+  "read:L4.10.6:B:2",
+  "read:L4.10.6:B:3",
+  "read:L4.10.6:B:4",
   "read:L4.11.1:A:0",
   "read:L4.11.1:A:1",
   "read:L4.11.1:A:2",
@@ -20414,6 +21062,7 @@
   "read:L4.13.2:B:9",
   "rule:L3.15.1",
   "rule:L3.15.2",
+  "rule:L3.15.3",
   "rule:L4.02.1",
   "rule:L4.04.1",
   "rule:L4.04.2",
@@ -20421,6 +21070,9 @@
   "rule:L4.10.1",
   "rule:L4.10.2",
   "rule:L4.10.3",
+  "rule:L4.10.4",
+  "rule:L4.10.5",
+  "rule:L4.10.6",
   "rule:L4.11.1",
   "rule:L4.12.1",
   "rule:L4.13.1",
@@ -20433,6 +21085,10 @@
   "sen:L3.15.2:1",
   "sen:L3.15.2:2",
   "sen:L3.15.2:3",
+  "sen:L3.15.3:0",
+  "sen:L3.15.3:1",
+  "sen:L3.15.3:2",
+  "sen:L3.15.3:3",
   "sen:L4.02.1:0",
   "sen:L4.02.1:1",
   "sen:L4.02.1:2",
@@ -20461,6 +21117,18 @@
   "sen:L4.10.3:1",
   "sen:L4.10.3:2",
   "sen:L4.10.3:3",
+  "sen:L4.10.4:0",
+  "sen:L4.10.4:1",
+  "sen:L4.10.4:2",
+  "sen:L4.10.4:3",
+  "sen:L4.10.5:0",
+  "sen:L4.10.5:1",
+  "sen:L4.10.5:2",
+  "sen:L4.10.5:3",
+  "sen:L4.10.6:0",
+  "sen:L4.10.6:1",
+  "sen:L4.10.6:2",
+  "sen:L4.10.6:3",
   "sen:L4.11.1:0",
   "sen:L4.11.1:1",
   "sen:L4.11.1:2",
@@ -20488,12 +21156,9 @@
   "w:better",
   "w:biggest",
   "w:bleer",
-  "w:bloud",
   "w:bluish",
   "w:blunkest",
   "w:bookish",
-  "w:bosion",
-  "w:both",
   "w:bough",
   "w:bought",
   "w:boulder",
@@ -20517,16 +21182,18 @@
   "w:country",
   "w:couple",
   "w:cover",
+  "w:crenkest",
   "w:cure",
   "w:cured",
   "w:dasten",
+  "w:dasure",
   "w:daughter",
   "w:detour",
   "w:donkey",
   "w:double",
   "w:dough",
-  "w:drank",
   "w:drenkish",
+  "w:drop",
   "w:drought",
   "w:dull",
   "w:earn",
@@ -20536,17 +21203,14 @@
   "w:farmer",
   "w:fasten",
   "w:fastest",
+  "w:fasure",
   "w:fatter",
   "w:fattest",
   "w:field",
   "w:fierce",
   "w:fisten",
   "w:foolish",
-  "w:forest",
   "w:fought",
-  "w:frendest",
-  "w:frobbish",
-  "w:frouch",
   "w:fully",
   "w:furnish",
   "w:fusion",
@@ -20557,7 +21221,6 @@
   "w:gleer",
   "w:gleigh",
   "w:glisten",
-  "w:gloun",
   "w:glove",
   "w:glumpest",
   "w:glunkish",
@@ -20565,31 +21228,31 @@
   "w:grey",
   "w:group",
   "w:gull",
-  "w:gure",
+  "w:held",
   "w:hens",
   "w:hey",
+  "w:hivet",
   "w:hockey",
   "w:honey",
   "w:hustle",
   "w:i",
+  "w:jastle",
   "w:jockey",
-  "w:kelab",
-  "w:kesion",
   "w:keys",
   "w:kidney",
   "w:kindest",
-  "w:lamp",
   "w:latest",
   "w:learn",
   "w:led",
   "w:leisure",
   "w:lemon",
   "w:lesson",
+  "w:lift",
   "w:lifted",
-  "w:lision",
   "w:listen",
   "w:lived",
   "w:loaf",
+  "w:losing",
   "w:love",
   "w:loves",
   "w:lunkey",
@@ -20603,6 +21266,8 @@
   "w:monkey",
   "w:month",
   "w:moor",
+  "w:movie",
+  "w:moving",
   "w:naughty",
   "w:nearly",
   "w:nestle",
@@ -20613,21 +21278,19 @@
   "w:oldest",
   "w:ought",
   "w:pals",
-  "w:peep",
   "w:peer",
   "w:perish",
-  "w:pidon",
   "w:pier",
   "w:pinkish",
-  "w:pistle",
-  "w:plear",
+  "w:pision",
   "w:pleasure",
-  "w:plount",
   "w:polish",
   "w:poor",
   "w:pots",
+  "w:pounds",
   "w:prey",
   "w:prove",
+  "w:proving",
   "w:publish",
   "w:pudding",
   "w:pulling",
@@ -20640,7 +21303,6 @@
   "w:reign",
   "w:ribbon",
   "w:rustle",
-  "w:sabon",
   "w:saddest",
   "w:salad",
   "w:salt",
@@ -20651,11 +21313,13 @@
   "w:shook",
   "w:shoulder",
   "w:sleigh",
+  "w:slure",
   "w:smallest",
   "w:snobbish",
   "w:sofa",
   "w:soften",
   "w:son",
+  "w:sorry",
   "w:soup",
   "w:spleer",
   "w:squad",
@@ -20667,7 +21331,6 @@
   "w:stepped",
   "w:stimpest",
   "w:stream",
-  "w:swad",
   "w:swam",
   "w:swan",
   "w:swant",
@@ -20688,29 +21351,25 @@
   "w:tours",
   "w:treasure",
   "w:treer",
-  "w:trees",
   "w:trouble",
   "w:trough",
-  "w:turned",
-  "w:tusion",
-  "w:twey",
+  "w:trure",
   "w:valley",
   "w:vanish",
   "w:veil",
   "w:vein",
-  "w:version",
-  "w:vound",
   "w:vure",
   "w:wad",
   "w:walls",
   "w:wamp",
+  "w:wanch",
   "w:wand",
-  "w:wapt",
   "w:wash",
   "w:wasp",
   "w:waves",
   "w:weigh",
   "w:weight",
+  "w:wemit",
   "w:whistle",
   "w:widest",
   "w:won",
@@ -20720,7 +21379,6 @@
   "w:young",
   "w:youth",
   "w:zemma",
-  "w:zibbish",
-  "w:zure"
+  "w:zibbish"
  ]
 }

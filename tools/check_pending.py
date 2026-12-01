@@ -93,6 +93,28 @@ for w, e in lex.items():
         if not any(k <= lk for k in rows.get((g, pid), [])): fail(f'{w}: {g} -> {pid} was not taught by {e["lessons"][0]}')
     if CMU is not None and e['kind'] == 'real' and e['arpa'].split() not in [list(x) for x in CMU.get(w, [])]: fail(f'{w}: arpa {e["arpa"]} is not a CMUdict pronunciation')
 
+# --- in context: every regular word is re-aligned offline, at the lesson where it is first used, with only the pairs taught by then and the open-syllable rule
+# (a vowel saying its name needs an open syllable or a taught chunk: cold before L3.16, both, wind as the verb all fail), and a word with two readings that both
+# decode there must be named in that lesson's `readings`.
+default_pid = lambda ph: '-'.join(x.lower() for x in ph.split())
+TBL = A.Table([(pr['g'], pr['phones'], pr['lesson'], f"{pr['g']}/{pr['phones']}", pr['pid'] if pr['pid'] != default_pid(pr['phones']) else None) for pr in bundle['pairs']])
+lesson_readings = {l['id']: l.get('readings') or {} for l in bundle['lessons']}
+norm = lambda ph: ' '.join(x.rstrip('012') for x in (ph.split() if isinstance(ph, str) else ph))
+for w, e in lex.items():
+    if e['kind'] == 'heart': continue
+    lid = e['lessons'][0]; by = TBL.at(lid); lk = A.lkey(lid)
+    prons = [x.split() for x in (e.get('prons') or ([' '.join(q) for q in CMU[w]] if CMU is not None and w in CMU else [e['arpa']]))]
+    stored = e['arpa'].split()
+    cands = [(al, pr) for pr in prons for al in [A.align(w, pr, by, True, lk)] if al]
+    mine = [c for c in cands if c[1] == stored]
+    if not mine: fail(f'{w}: not decodable in context at {lid} (only pairs taught by then, vowels saying their name only in open syllables or taught chunks)'); continue
+    ent = A.entry_from(w, mine[0][0], stored, lid)
+    if ent['g'] != e['g'] or ent['p'] != e['p']: fail(f'{w}: stored reading {"|".join(e["g"])} differs from the in-context reading {"|".join(ent["g"])}')
+    d = A.distinct_readings(cands)
+    if len(d) > 1:
+        want = lesson_readings.get(lid, {}).get(w)
+        if not want or norm(want) != norm(stored): fail(f'{w}: two readings both decode at {lid} ({" / ".join(" ".join(c[1]) for c in d)}); the lesson must say which one it means (`readings`)')
+
 # --- coverage
 tok = lambda t: [x.lower() for x in re.findall(r'[A-Za-z]+', t)]
 def ok_at(w, lid):

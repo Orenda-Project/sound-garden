@@ -134,7 +134,7 @@ def compose(word, lid, override=None, prefer=None):
         best[key] = res; return res
     if override:
         pron = override.split()
-        al = A.align(w, pron, by, True)
+        al = A.align(w, pron, by, True, A.lkey(lid))
         if al is None: errors.append(f'{lid}: made-up "{w}" does not spell {override}'); return None
     else:
         r = go(0, False)
@@ -166,9 +166,30 @@ def sentences_of(text):
 def live_first(w): return min(live_heart[w]['lessons'], key=A.lkey)
 
 
+READINGS = {}   # lesson id -> {word: 'ARPA'} for words with two readings that BOTH decode at that lesson (the lesson must say which one it means)
+
+
+def PID(x): return A.PID_OVERRIDE.get(x[2]) or A.pid_of(x[1], x[3])
+
+
 def strict_entry(w, lid):
-    al, pron = A.best_alignment(w, cmu, TABLE.at(lid), True)
-    return A.entry_from(w, al, pron, lid) if al is not None else None
+    """the entry for `w` read in context at lesson `lid`: only pairs taught by then, open-syllable vowels only where allowed. If two CMUdict
+    readings both decode here, the lesson must name the one it means (spec `readings`), else it is an error."""
+    cands = A.all_alignments(w, cmu, TABLE.at(lid), True, A.lkey(lid))
+    if not cands: return None
+    chosen = A.distinct_readings(cands)
+    if len(chosen) > 1:
+        want = READINGS.get(lid, {}).get(w)
+        norm = lambda ph: ' '.join(x.rstrip('012') for x in (ph.split() if isinstance(ph, str) else ph))
+        pick = [c for c in chosen if want and norm(c[1]) == norm(want)]
+        if not pick:
+            errors.append(f'{lid}: "{w}" has two readings that both decode here ({" / ".join(" ".join(c[1]) for c in chosen)}): say which one the lesson means in `readings`')
+            return None
+        chosen = pick
+    al, pron = chosen[0]
+    e = A.entry_from(w, al, pron, lid)
+    if len(cmu.get(w, [])) > 1: e['prons'] = [' '.join(q) for q in cmu[w]]
+    return e
 
 
 def use_word(w, lid, L, hearts_here, listed):
@@ -207,6 +228,7 @@ def build():
     out_lessons = []
     for L in lessons:
         lid = L['id']
+        READINGS[lid] = L.get('readings') or {}
         hearts_here = dict(L.get('heart') or {})
         for hw in L.get('heart_words') or []:
             if hw not in hearts_here: hearts_here[hw] = True
@@ -383,7 +405,9 @@ HEART_NOTES = {
 
 def finish():
     out_lessons, gate_items, opts, unbuildable = [], {}, {}, {}
-    for L in build():
+    built = build()
+    if errors: return [], {}, {}, {}
+    for L in built:
         lid = L['id']
         T_, D_ = L['groups']['T'], L['groups']['D']
         pn = lambda grp: [p if isinstance(p, str) else p[0] for p in grp['pseudo']]
@@ -403,7 +427,7 @@ def finish():
             'source': 'tools/data/pending_spec.py', 'status': 'pending-audio', 'placedAfter': L['after'],
             'intro': {'say': L['intro']['say'], 'mouth': L['intro']['mouth'], 'accentNote': L['intro'].get('note')},
             'read': {'A': {'text': story, 'title': L['story']['title']}, 'B': {'text': story, 'title': L['story']['title']}},
-            'sentences': L['sentences'], 'contentVersion': '2026.11.pending', 'heart': heart,
+            'readings': L.get('readings') or {}, 'extends': L.get('extends'), 'sentences': L['sentences'], 'contentVersion': '2026.11.pending', 'heart': heart,
             'blendList': {'real': real_all, 'pseudo': pseudo_all},
             'check': {'real': chk['real'], 'pseudo': cps, 'dictation': chk['dictation'], 'bar': {'ratio': 0.9, 'source': 'lesson', 'raw': '≥90%'}, 'firstAttemptOnly': True},
             'sittings': sittings, 'units': L['units'], 'rule': L['rule'], 'attack': [],

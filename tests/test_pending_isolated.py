@@ -70,3 +70,22 @@ def test_a_wrong_sound_or_an_untaught_pair_fails_the_gate(tmp_path):
     assert r.returncode == 1 and 'soup' in r.stdout
     r = run(lambda b: b['lessons'][0].update(id='L1.01'))                                  # a pending lesson that takes a live id
     assert r.returncode == 1 and 'live lesson' in r.stdout
+
+
+def test_the_gate_reads_words_in_context(tmp_path):
+    """cold before -old is taught, both, wind as the verb, and a two-reading word the lesson does not name must all fail."""
+    def run(mutate):
+        bad = json.loads(json.dumps(PENDING)); mutate(bad)
+        f = tmp_path / 'p.json'; f.write_text(json.dumps(bad))
+        return subprocess.run([sys.executable, str(ROOT / 'tools/check_pending.py'), '--bundle', str(f)], capture_output=True, text=True)
+    cold = {'w': 'cold', 'g': ['c', 'o', 'l', 'd'], 'p': ['k', 'ow', 'l', 'd'], 'ipa': 'koʊld', 'kind': 'real', 'lessons': ['L3.15.2'], 'arpa': 'K OW1 L D'}
+    r = run(lambda b: b['lexicon'].update(cold=cold))
+    assert r.returncode == 1 and 'cold: not decodable in context' in r.stdout
+    both = dict(cold, w='both', g=['b', 'o', 'th'], p=['b', 'ow', 'th'], arpa='B OW1 TH', lessons=['L4.10.3'])
+    r = run(lambda b: b['lexicon'].update(both=both))
+    assert r.returncode == 1 and 'both: not decodable in context' in r.stdout
+    wind = dict(cold, w='wind', g=['w', 'i', 'n', 'd'], p=['w', 'ay', 'n', 'd'], arpa='W AY1 N D')
+    r = run(lambda b: b['lexicon'].update(wind=wind))
+    assert r.returncode == 1 and 'wind' in r.stdout
+    r = run(lambda b: b['lessons'][-1].update(readings={}))   # polish has two readings that decode; without `readings` the lesson does not say which
+    assert r.returncode == 1 and 'two readings' in r.stdout

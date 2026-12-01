@@ -90,7 +90,7 @@ class Table:
         return by
 
 
-def align(word, pron, by, schwa_ok):
+def align(word, pron, by, schwa_ok, lk=None):
     """Fewest-graphemes alignment of `word` to the stressed pronunciation `pron`, or None.
     returns [(grapheme, phones tuple, tag, is_schwa)] ; split-digraph vowels carry tag 'a_e' etc and the final silent e is its own ('e', ())."""
     P = [x.rstrip('012') for x in pron]; S = [x[-1] if x[-1] in '012' else '' for x in pron]
@@ -111,6 +111,7 @@ def align(word, pron, by, schwa_ok):
                         weak = tag == 'schwa'
                         if weak and not (S[j] == '0' and schwa_ok): continue
                         if split and need_e: continue
+                        if lk is not None and not split and len(g) == 1 and ph in LONGNAME.get(g, ()) and not open_ok(word, i, lk): continue   # a vowel saying its name needs an open syllable or a taught pattern
                         if split and not (word.endswith('e') and i < n - 2): continue
                         cands.append((g, ph, tag, split, weak, i + L, j + len(ph), need_e or split))
                 if need_e and i == n - 1 and word[i] == 'e':
@@ -130,13 +131,52 @@ def align(word, pron, by, schwa_ok):
     return r[1] if r else None
 
 
-def best_alignment(word, cmu, by, schwa_ok):
-    """try every CMUdict pronunciation of `word`; returns (alignment, stressed pron) for the one with the fewest graphemes, or (None, None)."""
-    out = None
+LONGNAME = {'a': [('EY',)], 'e': [('IY',)], 'i': [('AY',)], 'o': [('OW',)], 'u': [('UW',), ('Y', 'UW')]}
+CONS_G = r'(?:sh|th|ch|ph|wh|ck|qu|[b-df-hj-np-tv-xz])'
+
+
+def open_ok(word, i, lk):
+    """may the single vowel letter at word[i] say its NAME (a=ay, e=ee, i=eye, o=oh, u=oo)? Only at the end of a word, before one consonant and a vowel
+    (ti-ger), before an ending that drops a silent e (tasted), and, from L3.16, in the chunks -ild -ind -old -olt -ost (child, kind, cold, most).
+    A closed syllable (cold before L3.16, both, wind as the verb) is not decodable by that sound."""
+    rest = word[i + 1:]
+    if rest == '' or re.match(r'^[aeiouy]', rest): return True
+    if re.match('^' + CONS_G + '[aeiouy]', rest): return True
+    if lk >= (3, 4) and re.match('^' + CONS_G + '+(ed|ing|er|est|es)$', rest): return True
+    if lk >= (3, 16) and ((word[i] == 'i' and re.match(r'^(ld|nd)', rest)) or (word[i] == 'o' and re.match(r'^(ld|lt|st)', rest))): return True
+    return False
+
+
+def reading_key(pron):
+    """what makes two CMUdict pronunciations of one spelling DIFFERENT words to a reader: the stressed vowels (cot, caught and cut count as one; read /reed/ and
+    /red/, wind /wind/ and /wined/ do not). Unstressed vowels and consonant variants (th voiced or not) are accent noise."""
+    merge = {'AA': 'A', 'AO': 'A', 'AH': 'A'}
+    return tuple(merge.get(x.rstrip('012'), x.rstrip('012')) for x in pron if x[-1] in '12')
+
+
+def distinct_readings(cands):
+    """collapse [(alignment, pron)] to the readings a reader would take as different words; a reduced form with no stressed vowel (to, in, his) is the weak spoken form
+    of the same word and is dropped when a stressed reading exists."""
+    distinct = {}
+    for al, pron in cands: distinct.setdefault(reading_key(pron), (al, pron))
+    if any(k for k in distinct): return [v for k, v in distinct.items() if k]
+    return list(distinct.values())
+
+
+def all_alignments(word, cmu, by, schwa_ok, lk=None):
+    """every CMUdict pronunciation of `word` that aligns, as [(alignment, pron)], fewest graphemes first."""
+    out = []
     for pron in cmu.get(word.lower(), []):
-        a = align(word.lower(), pron, by, schwa_ok)
-        if a is not None and (out is None or len(a) < len(out[0])): out = (a, pron)
-    return out if out else (None, None)
+        a = align(word.lower(), pron, by, schwa_ok, lk)
+        if a is not None: out.append((a, pron))
+    out.sort(key=lambda x: len(x[0]))
+    return out
+
+
+def best_alignment(word, cmu, by, schwa_ok, lk=None):
+    """the alignment with the fewest graphemes over every CMUdict pronunciation, or (None, None)."""
+    r = all_alignments(word, cmu, by, schwa_ok, lk)
+    return r[0] if r else (None, None)
 
 
 def entry_from(word, al, pron, lid, kind='real'):
