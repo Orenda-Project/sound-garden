@@ -82,6 +82,20 @@
   .cele { transform: scale(.55); transform-origin: top center; height: 70px; margin: 0; }
   .cele-plus.track-A h2 { font-size: 1.6rem; }
 
+  /* My turn with the microphone (myturn/myturn.css loads later, on demand: the .sitting prefix keeps these rules ahead of it whatever the load order) */
+  .sitting .mt { gap: 2px; margin: 2px 0; }
+  .sitting .mt .mt-mic, .sitting .mt .mt-stop { margin: 2px auto; min-height: 44px; height: 48px; padding-block: 4px; font-size: 1.1rem; }
+  .sitting .mt .mt-stop { max-width: 280px; font-size: 1.2rem; }
+  .sitting .mt .mt-wave { height: 12px; }
+  .sitting .mt .mt-status { min-height: 1.2em; font-size: .9rem; line-height: 1.2; }
+  .sitting .mt .mt-row { margin: 2px 0; gap: 8px; flex-wrap: nowrap; }
+  .sitting .mt .mt-right, .sitting .mt .mt-again { min-height: 48px; padding: 4px 16px; font-size: 1rem; }
+  .sitting .sm { gap: 2px; }
+  .sitting .sm-card { margin: 2px auto; padding: 6px 10px 6px; width: min(200px, 100%); }
+  .sitting .sm-card .picture { max-width: 90px; }
+  .sitting .sm-ring { width: 88px; height: 88px; } .sitting .sm-ring span, .sitting .sm-big { font-size: 3rem; }
+  .sitting .sm-bigword { font-size: 2.2rem; padding: 6px 0; }
+
   /* a screen that still cannot fit keeps its way on in view: the footer sticks to the bottom of the window while the page scrolls */
   .sitting > .foot, .onb-lesson > .foot { position: sticky; bottom: 0; z-index: 6; }
   .endscreen .row, .onb-done .row { position: sticky; bottom: 4px; z-index: 6; }
