@@ -10,7 +10,7 @@ import json, time, pathlib
 import pytest
 from playwright.sync_api import Error as PWError
 from conftest import ROOT, Site, wait_until
-import engine_compat, _onb   # noqa: F401  (tools/engine-compat/tools is on sys.path from conftest)
+import _onb   # (not engine_compat: it patches Page.goto for every later test)
 
 MIC = ROOT / 'tests/fixtures/mic'
 FAKE = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
@@ -132,12 +132,23 @@ def make(pw, site):
 
 # ---------------------------------------------------------------------------------------------------------------- a whole word, with the listener
 
-def test_word_confirmed(make):
+def test_real_model_answers_in_the_page(make):
+    """The real Whistle runs in the page on the fake microphone's clip of "sat". Which word it picks varies from run to run through the fake device
+    (seen: sat, stat, set), so only that it answered with a transcript is asserted. The confirmed path itself is tested below with the answer fixed."""
     app = make('sat.wav'); pg = to_word_turn(app)
+    say(pg)
+    wait_until(lambda: app.trace('heard'), 40, 'an answer')
+    heard = app.trace('heard')[0]
+    assert heard['result'] in ('expected', 'other') and heard['text'] and heard['ms'] is not None, heard
+    print('listener load ms:', app.wait_step('loaded')['ms'], ' answered in ms:', heard['ms'], ' heard:', heard['text'])
+
+
+def test_word_confirmed(make):
+    app = make('sat.wav', flags='listen=1&listenhear=sat'); pg = to_word_turn(app)      # the model runs; its answer is fixed to "sat" (see turn.js)
     say(pg)
     end = app.wait_step('end')
     heard = app.trace('heard')[0]
-    assert heard['result'] == 'expected' and heard['text'].lower().strip('.!?" ') == 'sat', heard      # the real model, in the page, heard the word
+    assert heard['result'] == 'expected' and heard['ms'] is not None, heard
     assert end['outcome'] == 'confirmed'
     # the order the learner experiences: the teacher's clip, then their own recording, then the verdict
     assert audio_keys_after(app, 'stop')[0] == 'w:sat'
@@ -157,12 +168,11 @@ def test_word_confirmed(make):
     stores = pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = async () => { const d = r.result, out = {};
       for (const n of d.objectStoreNames) out[n] = await new Promise(ok => { const q = d.transaction(n).objectStore(n).getAll(); q.onsuccess = () => ok(JSON.stringify(q.result)); }); res(out); }; })""")
     assert 'blob' not in json.dumps(stores).lower() and 'audio/webm' not in json.dumps(stores).lower(), 'no recording in IndexedDB'
-    print('listener load ms:', app.wait_step('loaded')['ms'], ' heard in ms:', heard['ms'])
     assert not app.errors, app.errors
 
 
 def test_word_not_confirmed_never_says_wrong(make):
-    app = make('rat.wav'); pg = to_word_turn(app)                  # the learner says "rat" where "sat" was asked
+    app = make('rat.wav', flags='listen=1&listenhear=rat'); pg = to_word_turn(app)                  # the learner says "rat" where "sat" was asked
     say(pg)
     app.wait_step('choose')
     heard = app.trace('heard')[0]
@@ -236,7 +246,7 @@ def test_fallback_permission_prompt_never_answered(make):
 
 
 def test_no_mediarecorder_still_works_from_raw_samples(make):
-    app = make('sat.wav', init_script='delete window.MediaRecorder;')
+    app = make('sat.wav', init_script='delete window.MediaRecorder;', flags='listen=1&listenhear=sat')
     pg = to_word_turn(app)
     say(pg)
     assert app.wait_step('end')['outcome'] == 'confirmed'

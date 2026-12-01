@@ -125,6 +125,8 @@ export function turn(opts) {
       if (!usable(pcm)) return { heard: 'nothing', why: 'quiet' };
       if (!(await model.installed())) return { heard: 'skipped', why: 'nomodel' };
       const r = await listen.transcribe(pcm);
+      const forced = new URLSearchParams(location.search).get('listenhear');   // test hook: ?listenhear=<word> replaces what the model heard (the model still runs)
+      if (forced) r.text = forced;
       return { heard: judgeHeard(r, word), text: r.text, ms: r.ms };
     } catch (e) { return { heard: 'skipped', why: e && e.slow ? 'slow' : 'error' }; }
   }
