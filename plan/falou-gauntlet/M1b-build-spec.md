@@ -30,3 +30,12 @@ Out of scope here: new recorded lines, the lesson step loop, `session.js`, `audi
 
 ## 5. Screens
 `plan/falou-gauntlet/m1b-screenshots/`: landing, grown-ups page (fallback and button), wrong pick, both print pages, from a production build at 360x640, 412x915, 600x960, 800x1280, 1440x900 and landscape 640x360, 915x412, 960x600, 1280x800.
+
+## Review fixes (PR 4 review)
+1. **Sideways phones.** `engine/app/src/short.css` (loaded last, `@media (max-height: 450px)`): thin lesson header, no big companion; question left and answers right; worked examples (listen, then pick) in two columns; scenes (who is reading, meet Sprig, welcome, home top) picture left and controls right; short banner on the track B home; smaller celebration. Screens that still do not fit (the "We did it" step and the end-of-sitting screen) keep their Next / Keep going button pinned to the bottom of the window (`position: sticky`). `tools/check_short_viewport.py` walks the first run and L1.01 on both tracks and checks every primary control is in view at scroll 0 or pinned; `tests/test_short_viewport.py` runs it at 640x360 and 800x360. Not covered: Levels 2 to 7 screens, the Practice hub and Sound it out (the same rules apply; they were not walked).
+2. **Wrong tiles.** `garden.css`: tiles, chips and slots get a 3 px ring of `--miss` and a round cross mark; option cards get the mark too. The tile stays at full strength when disabled.
+3. **Text on cream.** `--bad` (text only) is now `--miss-text` (9:1).
+4. **Sitemap.** The two noindex print pages are removed.
+5. **Offline.** The service worker is not changed, so the print pages are not cached; the grown-ups page says printing them needs a connection.
+6. **Focus.** The install button on the grown-ups page had no ring; it has one now (4 px dark, white halo). The new links and the landing button already had a 3 px ring; tests cover all four.
+7. **Landing at 360 px.** Heading balanced and "a time." joined, hero taller on phones so the Install button clears the flowers. Print address kept in one piece, scaled to the screen.

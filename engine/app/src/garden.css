@@ -11,7 +11,7 @@
   --oops: #A84A07; --oops-tint: #FBE9D6; --oops-text: #8F3F05;
   --sky: #8ED2F5;
   /* the ONE colour for a wrong pick: calm slate grey, never red or orange; every .wrong / .miss rule reads these (contrast: text on tint 9:1, edge on white 4.8:1) */
-  --miss: #6B7280; --miss-tint: #EEF0F2; --miss-text: #374151; --miss-edge: #4B5563; --bad: var(--miss);
+  --miss: #6B7280; --miss-tint: #EEF0F2; --miss-text: #374151; --miss-edge: #4B5563; --bad: var(--miss-text);   /* --bad is used for TEXT (mastery rows, level check): the dark one, 9:1 on cream */
 }
 .track-B {
   --paper: #F4F6EE; --sheet: #FFFFFF; --card: #FFFFFF; --card-soft: #EAEFE0;
@@ -127,3 +127,14 @@ html.calm .sw { animation: none; }
 
 /* Home is a long page: sections below the first screen are not painted until they scroll near (the garden above animates every frame; this halves its paint cost) */
 .home .lesson, .home .level-card, .home .stickers, .home .helpcard, .home .foot-note { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+
+/* ---- a wrong pick on tiles, chips and slots: the same calm treatment as an option card, visible without colour ----
+   a ring of --miss (4.8:1 on white, 4.1:1 on the tint; the WCAG minimum for a UI part is 3:1) and a small round mark with a cross in a corner, so the state
+   never rests on colour alone. Kept at full strength even when the tile is disabled after the pick. Never red, never a shake. */
+.opt.wrong, .tilebtn.wrong, .ss-tile.wrong, .ss-chip.wrong, .slot.wrong { position: relative; }
+.tilebtn.wrong, .ss-tile.wrong, .ss-chip.wrong { background: var(--miss-tint); color: var(--miss-text); box-shadow: 0 0 0 3px var(--miss), 0 6px 0 3px var(--miss-edge); }
+.tilebtn.wrong:disabled, .ss-tile.wrong:disabled, .ss-chip.wrong:disabled { opacity: 1; }
+.slot.wrong { border-style: solid; border-color: var(--miss-edge); background: var(--miss-tint); box-shadow: 0 0 0 3px var(--miss); }
+.opt.wrong::after, .tilebtn.wrong::after, .ss-tile.wrong::after, .ss-chip.wrong::after, .slot.wrong::after {
+  content: '\2715'; position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--miss-text); color: #fff;
+  font: 800 12px/22px var(--ui); text-align: center; pointer-events: none; box-shadow: 0 0 0 2px #fff; }

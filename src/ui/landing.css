@@ -79,7 +79,7 @@
 .landing .hello { position: absolute; left: -6%; top: 2%; padding: 8px 16px; border-radius: 18px 18px 18px 4px; background: #fff; border: 3px solid var(--leaf); font: 700 22px/1 var(--disp); color: var(--ink); animation: lp-hi 7.5s ease-in-out infinite; transform-origin: 100% 100%; }
 @keyframes lp-hi { 0%, 6%, 34%, 100% { opacity: 0; transform: scale(.4); } 10%, 28% { opacity: 1; transform: scale(1); } }
 @media (max-width: 760px) {
-  .landing .hero { min-height: max(800px, 100svh); }
+  .landing .hero { min-height: max(970px, 100svh); }   /* room between the copy (with the Install button) and the flowers */
   .landing .herocopy { padding-top: 84px; text-align: left; }
   .landing .herocopy h1 { font-size: 2.35rem; } .landing .eyebrow { font-size: 12px; } .landing .lede { font-size: 1.02rem; margin-top: 12px; }
   .landing .cta { margin-top: 18px; gap: 10px; } .landing .start { min-height: 58px; font-size: 22px; } .landing .ghost { min-height: 52px; font-size: 16px; }
@@ -240,3 +240,4 @@ html.calm .landing .cl { transform: translate3d(var(--cx, 20vw), 0, 0); } html.c
 #sg-toast { position: fixed; left: 50%; bottom: 28px; z-index: 80; transform: translateX(-50%); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 20px; background: #12330F; color: #fff; font: 700 16px/1 'Fredoka', system-ui, sans-serif; box-shadow: 0 6px 0 rgba(0,0,0,.2); white-space: nowrap; }
 .landing .sg-install { margin-top: 10px; } .landing .sg-install-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 20px; background: var(--paper); color: var(--ink); border: 3px solid var(--leaf); border-bottom-width: 6px; font: 700 17px/1 var(--disp); cursor: pointer; } .landing .sg-install-btn svg { width: 22px; height: 22px; }
 .landing .sg-install-btn[hidden], .landing .sg-install[hidden] { display: none; }
+.landing .herocopy h1 { text-wrap: balance; } .landing .sg-install-btn:focus-visible { outline: 4px solid #12330F; outline-offset: 3px; box-shadow: 0 0 0 8px #fff; }

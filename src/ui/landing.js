@@ -52,7 +52,7 @@ export function mount(el) {
   ${L.near}
   <div class="herocopy">
     <p class="eyebrow">Free reading lessons for children and grown-ups</p>
-    <h1 id="h1">Learn to read English, <em>one sound at a time.</em></h1>
+    <h1 id="h1">Learn to read English, <em>one sound at a&nbsp;time.</em></h1>
     <p class="lede">Hear a sound. Say it. Read the word. Your garden grows with every lesson, and nothing ever wilts.</p>
     <div class="cta"><button class="seed start" type="button">Start <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h18M17 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="ghost" href="#/teach">For parents and teachers</a></div>

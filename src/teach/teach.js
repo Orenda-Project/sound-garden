@@ -46,7 +46,7 @@ export async function mount(el) {
     <div id="tp-levels" class="tp-levels" aria-live="polite"><p class="tp-note">Loading the list&hellip;</p></div></section>
 
   <section class="tp-card"><h2>Share it</h2>
-    <p>Two pages to print, in black and white, one A4 sheet each.</p>
+    <p>Two pages to print, in black and white, one A4 sheet each. Printing these needs an internet connection: open them while you are online.</p>
     <a class="tp-btn ghost" href="./print/qr-card.html">QR card: scan to play</a>
     <a class="tp-btn ghost" href="./print/start.html">How to start: one page</a></section>
 

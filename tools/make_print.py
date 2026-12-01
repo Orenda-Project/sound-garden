@@ -38,7 +38,8 @@ html, body { margin: 0; background: #fff; color: #000; font: 18px/1.45 system-ui
 h1 { font-size: 38px; line-height: 1.1; margin: 0 0 6px; }
 .sub { font-size: 21px; margin: 0 0 14px; }
 .qr { display: block; width: 100%; height: auto; }
-.addr { font: 700 22px/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; word-break: break-all; margin: 10px 0 0; }
+.addr { font: 700 22px/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; word-break: normal; margin: 10px 0 0; }
+.addr span { white-space: nowrap; }
 .fine { text-align: center; font-weight: 700; margin-top: auto; padding-top: 12px; border-top: 2px solid #000; }
 /* QR card */
 .card { border: 3px dashed #000; border-radius: 6mm; padding: 12mm; text-align: center; margin-top: 8mm; }
@@ -54,7 +55,7 @@ ol.steps b { display: block; font-size: 23px; }
 .start-qr { display: grid; grid-template-columns: 46mm 1fr; gap: 8mm; align-items: center; margin: 5mm 0 0; }
 .start-qr .addr { text-align: left; font-size: 17px; margin: 0; }
 @media print { .bar { display: none; } .sheet { margin: 0; } html, body { background: #fff; } }
-@media (max-width: 820px) { .sheet { width: auto; height: auto; padding: 18px 16px; overflow: visible; } .card .qrbox { width: min(100%, 360px); } }
+@media (max-width: 820px) { .sheet { width: auto; height: auto; padding: 18px 16px; overflow: visible; } .card .qrbox { width: min(100%, 360px); } .card { padding: 18px 10px; } .card h1 { font-size: 40px; } .start-qr { grid-template-columns: 1fr; justify-items: center; } .start-qr > div { width: min(60vw, 240px); } .start-qr .addr { text-align: center; } .addr, .start-qr .addr { font-size: min(17px, 3.9vw); } }
 """
 
 
@@ -72,11 +73,11 @@ def page(title, body):
 def build():
     svg = qr_svg(PLAY)
     card = page('QR card', f"""<main class="sheet"><div class="card"><h1>Sound Garden</h1><p class="sub">Learn to read English. Free.</p>
-<div class="qrbox">{svg}</div><p class="scan">Scan with your phone camera</p><p class="addr">{SHOW}</p></div>
+<div class="qrbox">{svg}</div><p class="scan">Scan with your phone camera</p><p class="addr"><span>{SHOW}</span></p></div>
 <p class="cut">Cut along the dashed line. Give the card to a child or a grown-up.</p>
 <p class="fine">Free. No account. No ads. Works without internet after the first visit.</p></main>""")
     start = page('How to start', f"""<main class="sheet"><h1>How to start</h1><p class="sub">Sound Garden teaches reading, one sound at a time.</p>
-<div class="start-qr"><div>{svg}</div><p class="addr">Scan the square, or type<br>{SHOW}</p></div>
+<div class="start-qr"><div>{svg}</div><p class="addr">Scan the square, or type<br><span>{SHOW}</span></p></div>
 <ol class="steps">
 <li><span><b>Open it.</b>Scan the square with the phone camera and tap the link. Or type the address in the browser.</span></li>
 <li><span><b>Wait once.</b>Let it load with internet on. After that it works without internet.</span></li>

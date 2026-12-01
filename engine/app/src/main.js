@@ -22,6 +22,7 @@ import './guide.css';
 import './path.css';
 import './premium.css';  // the look layer: scenes, tiles, home, celebration (wins the cascade over every sheet above)
 import './garden.css';   // Sound Garden skin: palette tokens, seed/garden art, Sprig (wins over everything above)
+import './short.css';    // last: sideways phones and Chromebooks (max-height 450px)
 
 let root = null;   // set by start(): Sound Garden mounts the course engine into the page's #app
 let profile = null;
