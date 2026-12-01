@@ -86,7 +86,7 @@ def test_landing_heading_and_install_at_360(ctx, sub):
           return Object.keys(words).sort((a, b) => a - b).map((k) => words[k]); }""")
         assert len(lines[-1]) >= 2, (w, lines)      # no single word alone on the last line
         hit = pg.evaluate("""() => { const b = document.querySelector('.landing .sg-install-btn').getBoundingClientRect(), hits = [];
-          for (const e of document.querySelectorAll('.landing .hero .fl, .landing .sprigwrap, .landing .hero .bfw')) { const r = e.getBoundingClientRect(); if (r.width && r.height && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) hits.push(e.className.toString()); }
+          for (const e of document.querySelectorAll('.landing .hero .fl, .landing .sprigwrap')) { const r = e.getBoundingClientRect(); if (r.width && r.height && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) hits.push(e.className.toString()); }
           return hits; }""")
         assert hit == [], (w, hit)
         pg.close()

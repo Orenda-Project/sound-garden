@@ -241,3 +241,4 @@ html.calm .landing .cl { transform: translate3d(var(--cx, 20vw), 0, 0); } html.c
 .landing .sg-install { margin-top: 10px; } .landing .sg-install-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 20px; background: var(--paper); color: var(--ink); border: 3px solid var(--leaf); border-bottom-width: 6px; font: 700 17px/1 var(--disp); cursor: pointer; } .landing .sg-install-btn svg { width: 22px; height: 22px; }
 .landing .sg-install-btn[hidden], .landing .sg-install[hidden] { display: none; }
 .landing .herocopy h1 { text-wrap: balance; } .landing .sg-install-btn:focus-visible { outline: 4px solid #12330F; outline-offset: 3px; box-shadow: 0 0 0 8px #fff; }
+@media (max-width: 380px) { .landing .hero { min-height: max(1050px, 100svh); } }   /* a narrow phone wraps the heading onto more lines: keep the flowers below the Install button */
