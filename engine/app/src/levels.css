@@ -17,7 +17,7 @@
 .printed .g.vowel { background: var(--card-soft); border-radius: 8px; }
 .printed .g.peeled { opacity: .35; }
 .printed .g.want, .chunk.want { cursor: pointer; }
-.printed .g.nope { animation: nope .3s; } @keyframes nope { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.printed .g.nope { background: var(--miss-tint); }   /* a wrong tap: a calm grey tint, no movement */
 .unitcard { font: 600 6rem/1 var(--read); min-width: 210px; padding: 18px 26px 26px; width: auto; height: auto; }
 .unitcard .gap { color: var(--muted); font-weight: 400; margin: 0 4px; }
 .unitcard .sfx { color: var(--suffix); }

@@ -1,5 +1,6 @@
 // The Sound Garden website: hero with a living garden scene, then how it works, the path, the 43 sounds, for grown-ups, privacy, FAQ, footer.
 // Motion = CSS keyframes + WAAPI (Sprig), transform and opacity only. One rAF-throttled scroll handler writes CSS variables; nothing reads layout in it.
+import { installHtml, wireInstall } from '../install.js';
 import { logoMark, speaker } from '../art/art.js';
 import { navTo } from '../router.js';
 import { createSprig } from '../sprig/sprig.js';
@@ -51,11 +52,12 @@ export function mount(el) {
   ${L.near}
   <div class="herocopy">
     <p class="eyebrow">Free reading lessons for children and grown-ups</p>
-    <h1 id="h1">Learn to read English, <em>one sound at a time.</em></h1>
+    <h1 id="h1">Learn to read English, <em>one sound at a&nbsp;time.</em></h1>
     <p class="lede">Hear a sound. Say it. Read the word. Your garden grows with every lesson, and nothing ever wilts.</p>
     <div class="cta"><button class="seed start" type="button">Start <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h18M17 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="ghost" href="#/teach">For parents and teachers</a></div>
     <p class="fine">No account. No ads. Works offline.</p>
+    ${installHtml(false)}
   </div>
   <button class="sprigwrap" type="button" aria-label="Say hello to Sprig"><span class="sprigspot" id="heroSprig"></span><span class="hello" aria-hidden="true">Hi!</span></button>
   ${L.front}
@@ -118,7 +120,7 @@ export function mount(el) {
   <div class="wrap fcta"><span class="sprigspot" id="footSprig" aria-hidden="true"></span><h2>Ready to plant the first seed?</h2><button class="seed start big" type="button">Start <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h18M17 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="wrap flinks"><a href="#/teach">For parents and teachers</a><a href="#/play/grown-ups">Privacy</a><button type="button" id="calm" aria-pressed="false">Calm motion: <b>off</b></button></div>
   <p class="wrap legal">Sound Garden is free. No account. No ads. No cookies.</p></footer></div>`;
-  wire(el);
+  wire(el); wireInstall(el);
 }
 
 // stage art for the course path: same plant language as Sprig (seed, sprout, leafy, flower), grown by CSS when the row scrolls in

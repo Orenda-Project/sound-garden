@@ -11,7 +11,7 @@ jobs:
         with: { python-version: '3.12' }
       # engine_compat.py (imported by check_ph_keys.py) imports playwright at module level. That check never launches a
       # browser; check_offline.py and the service-worker tests do, so chromium is installed too.
-      - run: pip install playwright==1.62.0 pytest==9.0.3
+      - run: pip install playwright==1.62.0 pytest==9.0.3 pillow qrcode opencv-python-headless numpy
       - run: python3 -m playwright install --with-deps chromium
       - run: npm ci
       - run: npm run build
@@ -23,6 +23,7 @@ jobs:
       - run: python3 tools/engine-compat/tools/check_practice_links.py
       - run: npx vitest run
       - run: python3 tools/facts.py --check
+      - run: python3 tools/make_print.py && git diff --exit-code public/print
       - run: test ! -d engine-overlay
       - run: python3 tools/check_sw_stamp.py
       # the IndexedDB version never goes down: compare db.js with the released page (origin/master)

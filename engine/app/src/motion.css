@@ -53,13 +53,10 @@
 @keyframes tick-pop { from { transform: scale(0); } 60% { transform: scale(1.2); } to { transform: scale(1); } }
 .opt.right .opt-pick:disabled { background: var(--good); color: #fff; --lip: var(--good-edge); }
 .opt.right .opt-pick:disabled svg { animation: tick-pop .3s var(--e-pop) .05s both; }
-/* ---- 7. wrong answer ("oops"): one gentle 4px shake, a coral tint and border, no buzzer, never a red flash ---- */
-@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
-.opt.wrong { animation: shake .3s var(--e-std); }
-.opt.wrong .opt-pick:disabled { background: var(--oops-tint); color: var(--oops-text); --lip: transparent; }
-@keyframes nope { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+/* ---- 7. wrong answer: a calm grey tint and border (--miss in garden.css), no shake, no buzzer, no red ---- */
+.opt.wrong .opt-pick:disabled { background: var(--miss-tint); color: var(--miss-text); --lip: transparent; }
 .fb { min-height: 1.5em; margin: 6px 0 0; text-align: center; font-weight: 650; color: var(--ink); }   /* Track B: a plain word under the cards ("Yes." / "Not this one. Listen again.") */
-.fb.oops { color: var(--oops-text); } .fb.yes { color: var(--good-text); }
+.fb.oops { color: var(--miss-text); } .fb.yes { color: var(--good-text); }
 
 /* a hint glow on the right card (second miss in a teaching item; the first-sound mini-lesson after any miss) */
 .opt.glow { animation: glow 1.4s ease-in-out infinite; }

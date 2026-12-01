@@ -4,6 +4,7 @@ import './teach.css';
 import { scene } from '../art/art.js';
 import { stagger } from '../motion/engine.js';
 import { ART } from '../router.js';
+import { installHtml, wireInstall } from '../install.js';
 
 const LEVELS = [
   [1, 'First sounds', 'L1'], [2, 'Sounds together', 'L2'], [3, 'Long vowels', 'L3'], [4, 'Longer words', 'L4'],
@@ -44,12 +45,22 @@ export async function mount(el) {
     <p>One or two pages per lesson, made for A4 or Letter. They print in black and white and match the order in the app.</p>
     <div id="tp-levels" class="tp-levels" aria-live="polite"><p class="tp-note">Loading the list&hellip;</p></div></section>
 
+  <section class="tp-card"><h2>Share it</h2>
+    <p>Two pages to print, in black and white, one A4 sheet each. Printing these needs an internet connection: open them while you are online.</p>
+    <a class="tp-btn ghost" href="./print/qr-card.html">QR card: scan to play</a>
+    <a class="tp-btn ghost" href="./print/start.html">How to start: one page</a></section>
+
+  <section class="tp-card"><h2>Put it on this device</h2>
+    <p>Installed, it opens like any app, in its own window, and works without internet.</p>
+    ${installHtml(true)}</section>
+
   <section class="tp-card"><h2>Good to know</h2>
     <ul class="tp-list"><li>Progress stays on this device. There is no account and nothing is sent anywhere.</li>
     <li>Share a lesson with a link such as <code>#/play/lesson/L2.04</code>. It opens when that lesson is open for the learner.</li>
-    <li>It works offline after the first visit. Install it from the browser menu (Add to Home screen).</li></ul>
+    <li>It works offline after the first visit.</li></ul>
     <a class="tp-btn" href="#/play">Open the app</a></section>
   </main>`;
+  wireInstall(el);
   stagger(el.querySelectorAll('.tp-card'), 120, 85);   // the cards spring in (engine.js); calm motion shows them at once
   if (ART) { el.querySelector('#tp-levels').innerHTML = '<p class="tp-note">The printable practice pages are on the full Sound Garden website. This preview shows the sounds and the lessons only.</p>'; return; }
   try {

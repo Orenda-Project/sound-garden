@@ -1,0 +1,102 @@
+/* Short screens: a phone or Chromebook held sideways (640x360, 800x360, 915x412). The app was drawn as a tall column; here the same screens use the width instead.
+   Rule: the buttons a learner taps to answer or to go on are inside the screen without scrolling. Loaded last (wins the cascade; premium.css uses !important in places). */
+@media (max-height: 450px) {
+  #app { max-width: 960px; padding: 0 12px 6px; }
+  #app > .sitting, #app > .onb-lesson { min-height: calc(100dvh - 6px); }
+
+  /* ---- the lesson frame: a thin header (progress and ear), no big companion above the answers ---- */
+  header.hdr, .track-A header.hdr, .onb-lesson header.hdr { padding: 6px 66px 0 0 !important; min-height: 0 !important; flex-wrap: nowrap !important; }
+  header.hdr::after { display: none !important; }
+  .hdr-buddy, .track-A header.hdr .hdr-buddy { display: none !important; }
+  .sg-meadow-wrap { display: none; }
+  .stage { min-height: 0; }
+  .screen { justify-content: center; gap: 4px; }
+  .screen h2, h2 { font-size: 1.05rem; margin: 2px 0; }
+  .screen .coach { display: none; }
+  .foot { padding: 4px 0 2px; }
+  .btn, .track-A .foot .next { min-height: 48px; padding: 6px 22px; font-size: 1.15rem; }
+  .track-A .foot .next { min-width: 96px; }
+  .onb-lesson .onb-skip, .foot.onb-skip { padding: 0; } .foot.onb-skip .btn { min-height: 44px; }
+
+  /* answers: the question on the left, the options on the right */
+  .screen:has(> .options) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; align-content: center; column-gap: 16px; }
+  .screen:has(> .options) > * { grid-column: 1; }
+  .screen:has(> .options) > .options { grid-column: 2; grid-row: 1 / span 6; margin: 0; align-self: center; }
+  .speaker.big { width: 56px; height: 56px; margin: 2px auto; } .speaker.big svg { width: 28px; height: 28px; }
+  .pics.scene, .picture-gap, .pic-play .picture, .pic-lab .picture { max-width: 84px; }
+  .options { gap: 8px; margin: 4px 0; }
+  .opt { padding: 8px 8px 8px; gap: 6px; }
+  .opt-play { width: 52px; height: 52px; margin-top: 0 !important; } .opt-play svg { width: 26px; height: 26px; }
+  .l1-opts.speaker-only .opt { min-height: 0; }
+  .opt-pick { min-height: 44px; padding: 4px 10px; }
+  .startplay { width: 64px; height: 64px; }
+  .demo-go, .btn.demo-go { min-height: 44px; }
+
+  /* scenes (who is reading, meet Sprig) and the home top: picture on the left, controls on the right */
+  .scene-screen, .home-top { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100dvh - 6px); align-items: center; }
+  .scene-screen .scene-area, .home-top .scene-area { height: calc(100dvh - 6px) !important; min-height: 0 !important; }
+  .scene-screen .sheet, .home-top .sheet { margin: 0 !important; align-self: center; max-height: calc(100dvh - 6px); overflow: auto; padding-block: 8px; }
+  .whocard { height: 84px !important; margin-bottom: 8px !important; } .whocard .face { width: 64px !important; height: 64px !important; } .whocard .face img { width: 60px !important; height: 60px !important; }
+  .swatch { height: 64px !important; } .favcard { height: 84px !important; }
+  .promise { min-height: 0; }
+
+  /* end of a sitting */
+  .endscreen, .onb-done { min-height: 0 !important; padding-top: 8px !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  .endscreen > *, .onb-done > * { grid-column: 1; }
+  .endscreen .buddy-slot, .onb-done .buddy-slot { width: 110px !important; }
+  .endscreen .row, .onb-done .row { grid-column: 2; grid-row: 1 / span 4; margin: 0; flex-direction: column; }
+
+  /* Sprig's speech bubble above the question: no buddy above it in a short screen, so it is an ordinary heading */
+  .track-A:not(.has-beat) .screen > h2:first-child { margin: 0 0 2px; min-height: 0; padding: 6px 12px 6px 8px; font-size: 1.05rem; border-radius: 18px; }
+  .track-A:not(.has-beat) .screen > h2:first-child::before { width: 26px; height: 26px; background-size: 15px; }
+  .track-A:not(.has-beat) .screen > h2:first-child::after { display: none; }
+
+  /* a worked example ("listen, then pick"): pictures and speaker on the left, the answers on the right, the go button underneath */
+  .screen:has(> .options.demo), .track-A .screen:has(> .options.demo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-areas: "pics opts" "spk opts" "ttl opts" "go go"; align-items: center; justify-items: center; column-gap: 12px; }
+  .track-A .screen:has(> .options.demo) > .beat, .screen:has(> .options.demo) > .beat { display: none; }
+  .track-A .screen:has(> .options.demo) > .pics, .screen:has(> .options.demo) > .pics { width: 84px; margin: 0; align-self: end; }
+  .track-A .screen:has(> .options.demo) > .speaker.big, .screen:has(> .options.demo) > .speaker.big { width: 48px; height: 48px; margin: 0; align-self: start; }
+  .track-A .screen:has(> .options.demo) > h2, .screen:has(> .options.demo) > h2 { margin: 2px 0; padding: 5px 10px; font-size: .95rem; border-radius: 16px; justify-self: stretch; }
+  .track-A .screen:has(> .options.demo) > .options, .screen:has(> .options.demo) > .options { grid-area: opts; margin: 0; }
+  .track-A .screen:has(> .options.demo) > .demo-go, .screen:has(> .options.demo) > .demo-go { grid-area: go; margin: 2px 0 0; }
+  .l1-opts .opt .picture, .opt .picture { max-width: 64px; }
+  .l1-opts.speaker-only .opt-play, .l1-opts .opt-play { width: 44px; height: 44px; } .l1-opts .opt-play svg { width: 22px; height: 22px; }
+  .l1-opts.speaker-only .opt { min-height: 0; }
+  .l1-opts .opt .dots { margin: 2px 0; }
+
+  /* the track B welcome: the banner on the left, the promises and the button on the right */
+  .promise.promise-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: 1fr auto; min-height: calc(100dvh - 6px); padding: 0; column-gap: 12px; }
+  .promise-b .pb-head { height: auto; grid-row: 1 / span 2; margin-left: -12px; }
+  .promise-b .pb-badges span { width: 56px; height: 56px; border-radius: 18px; } .promise-b .pb-badges svg { width: 30px; height: 30px; }
+  .promise-b .pb-body { padding: 10px 56px 0 0; align-self: end; } .promise-b h1 { font-size: 24px; }
+  .promise-b ul { gap: 6px; } .promise-b li { padding: 6px 10px; border-radius: 14px; } .promise-b li .icon { width: 28px; height: 28px; }
+  .promise-b .btn.primary { margin: 6px 0 0; width: 100%; height: 48px; font-size: 18px; align-self: start; }
+
+  /* the track B home: a short banner, then the up-next card */
+  .b-head { height: 168px; }
+  .b-hero { top: 52px; }
+  .b-hero .eyebrow { font-size: 14px; } .b-hero .num { font-size: 48px; margin: 0 0 4px; } .b-hero .num.soon { font-size: 24px; max-width: none; margin: 0; }
+  .b-hero .chips span { font-size: 17px; padding: 3px 12px; }
+
+  /* the celebration between steps */
+  .cele { transform: scale(.55); transform-origin: top center; height: 70px; margin: 0; }
+  .cele-plus.track-A h2 { font-size: 1.6rem; }
+
+  /* My turn with the microphone (myturn/myturn.css loads later, on demand: the .sitting prefix keeps these rules ahead of it whatever the load order) */
+  .sitting .mt { gap: 2px; margin: 2px 0; }
+  .sitting .mt .mt-mic, .sitting .mt .mt-stop { margin: 2px auto; min-height: 44px; height: 48px; padding-block: 4px; font-size: 1.1rem; }
+  .sitting .mt .mt-stop { max-width: 280px; font-size: 1.2rem; }
+  .sitting .mt .mt-wave { height: 12px; }
+  .sitting .mt .mt-status { min-height: 1.2em; font-size: .9rem; line-height: 1.2; }
+  .sitting .mt .mt-row { margin: 2px 0; gap: 8px; flex-wrap: nowrap; }
+  .sitting .mt .mt-right, .sitting .mt .mt-again { min-height: 48px; padding: 4px 16px; font-size: 1rem; }
+  .sitting .sm { gap: 2px; }
+  .sitting .sm-card { margin: 2px auto; padding: 6px 10px 6px; width: min(200px, 100%); }
+  .sitting .sm-card .picture { max-width: 90px; }
+  .sitting .sm-ring { width: 88px; height: 88px; } .sitting .sm-ring span, .sitting .sm-big { font-size: 3rem; }
+  .sitting .sm-bigword { font-size: 2.2rem; padding: 6px 0; }
+
+  /* a screen that still cannot fit keeps its way on in view: the footer sticks to the bottom of the window while the page scrolls */
+  .sitting > .foot, .onb-lesson > .foot { position: sticky; bottom: 0; z-index: 6; }
+  .endscreen .row, .onb-done .row { position: sticky; bottom: 4px; z-index: 6; }
+}
