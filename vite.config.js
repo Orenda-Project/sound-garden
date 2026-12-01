@@ -34,5 +34,5 @@ export default defineConfig({
   // the engine's Capacitor imports (native shell) resolve to inert shims on the web
   resolve: { alias: { '@capacitor/core': sh('capacitor-core.js'), '@capacitor/app': sh('capacitor-app.js'), '@capacitor/status-bar': sh('capacitor-status-bar.js') } },
   build: { manifest: 'asset-manifest.json', assetsInlineLimit: 0, rollupOptions: { input: { main: 'index.html', 'sprig-demo': 'sprig-demo.html' } } },
-  test: { include: ['src/**/*.test.js', 'tests/js/**/*.test.js'] },
+  test: { include: ['src/**/*.test.js', 'tests/js/**/*.test.js', 'engine/app/src/myturn/*.test.js'] },
 });

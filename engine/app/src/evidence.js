@@ -58,7 +58,7 @@ const base = (b, o) => ({
   pid: b.pid, t: o.at || b.t, day: b.day, ss: b.ss, sit: b.sit, st: b.st, it: o.it, kd: o.kd, ...(o.wk ? { wk: o.wk } : {}), ev: o.ev, n: o.n || 1, ok: !!o.ok,
   ...(o.to ? { to: 1 } : {}), ...(o.hint ? { hint: 1 } : {}), ...(o.rt != null ? { rt: Math.round(o.rt) } : {}),
   ...(o.pk != null ? { pk: o.pk } : {}), ...(o.pw ? { pw: o.pw } : {}), ...(o.ps != null ? { ps: o.ps } : {}), ...(o.nc ? { nc: o.nc } : {}),
-  ...(o.pl ? { pl: o.pl } : {}), sk: o.sk || [], ...(o.mx?.length ? { mx: o.mx, mu: o.mu } : {}),
+  ...(o.pl ? { pl: o.pl } : {}), ...(o.src ? { src: o.src } : {}), sk: o.sk || [], ...(o.mx?.length ? { mx: o.mx, mu: o.mu } : {}),
 });
 
 // b = { pid, t, day, ss, sit, st } (who/when/where); item, kind and r are exactly what ctx.record(item, kind, r) got.
@@ -78,7 +78,7 @@ export function buildEvents(b, item, kind, r, env) {
     }
   } else if (head === 'say') {                              // a grown-up heard the child say the word (opt-in helper mode)
     const e = env.entry(a2), sk = uniq(wordSkills(e).map(s => [s.id, 0.1]));
-    for (const p of picks) out.push(mk(p, { ev: 'heard', wk: e?.kind, sk }));
+    for (const p of picks) out.push(mk(p, { ev: 'heard', wk: e?.kind, sk, ...(r.mode === 'machine' ? { src: 'machine' } : {}) }));   // src 'machine': the on-device listener, not a person (learner.js keeps it provisional)
   } else if (head === 'letter' || head === 'bdpq' || head === 'mletter') {   // a letter or sound card for one letter-sound pair
     const s = letterSkill(a2, env), nc = r.nc || 3, sk = s ? [[s, 1 / nc]] : [];
     for (const p of picks) out.push(mk(p, { ev: 'tap', pk: p.id, pw: p.to ? null : p.ok ? 'target' : head === 'mletter' ? 'phoneme' : 'letter', ps: p.pos, nc, sk, mx: !p.ok && !p.to && s ? [[s, p.id]] : [], mu: head === 'mletter' ? 'p' : 'g' }));

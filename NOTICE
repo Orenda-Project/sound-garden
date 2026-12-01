@@ -1,0 +1,16 @@
+Sound Garden: third-party files shipped with the site
+
+Listening (optional, off by default; kept in public/whistle/, loaded only after a grown-up turns it on)
+
+  whistle.cact  (16,919,407 bytes)
+    Cactus Whistle, a 16.9 MB speech model. Copyright Cactus Compute.
+    Licence: Apache-2.0 (text: public/whistle/LICENSE-whistle.txt).
+    Source: https://huggingface.co/Cactus-Compute/whistle  (revision 88cb00eeb8928ddbcd410b491584f938ba030b07, file whistle.cact), unmodified.
+
+  cactus.wasm  (1,409,412 bytes)
+  cactus.js    (62,319 bytes)
+    The Cactus engine, WebAssembly build, release 4.2.2 (single-threaded, no SharedArrayBuffer). Copyright Cactus Compute.
+    Licence: Apache-2.0 (text: public/whistle/LICENSE-cactus-engine.txt).
+    Source: https://huggingface.co/Cactus-Compute/cactus  (releases/4.2.2/wasm/), unmodified. Project: https://github.com/cactus-compute/cactus
+
+  Each file's size and SHA-256 are in engine/app/src/myturn/files.json; tools/check_whistle.py fails if a file differs.

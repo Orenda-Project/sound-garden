@@ -107,7 +107,7 @@ export function applyEvent(sk, e, patterned = new Set()) {
       if (!s.lastOkDay || e.day > s.lastOkDay) s.lastOkDay = e.day;
       if (e.ev === 'tap' && e.wk === 'pseudo') s.proof.madeUp = true;
       if (e.ev === 'tile') s.proof.tile = true;
-      if (e.ev === 'heard') s.proof.heard = true;
+      if (e.ev === 'heard' && e.src !== 'machine') s.proof.heard = true;   // a model's "I heard it" is positive evidence but never proof of "knows it": only a person's ear is
     } else if (u.bucket === 'heardWeak' || e.ev === 'heard') { if (!s.heardMiss.includes(e.day)) s.heardMiss = [...s.heardMiss, e.day].slice(-3); }
     touched.add(u.id);
   }
