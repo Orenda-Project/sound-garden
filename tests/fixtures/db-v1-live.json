@@ -1,0 +1,268 @@
+{
+ "note": "captured from a real play-through (onboarding, then L1.02 sittings A B C D X with a few deliberate misses) on the page that shipped before the weakness record",
+ "schema": {
+  "cards": {
+   "autoIncrement": false,
+   "indexes": [
+    {
+     "keyPath": "profileId",
+     "name": "profileId",
+     "unique": false
+    }
+   ],
+   "keyPath": "id"
+  },
+  "profiles": {
+   "autoIncrement": false,
+   "indexes": [],
+   "keyPath": "id"
+  },
+  "progress": {
+   "autoIncrement": false,
+   "indexes": [],
+   "keyPath": "id"
+  },
+  "settings": {
+   "autoIncrement": false,
+   "indexes": [],
+   "keyPath": "key"
+  }
+ },
+ "stores": {
+  "cards": [
+   {
+    "box": 4,
+    "due": 12,
+    "id": "pmx3jmry5:as",
+    "item": "as",
+    "kind": "real",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 4,
+    "due": 12,
+    "id": "pmx3jmry5:ast",
+    "item": "ast",
+    "kind": "pseudo",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 4,
+    "due": 12,
+    "id": "pmx3jmry5:at",
+    "item": "at",
+    "kind": "real",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 4,
+    "due": 11,
+    "id": "pmx3jmry5:letter:a",
+    "item": "letter:a",
+    "kind": "letter",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 5,
+    "due": 18,
+    "id": "pmx3jmry5:letter:s",
+    "item": "letter:s",
+    "kind": "letter",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 2,
+    "due": 5,
+    "id": "pmx3jmry5:letter:t",
+    "item": "letter:t",
+    "kind": "letter",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 2,
+    "due": 6,
+    "id": "pmx3jmry5:sat",
+    "item": "sat",
+    "kind": "real",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 1
+   },
+   {
+    "box": 4,
+    "due": 12,
+    "id": "pmx3jmry5:spell:at",
+    "item": "spell:at",
+    "kind": "spell",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   },
+   {
+    "box": 1,
+    "due": 5,
+    "id": "pmx3jmry5:spell:sat",
+    "item": "spell:sat",
+    "kind": "spell",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 1
+   },
+   {
+    "box": 4,
+    "due": 12,
+    "id": "pmx3jmry5:tas",
+    "item": "tas",
+    "kind": "pseudo",
+    "profileId": "pmx3jmry5",
+    "wrongRun": 0
+   }
+  ],
+  "profiles": [
+   {
+    "createdAt": 1796059801085,
+    "id": "pmx3jmry5",
+    "name": "Child 1",
+    "track": "A"
+   }
+  ],
+  "progress": [
+   {
+    "days": [
+     "2026-11-30"
+    ],
+    "doneSeen": [
+     "L1.02:A:A",
+     "L1.02:A:C",
+     "L1.02:A:D"
+    ],
+    "doneSeenInit": true,
+    "gardenSeen2": {
+     "L1.01": 0,
+     "L1.02": 2,
+     "L1.03": 0,
+     "L1.04": 0,
+     "L1.05": 0,
+     "L1.06": 0,
+     "L1.07": 0,
+     "L1.08": 0,
+     "L1.09": 0,
+     "L1.10": 0,
+     "L1.11": 0,
+     "L1.12": 0,
+     "L1.13": 0,
+     "L1.14": 0
+    },
+    "id": "pmx3jmry5",
+    "lessons": {
+     "L1.02": {
+      "correct": 5,
+      "judged": 7,
+      "mode": "tap",
+      "provisional": false,
+      "reteach": 1,
+      "state": "still_learning"
+     }
+    },
+    "sittingCount": 5,
+    "sittings": {
+     "L1.02:A:A": {
+      "at": 1796059824990,
+      "attempts": 1,
+      "check": null,
+      "correct": 3,
+      "done": true,
+      "judged": 3,
+      "mode": "tap",
+      "parked": false,
+      "passed": true,
+      "provisional": false,
+      "reteach": 0
+     },
+     "L1.02:A:B": {
+      "at": 1796059857988,
+      "attempts": 1,
+      "check": null,
+      "correct": 3,
+      "done": true,
+      "judged": 4,
+      "mode": "tap",
+      "parked": false,
+      "passed": false,
+      "provisional": false,
+      "reteach": 0
+     },
+     "L1.02:A:C": {
+      "at": 1796059930497,
+      "attempts": 1,
+      "check": null,
+      "correct": 9,
+      "done": true,
+      "judged": 9,
+      "mode": "tap",
+      "parked": false,
+      "passed": true,
+      "provisional": false,
+      "reteach": 0
+     },
+     "L1.02:A:D": {
+      "at": 1796059976162,
+      "attempts": 1,
+      "check": null,
+      "correct": 8,
+      "done": true,
+      "judged": 8,
+      "mode": "tap",
+      "parked": false,
+      "passed": true,
+      "provisional": false,
+      "reteach": 0
+     },
+     "L1.02:A:X": {
+      "at": 1796060015752,
+      "attempts": 1,
+      "check": "miss",
+      "correct": 5,
+      "done": true,
+      "judged": 7,
+      "mode": "tap",
+      "parked": false,
+      "passed": false,
+      "provisional": false,
+      "reteach": 1
+     }
+    },
+    "stickers": [
+     "\u2605",
+     "\u2665",
+     "\u2600",
+     "\u2618",
+     "\u266a"
+    ],
+    "village": [
+     "s",
+     "a",
+     "t"
+    ],
+    "words": [
+     "a",
+     "I"
+    ]
+   }
+  ],
+  "settings": [
+   {
+    "key": "active",
+    "value": "pmx3jmry5"
+   },
+   {
+    "key": "guideCardSeen",
+    "value": true
+   }
+  ]
+ },
+ "version": 1
+}

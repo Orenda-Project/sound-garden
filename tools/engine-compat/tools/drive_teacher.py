@@ -161,7 +161,7 @@ def main():
     sys.exit(1 if problems else 0)
 
 
-IDB = """async (store) => { const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+IDB = """async (store) => { const d = await new Promise((res, rej) => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   return await new Promise(res => { const r = d.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result); }); }"""
 
 

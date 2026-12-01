@@ -19,6 +19,7 @@ import { allSittings } from './path.js';
 import { lessonById } from './content.js';
 import { LOOKS, FAVS, applyLook, lookArt } from './buddy-look.js';
 import { hatchSplash } from './hatch.js';
+import { localDay } from './localday.js';
 
 // A round Back arrow, top left (the ear is top right). The hardware Back button presses it (native.js), so the two can never disagree.
 const backBtn = onclick => h('button', { class: 'onb-back', type: 'button', 'aria-label': 'Back', html: ICON.arrow, onclick: () => { stop(); onclick(); } });
@@ -233,7 +234,7 @@ async function finish(app, p, { skipped = false }) {
   const prog = await db.progress(p.id);
   const sticker = STICKERS[0];
   if (track === 'A' && !(prog.stickers || []).length) prog.stickers = [sticker];
-  const today = new Date().toISOString().slice(0, 10); prog.days = [...new Set([...(prog.days || []), today])];
+  const today = localDay(); prog.days = [...new Set([...(prog.days || []), today])];
   await db.saveProgress(prog);
   const first = allSittings(track)[0]; const lesson = first && lessonById(first.key.split(':')[0]);
   const go = btn('Go on', 'arrow', { class: 'btn primary next', say: 'ui:next', onclick: () => { mark('onboard', { step: 'go' }); app.home(); } });
