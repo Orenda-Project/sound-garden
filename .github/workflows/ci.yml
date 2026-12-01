@@ -17,6 +17,7 @@ jobs:
       - run: npm run build
       - run: node tools/size_budget.mjs
       - run: python3 tools/check_decodable.py
+      - run: python3 tools/check_pending.py
       - run: python3 tools/check_finch.py
       - run: python3 tools/engine-compat/tools/check_ph_keys.py
       - run: python3 tools/engine-compat/tools/check_practice_links.py
