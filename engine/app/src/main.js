@@ -61,6 +61,7 @@ const app = {
   grownups() { stop(); return guideHub(app); },                                  // the guide hub, behind the sum gate
   guide(key) { stop(); return key ? guideSection(app, key) : guideHub(app); },
   sayIt() { stop(); return sayItScreen(app, profile); },   // Sound it out (sayit.js)
+  helper() { stop(); return import('./helper/run.js').then(m => m.runHelper(app, profile)); },   // Practice my sounds (helper/, loaded when used)
   practice(o) { stop(); return practiceScreen(app, profile, o); },   // Practice hub (practice-hub.js)
   onboarding() { stop(); teacher.track(null); return onboarding(app); },
   async firstSitting(p) { profile = p; teacher.track(p.track); return app.sitting(allSittings(p.track)[0].key); },
