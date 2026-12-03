@@ -7,9 +7,9 @@ import { foilsFor } from './spell.js';
 
 const shuffle = a => [...a].sort(() => Math.random() - 0.5);
 
-export async function warmLetter(ctx, letter, known) {
+export async function warmLetter(ctx, letter, known, only = null) {   // only: the practice helper's contrast pair [letter, the one picked instead]
   const s = ctx.stage();
-  const pool = shuffle([letter, ...foilsFor(letter, known)]);   // taught letters only (plus the previewed s, a)
+  const pool = shuffle(only || [letter, ...foilsFor(letter, known)]);   // taught letters only (plus the previewed s, a)
   s.append(h('h2', {}, 'What does it say?'), h('div', { class: 'lettercard small' }, letter));
   const row = h('div', { class: 'options three' });
   let first = null, tries = 0, resolve; const done = new Promise(r => { resolve = r; });

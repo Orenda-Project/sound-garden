@@ -151,6 +151,7 @@ export async function home(app, profile) {
   }
   s.append(holdGate(() => askGrownup().then(ok => { if (ok) app.grownups(); })));
   app.mount(s);
+  import('./helper/entry.js').then(m => m.addHelperTile(app, profile, s)).catch(() => {});   // adds "Practice my sounds" only if a sound is still growing
   if (track === 'A') {
     const slot = s.querySelector('.scene-buddy .buddy-slot');
     buddy.dock(slot); applyLook(profile.buddyLook?.scarf); buddy.setStage(growthStage(prog)); buddy.arrive(); if (newItems && !isCalm()) buddy.emote('celebrating', null, 1700); else if (!isCalm()) setTimeout(() => buddy.emote('greeting', null, 1600), 500);

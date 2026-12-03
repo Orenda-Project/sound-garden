@@ -71,7 +71,9 @@ export function guideHub(app) {
   });
   const settings = h('button', { class: 'gd-topic', type: 'button', 'data-topic': 'settings', onclick: () => app.privacyInfo() },
     h('span', { class: 'gd-t' }, 'Settings and privacy'), h('span', { class: 'gd-b' }, 'Time limit, calm motion, and what the app stores.'), h('span', { class: 'gd-go', html: ICON.arrow }));
-  const page = frame(app, 'hub', GUIDE.title, h('p', { class: 'gd-intro' }, GUIDE.intro), h('div', { class: 'gd-topics' }, ...items, settings), teachCard(), printCard());   // PRINT-PRACTICE block 2/2 (card under the topic list)
+  const report = h('button', { class: 'gd-topic', type: 'button', 'data-topic': 'report', onclick: () => import('./helper/report.js').then(m => m.reportScreen(app)) },
+    h('span', { class: 'gd-t' }, 'How the sounds are going'), h('span', { class: 'gd-b' }, 'What each learner knows, what is still growing, and what to practise.'), h('span', { class: 'gd-go', html: ICON.arrow }));
+  const page = frame(app, 'hub', GUIDE.title, h('p', { class: 'gd-intro' }, GUIDE.intro), h('div', { class: 'gd-topics' }, ...items, report, settings), teachCard(), printCard());   // PRINT-PRACTICE block 2/2 (card under the topic list)
   // a parked lesson (2 failed checks) leaves a quiet note here: the learner went on, but this one needs a listening grown-up (pedagogy round 1, fix 2)
   (async () => {
     try {
