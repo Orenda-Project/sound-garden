@@ -6,7 +6,7 @@
   4. the code in engine/app/src/myturn/ makes no request to another site (no http(s):// string in a fetch/Worker/importScripts/import call) and the cache name
      is a sound-garden-... name that is neither sg-v1 nor sound-garden-code-*
   5. the service worker leaves /whistle/ alone (the page keeps those files in their own cache)
-  6. the switch is off by default: flag.js reads a stored setting that is missing on a fresh device, and the lesson screens only load myturn/ after listenOn()
+  6. the listening model is off by default (flag.js reads a stored setting that is missing on a fresh device); My turn is on by default; the lesson screens only load myturn/ after turnOn(); and only hear.js (the model's side) may import model.js / listen.js / match.js, and it is only loaded when listen is on
 Exit 1 on a problem."""
 import hashlib, json, pathlib, re, sys
 
@@ -52,12 +52,17 @@ if "includes('/whistle/')" in sw: bad.append('public/sw.js matches any path cont
 if "'sg-v1'" in (src / 'model.js').read_text(): bad.append('model.js names sg-v1')
 
 flag = (src / 'flag.js').read_text()
-if "db.setting(SETTING)" not in flag or "return !!" not in flag: bad.append('flag.js: the switch no longer defaults to off')
+if "db.setting(SETTING)" not in flag or "return !!" not in flag: bad.append('flag.js: the listening model switch no longer defaults to off')
+if "db.setting(TURN_SETTING)) !== false" not in flag: bad.append('flag.js: My turn no longer defaults to on')
+for f in ('index.js', 'turn.js', 'rec.js', 'toggle.js'):
+    if re.search(r"^import .* from '\./(model|listen|match)\.js'", (src / f).read_text(), re.M): bad.append(f'myturn/{f} imports the model code statically; only hear.js may')
+idx = (src / 'index.js').read_text()
+if re.search(r"import\('\./hear\.js'\)", idx) and "listen ? await import('./hear.js')" not in idx: bad.append("myturn/index.js loads hear.js when the listening model is off")
 for rel in ('engine/app/src/screens/meetsound.js', 'engine/app/src/screens/blend.js'):
     t = (R / rel).read_text()
     for m in re.finditer(r"import\('\.\./myturn/index\.js'\)", t):
         before = t[max(0, m.start() - 160):m.start()]
-        if 'listenOn()' not in before: bad.append(f'{rel}: myturn/index.js is loaded without asking listenOn() first')
+        if 'turnOn()' not in before: bad.append(f'{rel}: myturn/index.js is loaded without asking turnOn() first')
     if re.search(r"^import .* from '\.\./myturn/(?!flag)", t, re.M): bad.append(f'{rel}: a static import of myturn/ other than flag.js')
 
 for b in bad: print('HIT', b)

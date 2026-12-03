@@ -32,6 +32,13 @@ def step(page, wrong, state):
     time.sleep(0.12)
     if page.locator('#teacher-start, .startbtn').count(): page.locator('.startbtn').first.click(); return None
     if page.locator('.endscreen').count(): return 'end'
+    mt = page.locator('.mt')                                     # My turn (on by default): tap the microphone, say it, "I said it right"; no microphone = the old buttons come back
+    if mt.count():
+        st = mt.first.get_attribute('data-state')
+        if st == 'ready' and page.locator('.mt-mic').is_visible(): page.click('.mt-mic'); return None
+        if st == 'listening': time.sleep(1.2); page.click('.mt-stop'); return None
+        if st == 'choose': page.click('.mt-right'); return None
+        if st in ('asking', 'hearing', 'confirmed', 'repair'): return None
     if page.locator('button.lettercard:not(.small)').count(): page.click('button.lettercard:not(.small)'); time.sleep(0.2)
     if page.locator('canvas.trace').count():
         tg = page.evaluate('window.__engine.traceGuide'); cv = page.locator('canvas.trace').bounding_box()

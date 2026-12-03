@@ -10,9 +10,6 @@ import { h, btn } from '../ui.js';
 import { stop, mark, wait } from '../audio.js';
 import { teacher } from '../teacher.js';
 import * as rec from './rec.js';
-import * as listen from './listen.js';
-import { model } from './model.js';
-import { judgeHeard, usable } from './match.js';
 
 const MAX_MS = { sound: 4000, word: 5000 };
 const TRIES = 2;   // a word: the first go and one more
@@ -28,7 +25,8 @@ const NOTE = {
 // returns { el, done: Promise<{outcome, heard?}>, dispose() }
 export function turn(opts) {
   const { kind, track, word } = opts;
-  const machine = kind === 'word' && !!word && opts.machine !== false;
+  const hear = opts.hear || null;   // hear.js, passed in only when the listening model is switched on; absent = the learner hears themselves and chooses
+  const machine = !!hear && kind === 'word' && !!word && opts.machine !== false;
   const label = track === 'A' ? 'My turn' : kind === 'word' ? 'Tap and say the word' : 'Tap and say it';
   const mic = btn(label, 'mic', { class: 'btn primary myturn mt-mic', type: 'button', 'aria-label': label, say: 'ui:yourTurn' });   // hold to hear: "Now you try."
   const stopBtn = btn('Done', 'check', { class: 'btn primary mt-stop', type: 'button', hidden: true, 'aria-label': 'I finished saying it' });   // "Done" has no clip yet (plan/falou-gauntlet/audio-needed-myturn.json): the icon carries it until then
@@ -87,15 +85,15 @@ export function turn(opts) {
     mark('my-turn', { step: 'stop', kind, word, ms: Math.round(t.ms), bytes: t.size });
     if (!t.size) return fallback('error');
     const t0 = performance.now();
-    const heard = machine ? analyse(t) : Promise.resolve({ heard: 'skipped', why: 'sound' });
+    const heard = machine ? hear.analyse(t, word) : Promise.resolve({ heard: 'skipped', why: hear ? 'sound' : 'nomodel' });
     // the teacher's clip, then the learner's own voice right after it
     await opts.teach();
     await wait(250);
     await t.play();
     if (closed) return;
     // the answer is waited for only up to the device's time limit (counted from the end of the take)
-    const lim = listen.limits().run;
-    const r = await Promise.race([heard, new Promise(res => setTimeout(() => res({ heard: 'skipped', why: 'slow' }), Math.max(0, lim - (performance.now() - t0))))]);
+    const lim = machine ? hear.limit() : 0;
+    const r = machine ? await Promise.race([heard, new Promise(res => setTimeout(() => res({ heard: 'skipped', why: 'slow' }), Math.max(0, lim - (performance.now() - t0))))]) : await heard;
     if (closed) return;
     if (machine) mark('heard', { word, result: r.heard, text: r.text, ms: r.ms, why: r.why });   // the session trace only, for now
     if (r.heard === 'expected') {
@@ -121,22 +119,6 @@ export function turn(opts) {
       again.querySelector('.bl').textContent = 'Again';
     }
     mark('my-turn', { step: 'choose', kind, word, tries });
-  }
-
-  // decode the take, run the listener. Never throws: the answer is always one of expected | other | nothing | skipped
-  async function analyse(t) {
-    try {
-      const pcm = await t.pcm();
-      if (!pcm) return { heard: 'skipped', why: 'decode' };
-      if (!usable(pcm)) return { heard: 'nothing', why: 'quiet' };
-      if (!(await model.installed())) return { heard: 'skipped', why: 'nomodel' };
-      const r = await listen.transcribe(pcm);
-      if (import.meta.env.DEV || import.meta.env.VITE_SG_TEST === '1') {   // test builds only: ?listenhear=<word> replaces what the model heard (the model still runs)
-        const forced = new URLSearchParams(location.search).get('listenhear');
-        if (forced) r.text = forced;
-      }
-      return { heard: judgeHeard(r, word), text: r.text, ms: r.ms };
-    } catch (e) { return { heard: 'skipped', why: e && e.slow ? 'slow' : 'error' }; }
   }
 
   mic.addEventListener('click', press);

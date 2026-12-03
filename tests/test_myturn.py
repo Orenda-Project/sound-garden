@@ -346,8 +346,35 @@ def test_sound_turn_without_microphone_keeps_the_old_buttons(make):
 
 # ---------------------------------------------------------------------------------------------------------------- the switch
 
-def test_switch_off_is_today(make, builds):
-    app = make('sat.wav', flags='')                                       # no ?listen flag, nothing stored
+def no_model_traffic(app, pg, builds):
+    """Nothing of the listening model was asked for: no listening file, no model/listener code chunk, no listening cache."""
+    man = json.load(open(builds['a'] / 'asset-manifest.json'))
+    urls = [u for _, u in app.requests]
+    assert not [u for u in urls if '/whistle/' in u], 'no listening file was requested'
+    for k in ('hear', 'model', 'listen', 'match'):
+        chunk = '/' + man[f'engine/app/src/myturn/{k}.js']['file'] if f'engine/app/src/myturn/{k}.js' in man else None
+        assert not chunk or not [u for u in urls if u.endswith(chunk)], f'the listening code ({k}.js) was not even loaded'
+    assert CACHE not in cache_names(pg)
+
+
+def test_fresh_learner_sees_my_turn_and_no_model_download(make, builds):
+    app = make('sat.wav', flags='')                                       # no flags, nothing stored: a fresh device
+    pg = app.open(); app.sitting(SOUND_SITTING)
+    advance(pg, '.mt')
+    assert pg.locator('.mt-mic').is_visible() and not pg.locator('.sm-tick').is_visible(), 'My turn is there by default'
+    assert pg.evaluate("navigator.permissions.query({name: 'microphone'}).then(s => s.state)") == 'prompt', 'the microphone is not asked for until the learner taps it'
+    pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    pg2 = pg; app.sitting(WORD_SITTING); advance(pg2, '.mt, .saidit')
+    assert pg.locator('.mt').count() == 1
+    say(pg)                                                               # a whole word with the model off: hear yourself and choose
+    pg.wait_for_selector('.mt[data-state=choose]'); assert pg.locator('.mt-right').is_visible()
+    assert not app.trace('heard'), 'no machine judgement without the model'
+    pg.click('.mt-right'); pg.wait_for_selector('.options', timeout=20000)
+    no_model_traffic(app, pg, builds)
+
+
+def test_my_turn_switched_off_is_the_old_buttons(make, builds):
+    app = make('sat.wav', flags='myturn=0')
     pg = app.open(); app.sitting(SOUND_SITTING)
     advance(pg, '.sm-pill')
     assert pg.locator('.mt').count() == 0 and pg.locator('.sm-tick').is_visible() and pg.locator('.sm-again').is_visible()
@@ -356,22 +383,58 @@ def test_switch_off_is_today(make, builds):
     assert pg.locator('.mt').count() == 0 and pg.locator('.saidit').is_visible()
     pg.click('.saidit'); pg.wait_for_selector('.options')
     assert not app.turns() and not app.trace('heard'), 'the feature left no trace'
-    # nothing new was downloaded: no listening file, no listening code, no listening cache, no microphone asked for
-    man = json.load(open(builds['a'] / 'asset-manifest.json'))
-    chunk = '/' + man['engine/app/src/myturn/index.js']['file']
-    urls = [u for _, u in app.requests]
-    assert not [u for u in urls if '/whistle/' in u], 'no listening file was requested'
-    assert not [u for u in urls if u.endswith(chunk)], 'the listening code was not even loaded'
-    assert CACHE not in cache_names(pg)
+    no_model_traffic(app, pg, builds)
     assert pg.evaluate("navigator.permissions.query({name: 'microphone'}).then(s => s.state)") == 'prompt'
 
 
-def test_listen_zero_beats_a_stored_switch(make):
+def test_stored_my_turn_off_is_kept(make):
+    app = make('sat.wav', flags='')
+    pg = app.open()
+    pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: 'myTurn', value: false }); t.oncomplete = () => res(1); }; })""")
+    app.sitting(WORD_SITTING); advance(pg, '.saidit')
+    assert pg.locator('.mt').count() == 0
+
+
+def test_listen_zero_keeps_my_turn_but_no_model(make, builds):
     app = make('sat.wav', flags='listen=0')
     pg = app.open()
     pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: 'myTurnListen', value: true }); t.oncomplete = () => res(1); }; })""")
-    app.sitting(WORD_SITTING); advance(pg, '.saidit')
-    assert pg.locator('.mt').count() == 0
+    app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
+    assert pg.locator('.mt').count() == 1
+    no_model_traffic(app, pg, builds)
+
+
+def test_device_where_listening_was_already_on_keeps_it(make):
+    app = make('sat.wav', flags='')                                       # no ?listen flag: only the stored setting says so
+    pg = app.open()
+    pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: 'myTurnListen', value: true }); t.oncomplete = () => res(1); }; })""")
+    app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
+    assert pg.locator('.mt').count() == 1
+    app.wait_step('loaded', 90)                                           # the listening model was fetched and loaded, as before
+
+
+def test_full_level_1_lesson_with_my_turn_and_one_turn_per_step_type(make, builds):
+    """L1.04 end to end (sittings A, B, C) with the default My turn and a working microphone. Every sitting finishes; each sitting gives at most one
+    My turn for a sound and one for a word, so it does not feel repetitive; the listening model is never touched."""
+    import play
+    app = make('sat.wav', flags='')
+    pg = app.open(first_run=True)
+    for key in ('L1.04:A:A', 'L1.04:A:B', 'L1.04:A:C'):
+        assert play.play_sitting(pg, key, secs=240)
+        ends = [e for e in app.turns() if e.get('step') == 'end']
+        per = {}
+        for e in ends: per[e['kind']] = per.get(e['kind'], 0) + 1
+        assert all(n <= 1 for n in per.values()), f'{key}: more than one My turn per step type in a sitting: {per}'
+    no_model_traffic(app, pg, builds)
+
+
+def test_my_turn_asks_for_the_microphone_only_on_the_tap(make):
+    """A page load, a whole sitting's screens and the old buttons never ask; only the mic tap does (checked with a getUserMedia counter)."""
+    app = make('sat.wav', flags='', init_script="window.__gum = 0; const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); navigator.mediaDevices.getUserMedia = (...a) => { window.__gum++; return g(...a); };")
+    pg = app.open(); app.sitting(SOUND_SITTING); advance(pg, '.mt')
+    assert pg.evaluate('window.__gum') == 0
+    pg.click('.mt-mic'); pg.wait_for_selector('.mt[data-state=listening]')
+    assert pg.evaluate('window.__gum') == 1
 
 
 def test_grownup_switch_downloads_with_progress_and_can_be_deleted(make):
@@ -379,7 +442,7 @@ def test_grownup_switch_downloads_with_progress_and_can_be_deleted(make):
     pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
     pg.evaluate("() => { window.__engine.app.privacyInfo(); }"); pg.wait_for_selector('.privacy')
     assert 'does not use the internet' in pg.inner_text('.priv-notdo')
-    assert not pg.locator('#listen-on').is_checked()
+    assert not pg.locator('#listen-on').is_checked() and pg.locator('#myturn-on').is_checked(), 'My turn on, the model off, by default'
     assert CACHE not in cache_names(pg) and not [1 for _, u in app.requests if '/whistle/' in u]
     pg.evaluate("""() => { window.__prog = []; new MutationObserver(() => { const p = document.querySelector('.lis-box progress'); if (p) window.__prog.push(p.value); }).observe(document.body, { subtree: true, attributes: true, childList: true }); }""")
     pg.click('label[for=listen-on]')
@@ -431,3 +494,15 @@ def test_works_offline_after_first_load(make):
     assert heard['result'] in ('expected', 'other') and heard['text'] and heard['ms'] is not None, heard
     assert not [1 for m, u in app.requests[before:] if '/whistle/' in u], 'offline: no request for the listening files was needed'
     assert not app.errors, app.errors
+
+
+def test_grownup_can_turn_my_turn_off(make):
+    app = make("sat.wav", flags="")
+    pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector(".home")
+    pg.evaluate("() => { window.__engine.app.privacyInfo(); }"); pg.wait_for_selector(".privacy")
+    wait_until(lambda: pg.locator("#myturn-on").is_checked(), 10, "My turn shows on by default")
+    pg.click("label[for=myturn-on]")
+    wait_until(lambda: "record or listen" in pg.inner_text(".priv-notdo"), 10, "privacy line back to does-not-record")
+    pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector(".home")
+    app.sitting(SOUND_SITTING); advance(pg, ".sm-pill")
+    assert pg.locator(".mt").count() == 0 and pg.locator(".sm-tick").is_visible()
