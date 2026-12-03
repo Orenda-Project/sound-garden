@@ -1,13 +1,60 @@
 {
  "model": "FLUX.2 klein 4B, Apache 2.0 (huggingface.co/black-forest-labs/FLUX.2-klein-4B, ungated); 4 steps, 768 px, 4 seeds per word, four existing pictures (cup, bag, hat, pen) as style references",
  "method": "Blind critic (Haiku): each word's proposals mixed with the same number of existing pictures, shuffled, numbered only. The critic names the object a 5-year-old would call it and says whether it is from the same set. A proposal passes when the named object is the word (or a close synonym) and it is not singled out as a different set. Round 1 was before the cut-out was fixed (floor shadows, pale colours); round 2 after.",
- "wired": {"cape": "cape_1", "flag": "flag_1", "mop": "mop_1", "mud": "mud_1", "rock": "rock_1", "tape": "tape_2", "twig": "twig_0"},
- "round2_pass": {"cape": [0, 1, 2, 3], "flag": [0, 1, 2, 3], "mop": [0, 1, 2, 3], "mud": [0, 1, 2, 3], "rock": [0, 1, 2, 3], "tape": [2], "twig": [0, 1], "van": []},
+ "wired": {
+  "flag": "flag_1",
+  "mop": "mop_1",
+  "rock": "rock_1",
+  "tape": "tape_2",
+  "twig": "twig_0"
+ },
+ "round2_pass": {
+  "cape": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "flag": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "mop": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "mud": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "rock": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "tape": [
+   2
+  ],
+  "twig": [
+   0,
+   1
+  ],
+  "van": []
+ },
  "rejected": {
   "van": "round 2: every seed read as a small car, not a van (a child would say car, and car is its own word)",
   "smoke": "round 1: read as a box or a house; the chimney is lost at 256 px",
   "fog": "round 1: read as a cloud (cloud is its own word); pale on cream",
   "mug": "round 1 passed, but it is a near copy of the existing cup picture; both words can appear in one choice round",
-  "wax": "round 1 passed as a candle; a child would say candle, not wax"
+  "wax": "round 1 passed as a candle; a child would say candle, not wax",
+  "mud": "review: a glossy brown mound reads as chocolate or worse to a child; word shows no picture, as before",
+  "cape": "review: an orange cone with a bow and no wearer reads as a lampshade; word shows no picture, as before"
  }
 }

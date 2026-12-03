@@ -24,5 +24,6 @@
 .promise-b li .icon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); display: grid; place-items: center; } .promise-b li .icon svg { width: 24px; height: 24px; color: var(--primary); }
 .promise-b .btn.primary { margin: auto 24px 0; width: calc(100% - 48px); height: 68px; font-size: 22px; }
 
-/* Track B home: white words on the pale sky had about 2:1. A soft dark-teal scrim over the top of the scene lifts them to 4.5:1 without painting the sky a different colour. */
-.b-head::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(12, 64, 58, .66), rgba(12, 64, 58, .38) 60%, rgba(12, 64, 58, 0)); }
+/* Track B home: white words on the pale sky had about 2:1. A soft dark-teal pill behind each line lifts them past 4.5:1 and leaves the scene and the sun bright. */
+.b-hero .eyebrow, .b-hero .num.soon, .b-head .homehdr .brand { display: block; width: fit-content; padding: 6px 14px; border-radius: 18px; background: rgba(14, 66, 60, .72); text-shadow: none; }
+.b-hero .eyebrow { margin-bottom: 8px; border-radius: 999px; } .b-head .homehdr .brand { display: inline-block; }

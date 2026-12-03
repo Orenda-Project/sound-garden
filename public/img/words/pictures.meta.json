@@ -4933,15 +4933,6 @@
   "ambiguous": false,
   "must_show_action": false
  },
- "mud": {
-  "type": "word",
-  "count": 1,
-  "levels": [
-   1
-  ],
-  "ambiguous": false,
-  "must_show_action": false
- },
  "flag": {
   "type": "word",
   "count": 1,
@@ -4965,15 +4956,6 @@
   "count": 1,
   "levels": [
    2
-  ],
-  "ambiguous": false,
-  "must_show_action": false
- },
- "cape": {
-  "type": "word",
-  "count": 1,
-  "levels": [
-   3
   ],
   "ambiguous": false,
   "must_show_action": false

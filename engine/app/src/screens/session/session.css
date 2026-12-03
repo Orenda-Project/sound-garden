@@ -50,7 +50,7 @@
 details.ss-card summary { font-weight: 650; cursor: pointer; }
 
 /* Library header: the child look puts the Home button on the scene as a round overlay; the Library has no scene, so keep it in the flow with its own words (unslop-ui pass: layout) */
-:is(.track-A, .track-B).ss-library .homehdr { position: static; padding: 16px 0 0; flex-wrap: nowrap; justify-content: flex-start; gap: 16px; }
+:is(.track-A, .track-B).ss-library .homehdr { position: static; padding: 16px 70px 0 0; flex-wrap: nowrap; justify-content: flex-start; gap: 16px; }   /* 70 px on the right keeps the row clear of the fixed ear button, as style.css:161 does */
 :is(.track-A, .track-B).ss-library .homehdr .brand { position: static; width: auto; height: auto; clip: auto; clip-path: none; overflow: visible; margin: 0; font: 600 1.5rem var(--display); }
 :is(.track-A, .track-B).ss-library .homehdr .btn.ghost { width: auto; min-width: 48px; padding: 0 18px; margin-left: 0; opacity: 1; }
 /* touch targets (44 px): the Coming chip, the details summary, a word tapped while picking where the learner read to */
