@@ -1,16 +1,36 @@
-// The switch for My turn with a microphone. OFF by default. On when a grown-up ticks it in the grown-up area (stored as the setting `myTurnListen`),
-// or, in a dev or TEST build only (never in the build that ships), ?listen=1 in the page address (?listen=0 forces it off). A link shared with ?listen=1
-// does nothing on the live site. With it off, nothing in this folder is loaded and nothing is downloaded.
-// This file is the only part of the feature the lesson screens import directly; everything else is fetched on demand after the switch is on.
+// The two switches for My turn. Each can be turned off by a grown-up in "Settings and privacy".
+//   turnOn()   "My turn" (record yourself, hear the teacher then yourself, tap "I said it right" or "Again"). ON by default, for everyone (owner decision 2026-12-01).
+//              Stored as the setting `myTurn`; only an explicit false (a grown-up unticked it) turns it off. The microphone is asked for only when the learner taps it.
+//   listenOn() "Listen with the model" (the on-device listening model, about 17 MB). OFF by default. On when a grown-up ticks it in the grown-up area
+//              (stored as `myTurnListen`; a device where it was already ticked keeps it). With it off nothing is downloaded and no model code is loaded.
+// In a dev or TEST build only (never in the build that ships): ?listen=1 / ?listen=0 force the model switch, ?myturn=0 forces My turn off.
+// A link shared with these flags does nothing on the live site.
+// This file is the only part of the feature the lesson screens import directly; everything else is fetched on demand.
 import * as db from '../db.js';
 
 export const SETTING = 'myTurnListen';
+export const TURN_SETTING = 'myTurn';
+
+const testBuild = () => import.meta.env.DEV || import.meta.env.VITE_SG_TEST === '1';
 
 // true | false | null (no flag in the address)
-export function urlFlag(search = location.search) {
-  if (!(import.meta.env.DEV || import.meta.env.VITE_SG_TEST === '1')) return null;   // the live build has no page flags
-  const v = new URLSearchParams(search).get('listen');
+export function urlFlag(search = location.search, name = 'listen') {
+  if (!testBuild()) return null;   // the live build has no page flags
+  const v = new URLSearchParams(search).get(name);
   return v === '1' ? true : v === '0' ? false : null;
+}
+
+export async function turnOn() {
+  if (import.meta.env.VITE_ARTIFACT === '1') return false;   // the claude.ai viewer copy has no microphone turn
+  const u = urlFlag(location.search, 'myturn');
+  if (u !== null) return u;
+  try {
+    const v = await db.setting(TURN_SETTING);
+    if (v !== undefined) return v !== false;   // an explicit My turn choice always wins
+    // one-time migration: a grown-up who unticked the OLD single switch (stored myTurnListen === false) keeps My turn off. Unset or true: on.
+    if ((await db.setting(SETTING)) === false) { await db.setting(TURN_SETTING, false); return false; }
+    return true;
+  } catch { return true; }
 }
 
 export async function listenOn() {

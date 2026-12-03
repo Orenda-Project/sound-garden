@@ -1,29 +1,12 @@
 // The two places a lesson screen gets a microphone turn. Both return null (and touch nothing) when this browser cannot record, so the screen stays exactly
-// as it was. Loaded with import() only after listenOn() (flag.js) said yes.
+// as it was. Loaded with import() only after turnOn() (flag.js) said yes. The listening model (hear.js) is loaded from here ONLY when the caller says
+// `listen` (listenOn() said yes); with it off, no model, listener or matcher code is fetched.
+// One turn per kind (sound, word) per sitting: ctx is made once per sitting, so ctx.myTurns counts them. Later screens keep the old buttons.
 import { turn } from './turn.js';
 import { micSupport } from './rec.js';
-import { model } from './model.js';
-import * as listen from './listen.js';
-import { urlFlag } from './flag.js';
 import { entry } from '../content.js';
 import { play, wait, mark, has } from '../audio.js';
 import { teacher } from '../teacher.js';
-
-let tried = false;
-// get the listener ready in the background: load it if the files are kept; if they are not (the test flag, or a download that failed earlier) try
-// to fetch them once per visit. Never blocks, never shows an error: a turn that finds no listener is "hear yourself and choose".
-export async function preload() {
-  try {
-    if (!(await model.installed())) {
-      if (tried || navigator.onLine === false) return;
-      tried = true;
-      mark('my-turn', { step: 'download', flag: urlFlag() });
-      await model.install();
-    }
-    await listen.ensure();
-    mark('my-turn', { step: 'loaded', ms: listen.state().initMs });
-  } catch (e) { mark('my-turn', { step: 'load-failed', why: (e && e.code) || String(e && e.message) }); }
-}
 
 // every finished My turn goes into the weakness record through ctx.log (PR 7's event path), never waiting and never blocking the lesson:
 //   a word the listener confirmed -> a 'heard' event with src 'machine' (positive evidence; learner.js does not take it as proof of "knows it")
@@ -36,16 +19,19 @@ function logResult(ctx, t, { word, pid, machine }) {
   }).catch(() => {});
 }
 
-function usableMic(kind) {
+function usableMic(ctx, kind) {
+  ctx.myTurns = ctx.myTurns || new Set();
+  if (ctx.myTurns.has(kind)) { mark('my-turn', { step: 'skipped', kind, why: 'once-per-sitting' }); return false; }
   const s = micSupport();
   if (!s.ok) mark('my-turn', { step: 'unsupported', kind, reason: s.reason });
+  else ctx.myTurns.add(kind);
   return s.ok;
 }
 
 // single sounds (meetsound.js, the "Your turn" beat): record, hear the teacher's clip then yourself, choose. No machine judgement.
 //   pill and row are the screen's own "say it" pill and its tick / again buttons; they are put back (row) if there is no microphone.
 export function mountSound(ctx, s, { pid, pill, row, teach }) {
-  if (!usableMic('sound')) return null;
+  if (!usableMic(ctx, 'sound')) return null;
   const t = turn({ kind: 'sound', track: ctx.track, pid, teach, ack: () => teacher.ack('sound'), fallback: [row] });
   s.querySelectorAll('.sm-wave:not(.mt-wave)').forEach(w => { w.hidden = true; });
   logResult(ctx, t, { pid });
@@ -55,12 +41,13 @@ export function mountSound(ctx, s, { pid, pill, row, teach }) {
 
 // a whole word (blend.js, after the letters were tapped): same turn; a real word may be confirmed by the listener.
 //   said and selfreport are the screen's own "I said it" button and its note; they come back if there is no microphone.
-export function mountWord(ctx, s, { word, kind, spans, said, selfreport }) {
-  if (!usableMic('word')) return null;
+export async function mountWord(ctx, s, { word, kind, spans, said, selfreport, listen = false }) {
+  if (!usableMic(ctx, 'word')) return null;
+  const hear = listen ? await import('./hear.js') : null;   // the listening model: only when a grown-up switched it on
   const e = entry(word);
   const light = on => spans.forEach(x => x.classList.toggle('hl', on));
   const t = turn({
-    kind: 'word', track: ctx.track, word, machine: kind === 'real',   // made-up words are not judged: the model leans towards real words
+    hear, kind: 'word', track: ctx.track, word, machine: kind === 'real',   // made-up words are not judged: the model leans towards real words
     teach: () => play(`w:${word}`),
     // no red, no "wrong": the sounds one at a time under the highlighter, then the sounds slid together
     async repair() {
@@ -75,6 +62,6 @@ export function mountWord(ctx, s, { word, kind, spans, said, selfreport }) {
   logResult(ctx, t, { word, machine: kind === 'real' });
   said.hidden = true; if (selfreport) selfreport.hidden = true;
   said.before(t.el);
-  preload();
+  if (hear) hear.preload();
   return t;
 }

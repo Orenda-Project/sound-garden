@@ -8,13 +8,13 @@ TRACK = "(() => { const g = navigator.mediaDevices.getUserMedia.bind(navigator.m
 LIVE = "window.__streams.flatMap(s => s.getTracks()).map(t => t.readyState)"
 
 
-# 1. a shared link must not switch listening on or start a download on the live site
+# 1. (My turn is now on by default; the flag still must not touch the model) a shared link must not switch listening on or start a download on the live site
 def test_live_build_ignores_the_listen_flag(prodbuild, pw):
     s = Site(prodbuild)
     try:
         app = App(pw, s, 'sat.wav', flags='listen=1&listenhear=sat&listenlimit=1')
-        pg = app.open(); app.sitting(WORD_SITTING); advance(pg, '.saidit')
-        assert pg.locator('.mt').count() == 0 and pg.locator('.saidit').is_visible()
+        pg = app.open(); app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
+        assert pg.locator('.mt').count() == 1, 'My turn is on by default in the live build, flag or no flag'
         time.sleep(1)
         assert not [u for _, u in app.requests if '/whistle/' in u], 'nothing was downloaded'
         assert CACHE not in cache_names(pg) and not app.turns()

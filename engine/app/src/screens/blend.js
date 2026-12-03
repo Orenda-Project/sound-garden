@@ -7,7 +7,7 @@ import { gate, printedWord } from '../gate.js';
 import { teacher } from '../teacher.js';
 import { btn } from '../ui.js';
 import * as db from '../db.js';
-import { listenOn } from '../myturn/flag.js';   // My turn with a microphone: off by default, loaded only when switched on
+import { turnOn, listenOn } from '../myturn/flag.js';   // My turn with a microphone: on by default (a grown-up can switch it off); the listening model: off by default
 
 export async function blendOne(ctx, item, { model = false } = {}) {
   const e = entry(item.w);
@@ -42,8 +42,9 @@ export async function blendOne(ctx, item, { model = false } = {}) {
   const said = btn('I said it', 'mic', { class: 'btn primary saidit', say: 'ui:saidIt' });
   s.append(said, h('p', { class: 'selfreport' }, 'self-report: the app does not hear you'));
   const tapped = new Promise(r => said.addEventListener('click', r, { once: true }));   // listen BEFORE the prompt: a tap during "Now slide the sounds together" counts
-  // switch on: the learner records the word; a real word may be confirmed on the device (myturn/). No microphone: the self-report above stays as it is.
-  const mine = item.kind !== 'syllable' && (await listenOn()) ? (await import('../myturn/index.js')).mountWord(ctx, s, { word: item.w, kind: item.kind, spans, said, selfreport: s.querySelector('.selfreport') }) : null;
+  // My turn (on unless a grown-up switched it off): the learner records the word; with the listening model on too, a real word may be confirmed on the device (myturn/).
+  // The microphone is asked for only when the learner taps it. No microphone (or already had a turn this sitting): the self-report above stays as it is.
+  const mine = item.kind !== 'syllable' && (await turnOn()) ? await (await import('../myturn/index.js')).mountWord(ctx, s, { word: item.w, kind: item.kind, spans, said, selfreport: s.querySelector('.selfreport'), listen: await listenOn() }) : null;
   await ctx.instruct('ui:blendSay', { nudge: 'ui:idleSay', hint: () => teacher.point(mine ? mine.el.querySelector('.mt-mic') : said) });
   await (mine ? mine.done : tapped);
   mark('said-it', { word: item.w });
