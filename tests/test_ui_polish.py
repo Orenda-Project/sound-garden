@@ -111,8 +111,16 @@ def test_landing_eyebrow_does_not_leave_a_lone_ups(browser, site, builds):
         last = pg.evaluate("""() => { const n = document.querySelector('.landing .eyebrow').firstChild, r = document.createRange(), lines = {}; const t = n.textContent;
           for (let i = 0; i < t.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const k = Math.round(r.getBoundingClientRect().top); lines[k] = (lines[k] || '') + t[i]; }
           const ks = Object.keys(lines).map(Number).sort((a, b) => a - b); return lines[ks[ks.length - 1]].trim(); }""")
-        assert len(last) >= 8 and last != 'ups', (width, last)
+        assert ' ' in last and len(last) >= 8, (width, last)        # the last line holds at least two words (it ended on a lone "grown-ups")
         ctx.close()
+
+
+def test_sound_it_out_has_no_brown_and_keeps_contrast():
+    css = (ROOT / 'engine/app/src/sayit.css').read_text()
+    for brown in ('#3A2619', '#6B5646'): assert brown not in css, brown                       # house rule: no brown
+    ink = re.search(r'--sy-ink:(#[0-9A-Fa-f]{6})', css)[1]; soft = re.search(r'--sy-soft:(#[0-9A-Fa-f]{6})', css)[1]
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    for c in (ink, soft): assert contrast(rgb(c), (255, 251, 243)) >= 4.5, c                  # on the Sound it out paper
 
 
 def test_lesson_text_one_step_larger():
