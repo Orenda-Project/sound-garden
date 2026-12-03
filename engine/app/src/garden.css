@@ -27,7 +27,7 @@
 .garden-home .garden-title { position: relative; z-index: 2; margin: 0; padding: 20px 20px 0; font: 700 34px/1 var(--display); color: #12330F; text-shadow: 0 2px 0 rgba(255,255,255,.55); }
 .garden-home .garden-sub { position: relative; z-index: 2; margin: 6px 20px 0; font: 700 17px/1.2 var(--display); color: #12330F; }
 .garden-levels { position: relative; z-index: 2; display: flex; gap: 8px; margin: 12px 20px 0; }
-.lvchip { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--hero-edge, #2F7D32); background: #FFFDF6; color: #12330F; font: 800 17px/1 var(--display); cursor: pointer; }
+.lvchip { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--hero-edge, #2F7D32); background: #FFFDF6; color: #12330F; font: 800 17px/1 var(--display); cursor: pointer; }
 .lvchip.on { background: #4CB82B; box-shadow: 0 3px 0 #2F7D32; }
 .lvchip.shut { opacity: .55; border-style: dashed; }
 .garden-yard { position: absolute; z-index: 1; left: 0; right: 0; top: 140px; bottom: 56px; }

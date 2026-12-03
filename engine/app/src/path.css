@@ -29,7 +29,7 @@
 .track-A .opt-pick.generic .bl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .track-A .opt-pick.generic .bi { margin: 0; } .track-A .opt-pick.generic svg { width: 34px; height: 34px; stroke-width: 4; }
 .track-A .opt-pick.generic { min-height: 56px; }
-.track-A .btn.skip, .track-A .onb-skip .btn { font-size: .8rem; font-weight: 600; color: var(--muted); min-height: 48px; padding: 6px 14px; --lip: transparent; background: transparent; }
+.track-A .btn.skip, .track-A .onb-skip .btn { font-size: .875rem; font-weight: 700; color: var(--ink); min-height: 48px; padding: 6px 16px; --lip: transparent; background: rgba(255, 253, 246, .92); border-radius: 999px; position: relative; z-index: 3; }   /* a pill, so it reads over the flower in the corner */
 .track-A .btn.skip .bi svg, .track-A .onb-skip .btn .bi svg { width: 26px; height: 26px; }
 /* a wrong card keeps its picture or speaker at full strength: "try again", not "failed" */
 .opt.wrong .opt-play, .opt.wrong .picture, .opt.wrong .picture img, .opt.wrong .pic-glyph, .opt.wrong .pic-word, .opt.wrong .picture-gap { opacity: 1; filter: none; }

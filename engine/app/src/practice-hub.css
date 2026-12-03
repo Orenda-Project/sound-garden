@@ -79,7 +79,7 @@
 .ph-print { background:transparent; } .ph-print summary::-webkit-details-marker { display:none; }
 .ph-print summary { margin-bottom:0; } .ph-print[open] summary { border-bottom-left-radius:8px; border-bottom-right-radius:8px; }
 .ph-prints { display:flex; flex-wrap:wrap; gap:8px; padding:12px 6px 4px; }
-.ph-pchip { display:inline-flex; align-items:center; min-height:48px; padding:0 16px; border-radius:16px; font:700 16px/1 var(--ph-ui); color:var(--ph-hero); background:#fff; text-decoration:none; box-shadow:0 3px 0 var(--ph-edge); } .ph-pchip.all { background:var(--ph-tint); }
+.ph-pchip { display:inline-flex; align-items:center; min-height:48px; padding:0 16px; border-radius:16px; font:700 16px/1 var(--ph-ui); color:var(--ph-hero); background:#fff; text-decoration:none; box-shadow:0 3px 0 var(--ph-edge); } .ph-pchip.all { background:var(--ph-tint);  color: var(--ph-edge);}
 
 /* empty */
 .ph-empty { background:var(--ph-paper); border-radius:28px; padding:22px 18px; box-shadow:0 5px 0 var(--ph-lip); display:flex; flex-direction:column; gap:10px; align-items:flex-start; } .ph-empty b { font:600 22px/1.15 var(--ph-disp); } .ph-empty p { margin:0; font-weight:700; color:var(--ph-soft); }

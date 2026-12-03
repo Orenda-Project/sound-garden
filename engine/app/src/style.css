@@ -94,7 +94,7 @@ canvas.trace { display: block; width: 100%; aspect-ratio: 1; background: var(--c
 .printed { font: 600 4.2rem/1.1 var(--read); display: flex; gap: 2px; align-items: baseline; justify-content: center; margin: 22px 0 6px; position: relative; letter-spacing: .02em; }
 .printed .g { border-radius: 10px; padding: 0 3px; transition: background .15s; }
 .printed .g.hl { background: var(--hl); }
-.printed .tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font: 600 .72rem var(--ui); color: #6a4d9a; background: #efe8fa; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.printed .tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font: 700 .8125rem var(--ui); color: #6a4d9a; background: #efe8fa; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
 .printed.tiles .g { min-width: 64px; text-align: center; background: var(--card); box-shadow: var(--shadow); margin: 0 4px; padding: 6px 8px 10px; border-radius: 14px; }
 .printed.tiles .g.tap { cursor: pointer; } .printed.tiles .g.next { outline: 4px solid var(--accent); animation: pulse 1.4s infinite; } .printed.tiles .g.done { background: var(--good-tint); }
 .printed.tiles .g.hl { background: var(--hl); }
@@ -292,7 +292,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .talk-mic svg { width: 46px; height: 46px; }
 .talk-say { font-size: 1.05rem; font-weight: 650; max-width: 9em; text-align: left; line-height: 1.25; }
 
-.chkrow { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; text-align: left; } .chk { width: 28px; height: 28px; flex: none; accent-color: var(--accent); }
+.chkrow { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; text-align: left; } .chk { width: 44px; height: 44px; flex: none; accent-color: var(--accent); }
 
 /* ================= premium components ================= */
 .btn.primary, .startplay, .ear, .ear.playing { background: linear-gradient(var(--primary-hi), var(--primary)); color: var(--primary-ink); --lip: var(--primary-edge); --hi: rgba(255, 255, 255, .4); }
@@ -306,10 +306,10 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .speaker, .whocard, .lettercard, .tilebtn, .chunk, .examples .ex, .ss-chip, .ss-tile, .lang { background: var(--card); }
 .speaker { color: #fff; background: linear-gradient(var(--primary-hi), var(--primary)); }
 .opt-play.pic-play { background: none; box-shadow: none; }
-/* the answer tiles tell themselves apart by colour AND dots: teal 1, violet 2, coral 3 (colour is never the only signal) */
+/* the answer tiles tell themselves apart by colour AND dots: teal 1, violet 2, blue 3 (colour is never the only signal) */
 .options .opt:nth-child(1) > .opt-play:not(.pic-play) { --d1: var(--primary-hi); --d0: var(--primary); --de: var(--primary-edge); }
 .options .opt:nth-child(2) > .opt-play:not(.pic-play) { --d1: #8B6FE0; --d0: var(--violet); --de: #4A3396; }
-.options .opt:nth-child(3) > .opt-play:not(.pic-play) { --d1: #E4684F; --d0: var(--oops); --de: #8E2F1F; }
+.options .opt:nth-child(3) > .opt-play:not(.pic-play) { --d1: #5BA8E8; --d0: #2B6CB0; --de: #1D4A80; }
 .options .opt > .opt-play:not(.pic-play) { background: linear-gradient(var(--d1, var(--primary-hi)), var(--d0, var(--primary))); box-shadow: 0 4px 0 var(--de, var(--primary-edge)), inset 0 2px 0 rgba(255, 255, 255, .35); width: 76px; height: 76px; }
 .options .opt:has(> .opt-play:not(.pic-play))::after { content: ''; order: 1; height: 12px; width: 12px; justify-self: center; background: radial-gradient(circle 6px at 6px 6px, var(--ink) 98%, transparent 100%) 0 0 / 18px 12px repeat-x; opacity: .85; }
 .options .opt:nth-child(2):has(> .opt-play:not(.pic-play))::after { width: 30px; } .options .opt:nth-child(3):has(> .opt-play:not(.pic-play))::after { width: 48px; }
