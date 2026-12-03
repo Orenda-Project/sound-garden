@@ -24,7 +24,13 @@ export async function turnOn() {
   if (import.meta.env.VITE_ARTIFACT === '1') return false;   // the claude.ai viewer copy has no microphone turn
   const u = urlFlag(location.search, 'myturn');
   if (u !== null) return u;
-  try { return (await db.setting(TURN_SETTING)) !== false; } catch { return true; }
+  try {
+    const v = await db.setting(TURN_SETTING);
+    if (v !== undefined) return v !== false;   // an explicit My turn choice always wins
+    // one-time migration: a grown-up who unticked the OLD single switch (stored myTurnListen === false) keeps My turn off. Unset or true: on.
+    if ((await db.setting(SETTING)) === false) { await db.setting(TURN_SETTING, false); return false; }
+    return true;
+  } catch { return true; }
 }
 
 export async function listenOn() {

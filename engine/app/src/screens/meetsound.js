@@ -105,7 +105,7 @@ export async function meetSound(ctx, letter) {
       tick.addEventListener('click', () => { tick.classList.add('ticked'); tick.disabled = true; mark('say-tick', { pid }); });
       const turn = async () => {
         pill.classList.add('listening');
-        await wait(2600);                       // the learner says it aloud: the app never listens, never scores
+        await wait(2600);                       // old self-tap beat (My turn off, or no microphone): the learner says it aloud, nothing is recorded, nothing is scored
         pill.classList.remove('listening');
         if ((await pure()) === false) return false;   // then the model again, to compare with
         return true;

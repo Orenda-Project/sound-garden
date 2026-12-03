@@ -21,7 +21,7 @@ def assert_inside(pg, label):
     assert not bad, f'{label}: outside the {r[0]["H"]} px screen: {bad}'
 
 
-def to_turn(app, kind):
+def to_turn(app, kind, wait_model=True):
     pg = app.pg; pg.set_viewport_size(app.vp); pg.goto(app.site.url + '?fast=1&' + app.flags + '#/play')
     from conftest import ROOT  # noqa: F401
     import _onb
@@ -31,7 +31,7 @@ def to_turn(app, kind):
     else:
         app.sitting(SOUND_SITTING); advance(pg, '.mt, .saidit')
     assert pg.locator('.mt').count(), f'no My turn on the {kind} screen'
-    if kind == 'word': app.wait_step('loaded', 90)     # a single sound has no model to load
+    if kind == 'word' and wait_model: app.wait_step('loaded', 90)     # a single sound has no model to load
     return pg
 
 
@@ -44,4 +44,17 @@ def test_my_turn_controls_fit_a_short_screen(make, kind, vp):
     pg.click('.mt-mic'); pg.wait_for_selector('.mt[data-state=listening]'); assert_inside(pg, f'{kind} {vp} listening')
     import time; time.sleep(2.2); pg.click('.mt-stop')
     pg.wait_for_selector('.mt[data-state=choose]', timeout=40000); assert_inside(pg, f'{kind} {vp} choose')
+    assert pg.locator('.mt-right').is_visible()
+
+
+@pytest.mark.parametrize('kind', ['sound', 'word'])
+@pytest.mark.parametrize('vp', [(640, 360), (800, 360)])
+def test_my_turn_on_by_default_fits_a_short_screen(make, kind, vp):
+    """The default (no flags, My turn on, listening model off): the controls are in view at scroll 0 in every state."""
+    app = make('rat.wav', flags=''); app.vp = {'width': vp[0], 'height': vp[1]}
+    pg = to_turn(app, kind, wait_model=False)
+    pg.wait_for_selector('.mt[data-state=ready]'); assert_inside(pg, f'default {kind} {vp} ready')
+    pg.click('.mt-mic'); pg.wait_for_selector('.mt[data-state=listening]'); assert_inside(pg, f'default {kind} {vp} listening')
+    import time; time.sleep(2.2); pg.click('.mt-stop')
+    pg.wait_for_selector('.mt[data-state=choose]', timeout=40000); assert_inside(pg, f'default {kind} {vp} choose')
     assert pg.locator('.mt-right').is_visible()

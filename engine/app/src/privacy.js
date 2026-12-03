@@ -37,7 +37,9 @@ function calmToggle() {
 
 export function privacyScreen(app) {
   const NOT_DO = 'It does not use the internet, show ads, record or listen to anyone, or ask for the microphone, camera, location, contacts or files. Deleting the app deletes everything.';
-  const notDo = h('p', { class: 'priv-notdo' }, NOT_DO);   // listening (off by default) rewrites this line while it is on: see myturn/toggle.js
+  const notDo = h('p', { class: 'priv-notdo', hidden: true });   // empty until My turn and listening are read from the device, then true to them (myturn/toggle.js); never the stale "does not record" line while My turn is on
+  const rows = listenSetting(notDo, NOT_DO);
+  if (!rows.length) { notDo.textContent = NOT_DO; notDo.hidden = false; }   // the viewer copy has no My turn
   const s = h('div', { class: 'privacy track-B' },
     h('header', { class: 'hdr' }, btn('All topics', 'arrow', { class: 'btn ghost small gd-back', onclick: () => app.grownups() })),
     h('h1', {}, 'Privacy'),
@@ -46,7 +48,7 @@ export function privacyScreen(app) {
     h('p', { class: 'muted small left' }, 'For a grown-up learner the reading check waits 40 seconds for each answer (a child never sees a countdown). Tick this to take away the countdown. Without it, the learner can also tap More time.'),
     helperToggle(),
     h('p', { class: 'muted small left' }, 'Sit with the learner. After they sound a word out and say it, you tap Said it right or Not yet. Those taps count towards the check. Without this, results come from tapping only, and the app says so.'),
-    ...listenSetting(notDo, NOT_DO),
+    ...rows,
     calmToggle(),
     h('p', { class: 'muted small left' }, 'Tick this to stop the bouncing, sparkles, confetti, sliding screens and Sprig\'s breathing. Colours and sounds stay. It is also on when the phone is set to reduce motion.'),
     h('h2', { class: 'left' }, 'The short version'),

@@ -346,14 +346,19 @@ def test_sound_turn_without_microphone_keeps_the_old_buttons(make):
 
 # ---------------------------------------------------------------------------------------------------------------- the switch
 
+def model_chunks(builds):
+    """The built files that hold the listening model's code (hear, model, listen, match). They have no asset-manifest key of their own, so read the build output."""
+    names = sorted(f.name for f in (builds['a'] / 'assets').glob('*.js') if f.name.split('-')[0] in ('hear', 'model', 'listen', 'match'))
+    assert any(n.startswith('hear-') for n in names) and any(n.startswith('model-') for n in names), f'the model chunks were not found in the build: {names}'
+    return names
+
+
 def no_model_traffic(app, pg, builds):
-    """Nothing of the listening model was asked for: no listening file, no model/listener code chunk, no listening cache."""
-    man = json.load(open(builds['a'] / 'asset-manifest.json'))
+    """Nothing of the listening model was asked for: no listening file, no model/listener/matcher code chunk, no listening cache."""
     urls = [u for _, u in app.requests]
     assert not [u for u in urls if '/whistle/' in u], 'no listening file was requested'
-    for k in ('hear', 'model', 'listen', 'match'):
-        chunk = '/' + man[f'engine/app/src/myturn/{k}.js']['file'] if f'engine/app/src/myturn/{k}.js' in man else None
-        assert not chunk or not [u for u in urls if u.endswith(chunk)], f'the listening code ({k}.js) was not even loaded'
+    loaded = [u for u in urls for n in model_chunks(builds) if u.endswith('/' + n)]
+    assert not loaded, f'listening code was loaded: {loaded}'
     assert CACHE not in cache_names(pg)
 
 
@@ -404,13 +409,14 @@ def test_listen_zero_keeps_my_turn_but_no_model(make, builds):
     no_model_traffic(app, pg, builds)
 
 
-def test_device_where_listening_was_already_on_keeps_it(make):
+def test_device_where_listening_was_already_on_keeps_it(make, builds):
     app = make('sat.wav', flags='')                                       # no ?listen flag: only the stored setting says so
     pg = app.open()
     pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: 'myTurnListen', value: true }); t.oncomplete = () => res(1); }; })""")
     app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
     assert pg.locator('.mt').count() == 1
     app.wait_step('loaded', 90)                                           # the listening model was fetched and loaded, as before
+    assert [u for _, u in app.requests if u.endswith('/' + next(n for n in model_chunks(builds) if n.startswith('hear-')))], 'hear.js was fetched'
 
 
 def test_full_level_1_lesson_with_my_turn_and_one_turn_per_step_type(make, builds):
@@ -419,12 +425,19 @@ def test_full_level_1_lesson_with_my_turn_and_one_turn_per_step_type(make, build
     import play
     app = make('sat.wav', flags='')
     pg = app.open(first_run=True)
+    report = []
     for key in ('L1.04:A:A', 'L1.04:A:B', 'L1.04:A:C'):
         assert play.play_sitting(pg, key, secs=240)
         ends = [e for e in app.turns() if e.get('step') == 'end']
         per = {}
         for e in ends: per[e['kind']] = per.get(e['kind'], 0) + 1
         assert all(n <= 1 for n in per.values()), f'{key}: more than one My turn per step type in a sitting: {per}'
+        tr = pg.evaluate("window.__engine.trace.filter(e => e.type === 'my-turn')")
+        for e in ends:
+            rec = next((r for r in tr if r.get('step') == 'record' and r.get('kind') == e['kind'] and r['t'] <= e['t']), None)
+            report.append((key, e['kind'], e.get('outcome'), round((e['t'] - rec['t']) / 1000, 1) if rec else None))
+    print('MY TURN ADDED TO L1.04 (sitting, kind, outcome, seconds from mic tap to done):', report)
+    print('turns: sound', sum(1 for r in report if r[1] == 'sound'), 'word', sum(1 for r in report if r[1] == 'word'), 'seconds', sum(r[3] or 0 for r in report))
     no_model_traffic(app, pg, builds)
 
 
@@ -506,3 +519,52 @@ def test_grownup_can_turn_my_turn_off(make):
     pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector(".home")
     app.sitting(SOUND_SITTING); advance(pg, ".sm-pill")
     assert pg.locator(".mt").count() == 0 and pg.locator(".sm-tick").is_visible()
+
+
+def put_setting(pg, key, value):
+    pg.evaluate("""([k, v]) => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const t = r.result.transaction('settings', 'readwrite'); t.objectStore('settings').put({ key: k, value: v }); t.oncomplete = () => res(1); }; })""", [key, value])
+
+
+def get_setting(pg, key):
+    return pg.evaluate("""k => new Promise(res => { const r = indexedDB.open('sound-garden'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').get(k); q.onsuccess = () => res(q.result ? q.result.value : null); }; })""", key)
+
+
+@pytest.mark.parametrize('stored,my_turn_expected', [({'myTurnListen': False}, False), ({'myTurnListen': True}, True), ({}, True),
+                                                      ({'myTurnListen': False, 'myTurn': True}, True)])
+def test_migration_of_the_old_single_switch(make, stored, my_turn_expected):
+    """Someone who explicitly unticked the old single switch keeps My turn off; true or unset: on; an explicit My turn value is never overridden."""
+    app = make('sat.wav', flags='')
+    pg = app.open()
+    for k, v in stored.items(): put_setting(pg, k, v)
+    app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
+    assert (pg.locator('.mt').count() == 1) == my_turn_expected
+    if stored.get('myTurnListen') is False and 'myTurn' not in stored:
+        assert get_setting(pg, 'myTurn') is False, 'the migration was written once'
+
+
+def test_privacy_text_is_true_on_first_paint_and_says_shared_device(make):
+    app = make('sat.wav', flags='')
+    pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    first = pg.evaluate("() => { window.__engine.app.privacyInfo(); const n = document.querySelector('.priv-notdo'); return [n.textContent, n.hidden]; }")
+    assert first[0] == '' or first[1], f'the first paint of the privacy line must not say anything false: {first}'
+    assert 'record or listen' not in first[0]
+    wait_until(lambda: 'taps the microphone' in pg.inner_text('.priv-notdo'), 10, 'the privacy line for My turn on')
+    txt = pg.inner_text('.priv-notdo')
+    assert 'in memory only' in txt and 'drops it when the turn ends' in txt and 'never saved and never sent' in txt and 'only at that tap' in txt
+    assert 'every learner who uses this device' in txt and 'record or listen' not in txt
+    assert 'every learner who uses this device' in pg.inner_text('label[for=myturn-on] + p') and 'every learner who uses this device' in pg.inner_text('label[for=listen-on] + p')
+
+
+def test_unticking_the_model_does_not_switch_my_turn_off(make):
+    """The migration must not mistake 'model ticked then unticked on a fresh device' for the old single switch being off."""
+    app = make('sat.wav', flags='')
+    pg = app.open(); pg.evaluate("window.__engine.app.home()"); pg.wait_for_selector('.home')
+    pg.evaluate("() => { window.__engine.app.privacyInfo(); }"); pg.wait_for_selector('.privacy')
+    wait_until(lambda: pg.locator('#myturn-on').is_checked(), 10, 'My turn on')
+    pg.click('label[for=listen-on]'); pg.wait_for_selector('.lis-box progress, .lis-box .lis-msg', timeout=10000)
+    pg.click('label[for=listen-on]')
+    wait_until(lambda: get_setting(pg, 'myTurnListen') is False, 10, 'model setting stored off')
+    assert get_setting(pg, 'myTurn') is True
+    pg.reload(); pg.wait_for_selector('.home, .splash-play, .hatch-seed', timeout=25000)
+    app.sitting(WORD_SITTING); advance(pg, '.mt, .saidit')
+    assert pg.locator('.mt').count() == 1

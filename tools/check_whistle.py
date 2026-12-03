@@ -53,7 +53,7 @@ if "'sg-v1'" in (src / 'model.js').read_text(): bad.append('model.js names sg-v1
 
 flag = (src / 'flag.js').read_text()
 if "db.setting(SETTING)" not in flag or "return !!" not in flag: bad.append('flag.js: the listening model switch no longer defaults to off')
-if "db.setting(TURN_SETTING)) !== false" not in flag: bad.append('flag.js: My turn no longer defaults to on')
+if "db.setting(TURN_SETTING)" not in flag or "return true;" not in flag: bad.append('flag.js: My turn no longer defaults to on')
 for f in ('index.js', 'turn.js', 'rec.js', 'toggle.js'):
     if re.search(r"^import .* from '\./(model|listen|match)\.js'", (src / f).read_text(), re.M): bad.append(f'myturn/{f} imports the model code statically; only hear.js may')
 idx = (src / 'index.js').read_text()
