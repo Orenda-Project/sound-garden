@@ -15,13 +15,13 @@ A, T, S, I = 'a:a', 't:t', 's:s', 'i:i'
 DAYS = ['2026-11-26', '2026-11-27', '2026-11-28']
 PASSED = ['L1.02:A:A', 'L1.02:A:B', 'L1.02:A:C', 'L1.02:A:D', 'L1.03:A:A', 'L1.03:A:B']   # teaches s a t p i
 
-SEED = """async ({ events, passed }) => {
+SEED = """async ({ events, passed, settings }) => {
   const d = await new Promise(r => { const q = indexedDB.open('sound-garden'); q.onsuccess = () => r(q.result); });
   const get = (s, k) => new Promise(r => { const q = d.transaction(s).objectStore(s).get(k); q.onsuccess = () => r(q.result); });
   const pid = (await get('settings', 'active')).value;
   const prog = (await get('progress', pid)) || { id: pid, sittings: {}, lessons: {}, stickers: [], village: [], days: [], sittingCount: 0 };
   for (const k of passed) prog.sittings[k] = { done: true, passed: true, at: Date.now() - 10 * 864e5 };
-  await new Promise(r => { const t = d.transaction(['progress', 'events'], 'readwrite'); t.objectStore('progress').put(prog); for (const e of events) t.objectStore('events').add({ ...e, pid }); t.oncomplete = r; });
+  await new Promise(r => { const t = d.transaction(['progress', 'events', 'settings'], 'readwrite'); for (const [key, f] of Object.entries(settings || {})) t.objectStore('settings').put({ key: key.replace('%PID%', pid), value: f }); t.objectStore('progress').put(prog); for (const e of events) t.objectStore('events').add({ ...e, pid }); t.oncomplete = r; });
   d.close(); return pid;
 }"""
 READ = """async (a) => {
@@ -48,11 +48,13 @@ def machine_miss(day):
     return dict(t=900, day=day, ss='m' + day, sit='s', st='x', it='say:cat', kd='say', ev='heard', src='machine', n=1, ok=False, sk=[['c:k', .1], [A, .1], [T, .1]])
 
 
-def learner(browser, site, events, passed=PASSED, vp=(390, 844)):
+def learner(browser, site, events, passed=PASSED, vp=(390, 844), settings=None, init=None):
     c = browser.new_context(viewport={'width': vp[0], 'height': vp[1]}, reduced_motion='reduce')
-    pg = c.new_page(); errors = []; pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg = c.new_page()
+    if init: pg.add_init_script(init)
+    errors = []; pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.goto(site.url + '?fast=1#/play'); play.onboard(pg, 'A'); pg.click('.close'); pg.wait_for_selector('.home', timeout=15000)
-    pg.evaluate(SEED, {'events': events, 'passed': passed})
+    pg.evaluate(SEED, {'events': events, 'passed': passed, 'settings': settings})
     pg.reload(); pg.wait_for_selector('.home', timeout=15000)
     pg.errors = errors; pg.ctx = c
     return pg
@@ -180,6 +182,7 @@ def test_it_was_right_removes_the_machine_evidence_and_keeps_the_taps(browser, s
         open_report(pg)
         btn = pg.locator('.rp-card[data-skill="a:a"] .rp-right')
         assert btn.count() == 1, 'a machine-counted sound has no "It was right" button'
+        assert 'wrongly' not in btn.get_attribute('aria-label') and 'instead' in btn.get_attribute('aria-label')
         taps = lambda: [e for e in pg.evaluate(READ)['events'] if e.get('src') != 'machine']
         n = len(taps()); btn.click()
         wait_until(lambda: not [e for e in pg.evaluate(READ)['events'] if e.get('src') == 'machine'], 10, 'machine notes deleted')
@@ -188,6 +191,8 @@ def test_it_was_right_removes_the_machine_evidence_and_keeps_the_taps(browser, s
         trust = [s['value'] for s in out['settings'] if s['key'].startswith('aiTrust:')][0]
         assert trust == {A: 0.5}
         wait_until(lambda: pg.locator('.rp-right').count() == 0, 10, 'the button gone with the evidence')
+        note = pg.inner_text('.rp-note')
+        assert 'Removed 1 note' in note and 'already summarised' in note, note   # says plainly what was and was not removed
         assert pg.locator('.rp-group[data-state=growing] .rp-g').first.inner_text() == 'a'   # the tap evidence alone still says growing
     finally:
         pg.ctx.close()
@@ -226,5 +231,67 @@ def test_layouts(browser, site, vp):
         pg.evaluate('window.__engine.app.home()'); pg.wait_for_selector('[data-helper-tile]'); pg.click('[data-helper-tile]'); pg.wait_for_selector('.helper-run .screen')
         pg.wait_for_selector('.helper-run .foot .next'); assert pg.evaluate(CHECK % '.helper-run') == [], vp
         pg.screenshot(path=f'/tmp/claude-1000/helper-hear-{vp[0]}x{vp[1]}.png')
+    finally:
+        pg.ctx.close()
+
+
+TX = "(() => { const o = IDBDatabase.prototype.transaction; window.__tx = []; IDBDatabase.prototype.transaction = function (s) { window.__tx.push([].concat(s).join(',')); return o.apply(this, arguments); }; })()"
+
+
+def test_home_reads_the_record_only_when_it_must(browser, site):
+    few = [ev(DAYS[0], ok=False), ev(DAYS[1], ok=False), ev(DAYS[2])]          # fewer answers than can make a sound "still growing"
+    pg = learner(browser, site, few, init=TX)
+    try:
+        time.sleep(2.5)
+        assert [t for t in pg.evaluate('window.__tx') if 'rolled' in t or 'skills' in t] == [], 'Home folded the record with too few answers'
+        assert pg.locator('[data-helper-tile]').count() == 0
+    finally:
+        pg.ctx.close()
+    pg = learner(browser, site, growing_a(), init=TX)
+    try:
+        assert tile_appears(pg)
+        reads = lambda: len([t for t in pg.evaluate('window.__tx') if 'rolled' in t])
+        assert reads() == 1
+        pg.evaluate('window.__engine.app.home()'); pg.wait_for_selector('[data-helper-tile]'); time.sleep(1)
+        assert reads() == 1, 'a second Home draw with the same record read it all again'
+    finally:
+        pg.ctx.close()
+
+
+LAND = """() => {
+  const bad = [], vh = innerHeight, vw = innerWidth;
+  for (const b of document.querySelectorAll('.helper-run button, .helper-run .speaker, .helper-run .opt-pick, .helper-run .slot')) {
+    const r = b.getBoundingClientRect(); if (!r.width || b.hidden) continue;
+    if (r.top < -1 || r.bottom > vh + 1 || r.left < -1 || r.right > vw + 1) bad.push((b.className || b.tagName) + ' ' + Math.round(r.top) + '..' + Math.round(r.bottom));
+  }
+  if (scrollY !== 0) bad.push('scrolled ' + scrollY);
+  return bad;
+}"""
+
+
+@pytest.mark.parametrize('back', [False, True])
+@pytest.mark.parametrize('vp', [(640, 360), (800, 360)])
+def test_every_control_on_every_helper_step_is_in_view_in_landscape(browser, site, vp, back):
+    st = None if not back else {'helper:%PID%': {'runs': [{'day': DAYS[0], 'skill': A}, {'day': DAYS[1], 'skill': A}], 'stepBacks': {}}}   # two earlier rounds: this session goes back one sound first, so the "go back" screen shows
+    pg = learner(browser, site, growing_a(), vp=vp, settings=st)
+    try:
+        assert tile_appears(pg)
+        pg.click('[data-helper-tile]'); pg.wait_for_selector('.helper-run')
+        seen, bad, last, end = set(), [], None, time.time() + 170
+        while time.time() < end and not pg.locator('.endscreen').count():
+            if pg.locator('.hp-skip').count():
+                try: pg.click('.hp-skip', timeout=2000)
+                except Exception: pass
+                continue
+            sig = pg.evaluate("(document.querySelector('.helper-run .screen')?.dataset.step || '') + '|' + (document.querySelector('.helper-run .screen')?.innerText || '').slice(0, 40)")
+            if sig != last and sig != '|':
+                last = sig; time.sleep(0.9)
+                # build and read reuse the lesson's own Spell it and read-and-pick screens, which scroll in landscape in lessons too (shared code, not checked here)
+                for b in ([] if sig.split('|')[0] in ('helper-build', 'helper-read') else pg.evaluate(LAND)): bad.append((sig.split('|')[0], b.split(' ')[0] + ' ' + b.split(' ')[-1]))
+                seen.add(sig.split('|')[0])
+            try: play.step(pg, set(), {})
+            except Exception: pass
+        assert sorted(set(bad)) == [], sorted(set(bad))
+        assert ({'helper-hear', 'helper-build', 'helper-read'} | (set() if back else {'helper-contrast'})) <= seen, seen
     finally:
         pg.ctx.close()

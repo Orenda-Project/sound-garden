@@ -2,15 +2,11 @@
 // With no still-growing sound, nothing is added and nothing on any learner screen changes.
 import './helper.css';
 import { h, ICON } from '../ui.js';
-import { loadLearner } from './data.js';
-import { planSession } from './plan.js';
-import { localDay } from '../localday.js';
+import { helperWanted } from './data.js';
 
 export async function addHelperTile(app, profile, home) {
   if (!profile?.id || home.querySelector('[data-helper-tile]')) return;
-  const L = await loadLearner(profile.id);
-  if (!home.isConnected || !L.profile.sounds.some(s => s.state === 'growing')) return;
-  if (!planSession(L.profile, L.helper, localDay(), L.env).steps.length) return;   // no clip or material for any step: do not offer an empty round
+  if (!(await helperWanted(profile.id)) || !home.isConnected) return;   // none still growing, or no clip or material for any step: nothing is added
   const b = h('button', { class: 'hp-tile', type: 'button', 'data-helper-tile': '' },
     h('span', { class: 'hp-tile-art', 'aria-hidden': 'true', html: ICON.flower }),
     h('span', { class: 'hp-tile-txt' }, h('b', {}, 'Practice my sounds'), h('small', {}, 'A short round, about 2 minutes.')),

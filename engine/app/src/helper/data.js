@@ -5,6 +5,9 @@ import { LESSONS, lexicon, options, g2p, entry, audioIndex, sittingsFor } from '
 import { allSittings } from '../path.js';
 import { makeSplitter } from '../sayit-split.js';
 import { buildProfile, isMachine } from './profile.js';
+import { TUNING } from '../learner.js';
+import { planSession } from './plan.js';
+import { localDay } from '../localday.js';
 
 const hasClip = k => !!audioIndex.clips[k];
 const S = makeSplitter({ entry, g2p, hasClip });
@@ -44,14 +47,32 @@ export async function loadLearner(pid) {
   return { pid, name: profileRec?.name || 'This learner', track, profile, helper, env, prog, events, trust };
 }
 
+// Should Home offer "Practice my sounds"? Cheap first: one count, and no work at all below the fewest answers that can make a sound "still growing".
+// The full read (6 reads and a fold) runs only past that, and its answer is kept for the session until the learner's events change (count or day).
+let cache = null;
+export const invalidate = () => { cache = null; };
+export async function helperWanted(pid) {
+  const w = await weakness(); await w.flush();   // the chunk is already loaded once any sitting has run; this waits for a pending write
+  const n = await db.countPid('events', pid), key = `${pid}|${n}|${localDay()}`;
+  if (n < TUNING.growing.minTries) return false;
+  if (cache?.key === key) return cache.v;
+  const L = await loadLearner(pid);
+  const v = L.profile.sounds.some(s => s.state === 'growing') && planSession(L.profile, L.helper, localDay(), L.env).steps.length > 0;
+  cache = { key, v };
+  return v;
+}
+
 // "It was right": delete the machine misreading notes for this sound, halve the trust in machine hearing for it (1 to 0.5, then 0), fold the records again.
 // Taps and tiles are never touched.
 export async function itWasRight(pid, skill) {
   const w = await weakness(); await w.flush();
   const events = await db.byPid('events', pid);
-  for (const e of events) if (isMachine(e) && !e.ok && (e.sk || []).some(s => s[0] === skill)) await db.del('events', e.id);
+  let removed = 0;
+  for (const e of events) if (isMachine(e) && !e.ok && (e.sk || []).some(s => s[0] === skill)) { await db.del('events', e.id); removed++; }
   const trust = await loadTrust(pid), t = trust[skill] == null ? 1 : trust[skill];
   trust[skill] = t > 0.5 ? 0.5 : 0;
   await db.setting(trustKey(pid), trust);
   await w.rebuildSkills(pid);
+  invalidate();
+  return { removed };   // notes already folded into `rolled` (old events) cannot be taken out: the caller says so
 }

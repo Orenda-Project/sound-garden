@@ -68,6 +68,9 @@ export async function runHelper(app, profile) {
     lessonSitting: () => null, known: () => known, rememberWord: () => {}, hasClip: has,
   };
 
+  // a short screen (a phone on its side) has no room for the big buddy beat: it goes back to the header, as ctx.instruct does for the lesson screens
+  const fit = () => { if (root.classList.contains('has-beat') && root.getBoundingClientRect().height > window.innerHeight + 1) ctx.endBeat(); };
+  ctx.fit = fit;
   const total = plan.steps.length + (plan.story ? 1 : 0);
   let n = 0, lastBack = null;
   const tick = () => { bar.firstChild.style.transform = `scaleX(${(++n / (total + 1)).toFixed(3)})`; bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); };
@@ -78,7 +81,7 @@ export async function runHelper(app, profile) {
       lastBack = st.skill;
       const s = ctx.stage({ beat: 'Let us go back a little.' });
       s.append(h('h2', {}, `Let us go back to ${q(splitSkill(st.skill)[0])} first.`), h('p', { class: 'prompt' }, 'It helps the next sound.'));
-      await ctx.next();
+      fit(); await ctx.next();
     }
     try {
       if (st.type === 'hear') await hearStep(ctx, st.g);
@@ -99,7 +102,7 @@ async function hearStep(ctx, g) {
   const key = has(`ph:${g2p[g]}:pure`) ? `ph:${g2p[g]}:pure` : `ph:${g2p[g]}`;
   const s = ctx.stage({ beat: 'Listen to this sound.' });
   s.append(h('h2', {}, 'Listen to the sound'), h('div', { class: 'hp-letter', 'aria-hidden': 'true' }, g), speaker(key, { big: true, label: `Hear the sound for ${g}` }));
-  await play(key);
+  ctx.fit(); await play(key);
   await ctx.next();
 }
 
@@ -108,6 +111,7 @@ async function storyOffer(ctx, lid) {
   const s = ctx.stage({ beat: 'Want to read a story?' });
   const yes = btn('Read a short story', 'book', { class: 'btn primary hp-story' }), no = btn('Not now', 'arrow', { class: 'btn ghost hp-skip' });
   s.append(h('h2', {}, 'A short story'), h('p', { class: 'prompt' }, 'It uses the sounds you are practising.'), h('div', { class: 'row' }, yes, no));
+  ctx.fit();
   const go = await new Promise(r => { yes.addEventListener('click', () => r(true), { once: true }); no.addEventListener('click', () => r(false), { once: true }); });
   if (!go) return;
   stop();

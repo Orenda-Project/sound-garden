@@ -11,7 +11,9 @@ const OBSCURE = new Set(['bob', 'dan', 'pam', 'sam', 'nat', 'tat', 'kin', 'pip',
 // state: { runs: [{ day, skill }] } from the settings store. A sound that had helper rounds on 2 earlier days and is still growing is practised through the sound
 // taught just before it in the lesson order (only if that one is taught). Returns the skill id to practise, or null.
 export function stepBackFor(skill, state, today, order, taught) {
-  const days = new Set((state?.runs || []).filter(r => r.skill === skill && r.day !== today).map(r => r.day));
+  // only rounds since the last step-back count: a step-back lasts one session, then the sound gets its own rounds again
+  const mine = (state?.runs || []).filter(r => r.skill === skill), at = mine.map(r => !!r.back).lastIndexOf(true);
+  const days = new Set(mine.slice(at + 1).filter(r => r.day !== today).map(r => r.day));
   if (days.size < 2) return null;
   for (let i = order.indexOf(skill) - 1; i >= 0; i--) {
     const [g] = splitSkill(order[i]);
@@ -40,7 +42,7 @@ export function contrastFor(skill, mix, env) {
   if (!clip(g)) return null;
   for (const m of mix || []) {
     const o = labelOf(m, env.g2p);
-    if (o && o !== g && env.g2p[o] !== env.g2p[g] && clip(o)) return { a: g, b: o };
+    if (o && o !== g && env.taught.has(o) && env.g2p[o] !== env.g2p[g] && clip(o)) return { a: g, b: o };
   }
   return null;
 }
@@ -104,8 +106,8 @@ export function planSession(profile, state, today, env) {
 export function noteRun(state, day, picks, keep = 40) {
   const s = { runs: [...(state?.runs || [])], stepBacks: { ...(state?.stepBacks || {}) } };
   for (const p of picks) {
-    s.runs.push({ day, skill: p.forSkill });
-    if (p.stepBack) s.stepBacks[p.forSkill] = p.skill;
+    s.runs.push({ day, skill: p.forSkill, ...(p.stepBack ? { back: true } : {}) });
+    if (p.stepBack) s.stepBacks[p.forSkill] = p.skill; else delete s.stepBacks[p.forSkill];   // the round on the sound itself clears the note
   }
   s.runs = s.runs.slice(-keep);
   return s;

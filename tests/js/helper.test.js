@@ -126,9 +126,32 @@ describe('picking the sounds', () => {
   });
   it('records a round and reports the step-back only while the sound is still growing', () => {
     const s = noteRun(null, '2026-12-02', [{ skill: `p:${g2p.p}`, forSkill: A, stepBack: true }]);
-    expect(s.runs).toEqual([{ day: '2026-12-02', skill: A }]); expect(s.stepBacks).toEqual({ [A]: `p:${g2p.p}` });
+    expect(s.runs).toEqual([{ day: '2026-12-02', skill: A, back: true }]); expect(s.stepBacks).toEqual({ [A]: `p:${g2p.p}` });
     expect(Object.keys(activeStepBacks(s, prof(growingA())))).toEqual([A]);
     expect(Object.keys(activeStepBacks(s, prof([ev(), ev({ day: '2026-12-02' })])))).toEqual([]);
+  });
+});
+
+describe('review fixes', () => {
+  const L105 = mkEnv(['s', 'a', 't', 'p', 'i', 'n', 'm', 'd']);   // a learner at L1.05: c, z and g are not taught yet
+  it('a contrast is offered only from taught letters: a recorded /k/ must not offer c, a recorded z must not offer z', () => {
+    expect(contrastFor(A, [{ instead: g2p.c, mu: 'p', n: 3, day: 'd' }], L105)).toBeNull();
+    expect(contrastFor(A, [{ instead: 'z', mu: 'g', n: 3, day: 'd' }], L105)).toBeNull();
+    expect(contrastFor(A, [{ instead: 'z', mu: 'g', n: 3, day: 'd' }, { instead: 'i', mu: 'g', n: 1, day: 'd' }], L105)).toEqual({ a: 'a', b: 'i' });
+  });
+  it('a step-back lasts one session: the next session is the sound itself, with its contrast, and the note clears', () => {
+    const e = mkEnv(['s', 'a', 't', 'p', 'i', 'n']), p = prof(growingA());
+    let st = { runs: [{ day: '2026-11-30', skill: A }, { day: '2026-12-01', skill: A }], stepBacks: {} };
+    const s1 = planSession(p, st, '2026-12-02', e);
+    expect(s1.picks[0]).toMatchObject({ skill: `s:${g2p.s}`, forSkill: A, stepBack: true });
+    st = noteRun(st, '2026-12-02', s1.picks);
+    expect(Object.keys(activeStepBacks(st, p))).toEqual([A]);              // the report still says it between the two sessions
+    const s2 = planSession(p, st, '2026-12-03', e);
+    expect(s2.picks[0]).toMatchObject({ skill: A, forSkill: A, stepBack: false });
+    expect(s2.steps.some(x => x.type === 'contrast' && x.skill === A)).toBe(true);
+    st = noteRun(st, '2026-12-03', s2.picks);
+    expect(Object.keys(activeStepBacks(st, p))).toEqual([]);               // cleared once the learner has done it
+    expect(planSession(p, st, '2026-12-04', e).picks[0].stepBack).toBe(false);   // and it does not slide back at once
   });
 });
 
