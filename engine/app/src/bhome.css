@@ -23,3 +23,7 @@
 .promise-b ul { margin: 0; gap: 10px; } .promise-b li { background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--e1); font-size: 1.05rem; }
 .promise-b li .icon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); display: grid; place-items: center; } .promise-b li .icon svg { width: 24px; height: 24px; color: var(--primary); }
 .promise-b .btn.primary { margin: auto 24px 0; width: calc(100% - 48px); height: 68px; font-size: 22px; }
+
+/* Track B home: white words on the pale sky had about 2:1. A soft dark-teal pill behind each line lifts them past 4.5:1 and leaves the scene and the sun bright. */
+.b-hero .eyebrow, .b-hero .num.soon, .b-head .homehdr .brand { display: block; width: fit-content; padding: 6px 14px; border-radius: 18px; background: rgba(14, 66, 60, .72); text-shadow: none; }
+.b-hero .eyebrow { margin-bottom: 8px; border-radius: 999px; } .b-head .homehdr .brand { display: inline-block; }

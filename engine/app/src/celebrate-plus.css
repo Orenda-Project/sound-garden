@@ -34,3 +34,7 @@
 /* the Go on button is never covered: confetti fades out before the button zone, and the lines over the rays get a dark edge */
 .confetti { -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 150px), transparent calc(100% - 96px)); mask-image: linear-gradient(#000 0, #000 calc(100% - 150px), transparent calc(100% - 96px)); }
 .cele-plus.track-A .cele-line, .cele-plus.track-A .muted, .cele-plus.track-A .score, .cele-plus.track-A .prompt { text-shadow: 0 2px 0 rgba(3, 50, 50, .55), 0 0 12px rgba(3, 50, 50, .35); }
+
+/* end of a sitting: the feedback lines sit on a dark green card so white text keeps 4.5:1 over the rays and the stars (critic round 1: the lines were hard to read) */
+.cele-plus.endscreen.track-A .score, .cele-plus.endscreen.track-A .cele-line, .cele-plus.endscreen.track-A .prompt { background: rgba(18, 51, 15, .74); padding: 6px 16px; border-radius: 18px; text-shadow: none; }
+.cele-plus.endscreen.track-A .endplant { background: rgba(18, 51, 15, .45); }

@@ -51,7 +51,7 @@ export function mount(el) {
   <div class="ly ly-bf" aria-hidden="true"><span class="bfw b1">${butterfly('#F78FB3')}</span><span class="bfw b2">${butterfly('#FFC21A')}</span></div>
   ${L.near}
   <div class="herocopy">
-    <p class="eyebrow">Free reading lessons for children and grown-ups</p>
+    <p class="eyebrow">Free reading lessons for all ages</p>
     <h1 id="h1">Learn to read English, <em>one sound at a&nbsp;time.</em></h1>
     <p class="lede">Hear a sound. Say it. Read the word. Your garden grows with every lesson, and nothing ever wilts.</p>
     <div class="cta"><button class="seed start" type="button">Start <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h18M17 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
