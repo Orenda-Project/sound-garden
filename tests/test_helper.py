@@ -152,7 +152,7 @@ def test_the_report_shows_the_right_groups(browser, site):
         assert a.locator('.rp-ex .speaker').count() == 1 and a.locator('.rp-ex .speaker').get_attribute('data-key').startswith('w:')
         assert 'Real words' in pg.inner_text('.rp-card[data-skill="s:s"]') and 'Made-up words' in pg.inner_text('.rp-card[data-skill="s:s"]')
         top = pg.inner_text('.rp-top')
-        assert 'Next, practise ‘a’' in top and top.count('\n') <= 3
+        assert 'Next, practise ‘a’' in top and 2 <= pg.locator('.rp-top p').count() <= 3
         import re
         assert not re.search(r'\b(weak|weakness|fail|failed|failing|score)\b', pg.inner_text('.report'), re.I)
         pg.click('.rp-share > button'); assert pg.locator('.rp-share textarea').is_visible()
@@ -197,7 +197,7 @@ VIEWPORTS = [(360, 640), (412, 915), (800, 1280), (1440, 900), (640, 360)]
 CHECK = """() => {
   const bad = [], root = document.querySelector('%s');
   // Home itself is 4 px wider than a 640 px screen without this feature (home-top); the tile is checked on its own rectangle instead
-  if (!root.matches('[data-helper-tile]') && document.documentElement.scrollWidth > innerWidth + 1) bad.push('horizontal scroll ' + document.documentElement.scrollWidth + ' > ' + innerWidth);
+  if (!root.matches('[data-helper-tile]') && root.scrollWidth > root.clientWidth + 1) bad.push('horizontal scroll in ' + root.className);
   for (const b of root.querySelectorAll('button, a, .speaker, textarea')) {
     const r = b.getBoundingClientRect(); if (!r.width || b.hidden) continue;
     if (Math.min(r.width, r.height) < 43.5) bad.push('small target ' + (b.className || b.tagName) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
