@@ -58,7 +58,7 @@
 .endscreen.track-A .sticker { transform: scale(.8); margin: -18px 0 0; }
 .endplant { padding: 2px 12px; margin: 4px 0 2px; }
 .endplant svg { width: 70px; height: 96px; }
-.endplant p { font-size: 17px; }
+.endplant p { font-size: 18px; }
 .endscreen.track-A { padding-top: 28px; padding-bottom: 14px; }
 .endscreen.track-A .buddy-slot { width: min(150px, 44%); margin-bottom: 4px; }
 .endscreen.track-A .sticker { transform: scale(.55); margin: -34px 0 -34px 90px; }
@@ -138,3 +138,6 @@ html.calm .sw { animation: none; }
 .opt.wrong::after, .tilebtn.wrong::after, .ss-tile.wrong::after, .ss-chip.wrong::after, .slot.wrong::after {
   content: '\2715'; position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--miss-text); color: #fff;
   font: 800 12px/22px var(--ui); text-align: center; pointer-events: none; box-shadow: 0 0 0 2px #fff; }
+
+/* critic round 2: the small lines on Home cards (what Practice does, what is locked) and the "practice" badge were 13 px, small for a child on a 6-inch phone */
+.home small { font-size: .9375rem; } .home .badge.soft { font-size: .875rem; }

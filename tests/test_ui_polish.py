@@ -28,16 +28,17 @@ def test_landing(browser, site, builds, vp):
     ctx.close()
 
 
+@pytest.mark.parametrize('vp', [(360, 640), (640, 360)])   # a small phone upright, and held sideways (the sideways one used to scroll 8 px to the side)
 @pytest.mark.parametrize('track', ['A', 'B'])
-def test_first_run_and_home_fit_a_small_phone(browser, site, builds, track):
+def test_first_run_and_home_fit_a_small_phone(browser, site, builds, track, vp):
     site.root = builds['a']
-    ctx = browser.new_context(viewport={'width': 360, 'height': 640})
+    ctx = browser.new_context(viewport={'width': vp[0], 'height': vp[1]})
     pg = ctx.new_page(); pg.goto(site.url + '?fast=1#/play')
     seen = {}
 
     def at(name):
         seen[name] = pg.evaluate(JS)
-        if name == 'round2' and track == 'A':
+        if name == 'round2' and track == 'A' and vp == (360, 640):
             seen['tiles'] = pg.evaluate("""() => [...document.querySelectorAll('.options .opt > .opt-play:not(.pic-play)')].map(e => getComputedStyle(e).backgroundImage + ' ' + getComputedStyle(e).backgroundColor)""")
     walk(pg, track, shot=at)
     pg.wait_for_selector('.home'); pg.wait_for_timeout(600)
@@ -46,7 +47,7 @@ def test_first_run_and_home_fit_a_small_phone(browser, site, builds, track):
         if name == 'tiles': continue
         assert r['overflow'] == [], (name, r['overflow'])
         assert r['tiny'] == [], (name, r['tiny'])
-    if track == 'A':
+    if track == 'A' and vp == (360, 640):
         for t in seen['tiles']:                   # the colours of every answer tile: red channel never clearly ahead of blue and green
             for m in re.findall(r'rgb\((\d+), (\d+), (\d+)\)', t):
                 red, green, blue = map(int, m)

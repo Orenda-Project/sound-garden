@@ -348,3 +348,10 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .lq-card .picture { margin: 0; } .lq-card img { width: 100%; height: auto; display: block; border-radius: 12px; }
 .lq-card.picked { border-color: var(--tap-edge, var(--primary)); } .lq-card.model { border-color: var(--good); box-shadow: 0 0 0 4px var(--good-tint); } .lq-card.off:not(.picked) { opacity: .5; }
 .lq-opt { text-align: center; } .talk.optional { opacity: .8; }
+
+/* Desktop and tablet: the app is a 480 px column. Behind it the page is the garden's sky and meadow (not flat cream) and the column stands on it with a soft shadow, so a wide screen looks like a window onto the garden. The grown-up track keeps a calm light green. */
+@media (min-width: 640px) {
+  html.sg-play body { background: linear-gradient(#CFEBFA 0, #E6F6FC 30%, #CDEBC3 46%, #A9DB9A 100%) fixed; }
+  html.sg-play.track-B body { background: #E3EDE3; }
+  html.sg-play #app { background: var(--paper); box-shadow: 0 0 0 1px rgba(20, 64, 62, .06), 0 28px 64px -28px rgba(20, 64, 62, .34); }
+}

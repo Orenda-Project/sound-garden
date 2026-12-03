@@ -1,7 +1,7 @@
 /* Short screens: a phone or Chromebook held sideways (640x360, 800x360, 915x412). The app was drawn as a tall column; here the same screens use the width instead.
    Rule: the buttons a learner taps to answer or to go on are inside the screen without scrolling. Loaded last (wins the cascade; premium.css uses !important in places). */
 @media (max-height: 450px) {
-  #app { max-width: 960px; padding: 0 12px 6px; }
+  #app { max-width: 960px; padding: 0 16px 6px; }
   #app > .sitting, #app > .onb-lesson { min-height: calc(100dvh - 6px); }
 
   /* ---- the lesson frame: a thin header (progress and ear), no big companion above the answers ---- */
@@ -66,7 +66,7 @@
 
   /* the track B welcome: the banner on the left, the promises and the button on the right */
   .promise.promise-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: 1fr auto; min-height: calc(100dvh - 6px); padding: 0; column-gap: 12px; }
-  .promise-b .pb-head { height: auto; grid-row: 1 / span 2; margin-left: -12px; }
+  .promise-b .pb-head { height: auto; grid-row: 1 / span 2; margin-left: 0; }
   .promise-b .pb-badges span { width: 56px; height: 56px; border-radius: 18px; } .promise-b .pb-badges svg { width: 30px; height: 30px; }
   .promise-b .pb-body { padding: 10px 56px 0 0; align-self: end; } .promise-b h1 { font-size: 24px; }
   .promise-b ul { gap: 6px; } .promise-b li { padding: 6px 10px; border-radius: 14px; } .promise-b li .icon { width: 28px; height: 28px; }

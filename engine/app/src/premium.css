@@ -229,3 +229,6 @@ html.track-B:has(.b-home) .ear { background: rgba(255, 255, 255, .22); color: #f
 .track-B .b-head .btn.ghost { background: rgba(255, 255, 255, .22); box-shadow: none; --lip: transparent; --glow: none; --hi: transparent; color: #fff; }
 .track-B .b-head .btn.ghost .bi svg { width: 24px; height: 24px; }
 .track-B .b-head .brand { flex: 0 0 auto; margin-right: 6px; } .track-B .b-head .btn.ghost { margin-left: 0; }
+
+/* the splash and Who-is-reading title: white over sky and sun needs a darker halo to stay readable */
+.scene-title { text-shadow: 0 3px 0 rgba(10, 70, 90, .55), 0 0 16px rgba(10, 60, 70, .55); }

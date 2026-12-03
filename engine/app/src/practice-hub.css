@@ -46,7 +46,7 @@
 .ph-letter:active, .ph-stage.playing .ph-letter { transform:translateY(4px) scale(.98); box-shadow:0 2px 0 var(--ph-edge); }
 .ph-word { font:700 34px/1 var(--ph-read); color:var(--ph-soft); } .ph-word b { color:var(--ph-hero); }
 .ph-acts { display:flex; gap:10px; width:100%; }
-.ph-act { flex:1; min-height:64px; padding:8px 6px; border:0; border-radius:20px; font:700 16px/1.1 var(--ph-ui); color:var(--ph-ink); background:var(--ph-tint); box-shadow:0 4px 0 var(--ph-edge); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; touch-action:manipulation; }
+.ph-act { flex:1; min-height:64px; padding:8px 6px; border:0; border-radius:20px; font:700 18px/1.1 var(--ph-ui); color:var(--ph-ink); background:var(--ph-tint); box-shadow:0 4px 0 var(--ph-edge); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; touch-action:manipulation; }
 .ph-act i { display:grid; } .ph-act svg { width:26px; height:26px; color:var(--ph-hero); }
 .ph-act:active { transform:translateY(3px); box-shadow:0 1px 0 var(--ph-edge); }
 .ph-act.trace { background:linear-gradient(180deg,#FFE08A,#FFCB61); box-shadow:0 4px 0 var(--ph-sun-edge); } .ph-act.trace svg { color:var(--ph-ink); }
