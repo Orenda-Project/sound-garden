@@ -1,0 +1,17 @@
+{
+ "cache": "sound-garden-soundcheck-v1",
+ "folder": "soundcheck/",
+ "note": "Source of truth for the sound checker files in public/soundcheck/ (round 2, plan/falou-gauntlet/spike-checker/export2). tools/check_whistle.py fails if a file differs from this list.",
+ "files": [
+  {
+   "name": "sound_checker.onnx",
+   "size": 494839,
+   "sha256": "a7c4b37af81d24b28126aa224df4dfc002bbf17b31a8dc3d56435dc76bb31b66"
+  },
+  {
+   "name": "mel_config.json",
+   "size": 47611,
+   "sha256": "aab902bdae1c0659ea5511ecc8cb61e9cc392a84ad1986454aa35ad27fce1bb0"
+  }
+ ]
+}

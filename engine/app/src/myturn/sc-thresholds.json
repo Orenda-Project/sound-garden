@@ -1,0 +1,186 @@
+{
+ "model": "w_dist_T1 (round 2)",
+ "rule": "threshold = 30th percentile of correct validation-speaker clips; confirm only if on validation: >=30 correct clips, >=100 close-partner trials, close-partner accept <=10%, any-wrong accept <=10%",
+ "sounds": {
+  "a": {
+   "confirm": false,
+   "threshold": 0.1841
+  },
+  "e": {
+   "confirm": false,
+   "threshold": 0.0985
+  },
+  "i": {
+   "confirm": false,
+   "threshold": 0.2108
+  },
+  "o": {
+   "confirm": false,
+   "threshold": 0.0214
+  },
+  "u": {
+   "confirm": false,
+   "threshold": 0.0177
+  },
+  "uh": {
+   "confirm": false,
+   "threshold": 0.0621
+  },
+  "iy": {
+   "confirm": false,
+   "threshold": 0.2518
+  },
+  "uw": {
+   "confirm": false,
+   "threshold": 0.1859
+  },
+  "ey": {
+   "confirm": true,
+   "threshold": 0.3203,
+   "test_accept_correct": 0.682,
+   "test_close_partner": 0.074,
+   "test_close_partner_upper95": 0.091,
+   "test_any_wrong": 0.016
+  },
+  "ay": {
+   "confirm": true,
+   "threshold": 0.2056,
+   "test_accept_correct": 0.739,
+   "test_close_partner": 0.017,
+   "test_close_partner_upper95": 0.032,
+   "test_any_wrong": 0.015
+  },
+  "ow": {
+   "confirm": false,
+   "threshold": 0.2173
+  },
+  "aw": {
+   "confirm": true,
+   "threshold": 0.0827,
+   "test_accept_correct": 0.884,
+   "test_close_partner": 0.071,
+   "test_close_partner_upper95": 0.085,
+   "test_any_wrong": 0.026
+  },
+  "er": {
+   "confirm": false,
+   "threshold": 0.0388
+  },
+  "ao": {
+   "confirm": false,
+   "threshold": 0.1282
+  },
+  "m": {
+   "confirm": false,
+   "threshold": 0.2353
+  },
+  "n": {
+   "confirm": false,
+   "threshold": 0.1834
+  },
+  "ng": {
+   "confirm": false,
+   "threshold": 0.0706
+  },
+  "s": {
+   "confirm": false,
+   "threshold": 0.4616
+  },
+  "sh": {
+   "confirm": true,
+   "threshold": 0.5518,
+   "test_accept_correct": 0.856,
+   "test_close_partner": 0.019,
+   "test_close_partner_upper95": 0.033,
+   "test_any_wrong": 0.002
+  },
+  "f": {
+   "confirm": false,
+   "threshold": 0.1471
+  },
+  "v": {
+   "confirm": true,
+   "threshold": 0.0921,
+   "test_accept_correct": 0.703,
+   "test_close_partner": 0.067,
+   "test_close_partner_upper95": 0.08,
+   "test_any_wrong": 0.033
+  },
+  "z": {
+   "confirm": false,
+   "threshold": 0.1894
+  },
+  "th": {
+   "confirm": false,
+   "threshold": 0.0474
+  },
+  "dh": {
+   "confirm": false,
+   "threshold": 0.2218
+  },
+  "l": {
+   "confirm": false,
+   "threshold": 0.0606
+  },
+  "r": {
+   "confirm": false,
+   "threshold": 0.0538
+  },
+  "h": {
+   "confirm": true,
+   "threshold": 0.7209,
+   "test_accept_correct": 0.734,
+   "test_close_partner": 0.002,
+   "test_close_partner_upper95": 0.005,
+   "test_any_wrong": 0.001
+  },
+  "b": {
+   "confirm": true,
+   "threshold": 0.3257,
+   "test_accept_correct": 0.66,
+   "test_close_partner": 0.019,
+   "test_close_partner_upper95": 0.028,
+   "test_any_wrong": 0.003
+  },
+  "p": {
+   "confirm": true,
+   "threshold": 0.1363,
+   "test_accept_correct": 0.711,
+   "test_close_partner": 0.058,
+   "test_close_partner_upper95": 0.071,
+   "test_any_wrong": 0.013
+  },
+  "t": {
+   "confirm": false,
+   "threshold": 0.1812
+  },
+  "d": {
+   "confirm": false,
+   "threshold": 0.0957
+  },
+  "k": {
+   "confirm": false,
+   "threshold": 0.1794
+  },
+  "g": {
+   "confirm": false,
+   "threshold": 0.1263
+  },
+  "w": {
+   "confirm": true,
+   "threshold": 0.6246,
+   "test_accept_correct": 0.654,
+   "test_close_partner": 0.008,
+   "test_close_partner_upper95": 0.013,
+   "test_any_wrong": 0.001
+  },
+  "y": {
+   "confirm": true,
+   "threshold": 0.2596,
+   "test_accept_correct": 0.741,
+   "test_close_partner": 0.026,
+   "test_close_partner_upper95": 0.034,
+   "test_any_wrong": 0.006
+  }
+ }
+}

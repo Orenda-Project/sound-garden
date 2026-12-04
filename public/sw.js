@@ -9,6 +9,7 @@
 //  - the page shell is served from this build's own copy and never overwritten; JSON is shown from the copy and refreshed in the background.
 //  - only this site's own caches are ever deleted: names starting sound-garden-code-. Other sites share this origin; their caches are never touched.
 //  - the app can ask for the core clips (sounds, instructions) to be fetched ahead, a few MB, once
+//  - /soundcheck/ (the optional sound checker, 0.5 MB) is left alone the same way: the page keeps it in sound-garden-soundcheck-v1
 //  - /whistle/ (the optional listening model) is not handled here at all: the page keeps those files in its own cache, sound-garden-whistle-v1 (not sg-v1, not sound-garden-code-*, so cleanup never touches it)
 const BUILD = '__SG_BUILD__';
 const MEDIA = 'sg-v1';
@@ -59,6 +60,7 @@ self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.startsWith(new URL('whistle/', self.registration.scope).pathname)) return;   // the listening files (18 MB) are fetched and kept by the page itself, in sound-garden-whistle-v1, only after a grown-up turns listening on: never cached here
+  if (u.pathname.startsWith(new URL('soundcheck/', self.registration.scope).pathname)) return;   // the sound checker files (0.5 MB): fetched and kept by the page itself, in sound-garden-soundcheck-v1, only after a grown-up turns it on
   const media = MEDIA_RE.test(u.pathname);
   if (media || ASSET_RE.test(u.pathname)) {
     e.respondWith((async () => {

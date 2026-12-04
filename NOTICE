@@ -14,3 +14,11 @@ Listening (optional, off by default; kept in public/whistle/, loaded only after 
     Source: https://huggingface.co/Cactus-Compute/cactus  (releases/4.2.2/wasm/), unmodified. Project: https://github.com/cactus-compute/cactus
 
   Each file's size and SHA-256 are in engine/app/src/myturn/files.json; tools/check_whistle.py fails if a file differs.
+
+Sound checker (optional, off by default; kept in public/soundcheck/, loaded only after a grown-up turns on listening and "I heard it")
+
+  sound_checker.onnx  (494,839 bytes)  mel_config.json  (47,611 bytes)
+    A small sound recogniser (122,587 parameters) made for Sound Garden, distilled from a larger teacher model and trained on speechocean762
+    (expert-scored English read by Mandarin-speaking children and adults; CC BY 4.0). It runs in this site's own JavaScript (engine/app/src/myturn/sc-core.js).
+    Evidence and limits: plan/falou-gauntlet/spike-checker/ROUND-2.md. Training data and teacher licences are to be confirmed before this is switched on for anyone.
+  Each file's size and SHA-256 are in engine/app/src/myturn/sc-files.json; tools/check_whistle.py fails if a file differs.
