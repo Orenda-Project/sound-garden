@@ -1,6 +1,7 @@
 // The sound checker's page side and its switch, with a fake store and a fake worker (no browser): what it may load, when, and that its only output is "heard".
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CHECKABLE, canCheck } from './sc-sounds.js';
+import fs from 'node:fs';
 import { thresholds, cfg } from '../../../../tests/js/sc-fixtures.js';
 
 let dbStore = {};
@@ -112,5 +113,52 @@ describe('check', () => {
     const f = fakes(); await f.chk.preload(); expect(f.calls).toMatchObject({ install: 1, spawn: 1, run: 0 });
     const bad = makeChecker({ store: { installed: async () => { throw new Error('x'); } }, spawn() {}, mark() {} });
     await expect(bad.preload()).resolves.toBeUndefined();
+  });
+});
+
+describe('a crashed worker', () => {
+  it('is not asked again this visit: the next check returns at once and starts nothing', async () => {
+    let spawned = 0;
+    const spawn = () => { spawned++; const w = { terminate() {}, postMessage(m) { if (m.type === 'init') setTimeout(() => w.onmessage({ data: { id: m.id, type: 'ready', keys: cfg.keys } })); else setTimeout(() => w.onerror({ message: 'boom' })); } }; return w; };
+    const store = { installed: async () => true, readAll: async () => ({ 'sound_checker.onnx': new ArrayBuffer(8), 'mel_config.json': new ArrayBuffer(8) }) };
+    const chk = makeChecker({ store, spawn, mark() {}, limits: () => ({ init: 500, run: 5000 }) });
+    const take = { pcm: async () => new Float32Array(16000) };
+    const t0 = Date.now();
+    expect(await chk.check(take, 'sh')).toBeNull();
+    expect(Date.now() - t0).toBeLessThan(1000);   // not the 5 s run limit
+    expect(chk.state()).toMatchObject({ off: true, loaded: false });
+    expect(await chk.check(take, 'sh')).toBeNull();
+    expect(spawned).toBe(1);
+  });
+});
+
+describe('remove', () => {
+  it('stops the worker and deletes the kept files', async () => {
+    let removed = 0, terminated = 0;
+    const store = { installed: async () => true, remove: async () => { removed++; }, readAll: async () => ({ 'sound_checker.onnx': new ArrayBuffer(8), 'mel_config.json': new ArrayBuffer(8) }) };
+    const spawn = () => { const w = { terminate() { terminated++; }, postMessage(m) { setTimeout(() => w.onmessage({ data: { id: m.id, type: 'ready', keys: cfg.keys } })); } }; return w; };
+    const chk = makeChecker({ store, spawn, mark() {} });
+    await chk.preload(); expect(chk.state().loaded).toBe(true);
+    await chk.remove();
+    expect(removed).toBe(1); expect(terminated).toBe(1); expect(chk.state().loaded).toBe(false);
+  });
+});
+
+describe('credits and pointers', () => {
+  const notice = fs.readFileSync(new URL('../../../../NOTICE', import.meta.url), 'utf8');
+  it('NOTICE credits speechocean762 with authors, citation, licence link and a statement of changes', () => {
+    for (const must of ['Junbo Zhang', 'Daniel Povey', 'Interspeech 2021', 'openslr.org/101', 'creativecommons.org/licenses/by/4.0', 'Changes made']) expect(notice).toContain(must);
+    expect(notice).toContain('teacher model is NOT confirmed');
+  });
+  it('every docs/sound-checker path named in the source exists in the repo', () => {
+    const root = new URL('../../../../', import.meta.url);
+    const srcs = ['NOTICE', 'engine/app/src/myturn/soundcheck.js', 'engine/app/src/myturn/sc-sounds.js', 'engine/app/src/myturn/flag.js', 'engine/app/src/myturn/sc-files.json'];
+    let n = 0;
+    for (const f of srcs) for (const m of fs.readFileSync(new URL(f, root), 'utf8').matchAll(/docs\/sound-checker\/[A-Za-z0-9_.-]+\.md/g)) { n++; expect(fs.existsSync(new URL(m[0], root)), m[0]).toBe(true); }
+    expect(n).toBeGreaterThanOrEqual(4);
+  });
+  it('no source points at the untracked plan/falou-gauntlet/spike-checker folder for a document', () => {
+    for (const f of ['NOTICE', 'engine/app/src/myturn/soundcheck.js', 'engine/app/src/myturn/sc-sounds.js', 'engine/app/src/myturn/flag.js'])
+      expect(fs.readFileSync(new URL('../../../../' + f, import.meta.url), 'utf8')).not.toContain('spike-checker/ROUND-2');
   });
 });

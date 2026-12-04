@@ -1,4 +1,4 @@
-// The sound checker, page side (round 2, plan/falou-gauntlet/spike-checker/ROUND-2.md). Loaded with import() ONLY after soundCheckOn() (flag.js) said yes, which
+// The sound checker, page side (round 2, docs/sound-checker/ROUND-2.md). Loaded with import() ONLY after soundCheckOn() (flag.js) said yes, which
 // needs a grown-up to have ticked listening AND "I heard it". With either off nothing here is fetched, parsed or run.
 //
 // What it may do: for ONE of ten sounds (sc-sounds.js), tell the turn "yes, I heard that sound". That is its only output.
@@ -47,7 +47,7 @@ export function makeChecker(dep = {}) {
       const f = await store.readAll();
       S.worker = spawn();
       S.worker.onmessage = e => { const p = S.pending.get(e.data.id); if (!p) return; S.pending.delete(e.data.id); e.data.type === 'error' ? p.reject(new Error(e.data.message)) : p.resolve(e.data); };
-      S.worker.onerror = ev => { for (const [, p] of S.pending) p.reject(new Error(ev && ev.message || 'worker error')); S.pending.clear(); };
+      S.worker.onerror = ev => { S.off = true; kill(ev && ev.message || 'worker error'); };   // a crashed worker is not asked again this visit: no later turn waits for it
       const r = await call({ type: 'init', onnx: f['sound_checker.onnx'], cfg: f['mel_config.json'] }, [f['sound_checker.onnx'], f['mel_config.json']], lim().init);
       S.keys = r.keys;
       return true;
@@ -83,9 +83,11 @@ export function makeChecker(dep = {}) {
       return null;
     } catch { return null; }
   }
-  return { check, preload, state: () => ({ loaded: !!S.ready, off: S.off, strikes: S.strikes }), shutdown: () => kill('shutdown') };
+  // the grown-up unticked the box (or listening): stop, and delete the kept files
+  async function remove() { kill('removed'); S.off = false; S.tried = false; try { await store.remove(); } catch { /* nothing kept */ } }
+  return { check, preload, remove, state: () => ({ loaded: !!S.ready, off: S.off, strikes: S.strikes }), shutdown: () => kill('shutdown') };
 }
 
 const shared = makeChecker();
-export const check = shared.check, preload = shared.preload, state = shared.state;
+export const check = shared.check, preload = shared.preload, remove = shared.remove, state = shared.state;
 if (typeof addEventListener === 'function') addEventListener('pagehide', () => shared.shutdown());

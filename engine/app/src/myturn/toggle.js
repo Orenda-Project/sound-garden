@@ -39,12 +39,21 @@ export function listenSetting(privacyP, privacyOff) {
     // write My turn's own value first, so that unticking the model later can never be read as the old single switch being off (see flag.js)
     try { if ((await db.setting(TURN_SETTING)) === undefined) await db.setting(TURN_SETTING, turnCb.checked); } catch { /* no db */ }
     try { await db.setting(SETTING, cb.checked); } catch { /* no db: the box shows the choice for this visit */ }
+    if (!cb.checked && scCb.checked) await clearSc();   // listening off turns the sound check off with it, so re-ticking listening never brings it back
     sync(cb.checked);
   });
-  scCb.addEventListener('change', async () => {
-    try { await db.setting(SOUND_CHECK, scCb.checked); } catch { /* no db: the box shows the choice for this visit */ }
+  // unticked: forget the choice and delete the 0.5 MB of kept files (only when something was ever loaded: the cache is looked at, nothing is fetched)
+  const clearSc = async () => {
+    scCb.checked = false;
+    try { await db.setting(SOUND_CHECK, false); } catch { /* no db */ }
     paint();
-    if (scCb.checked) import('./soundcheck.js').then(m => m.preload(), () => {});   // warm it up now (0.5 MB, once); it is fetched at no other moment
+    import('./soundcheck.js').then(m => m.remove(), () => {});
+  };
+  scCb.addEventListener('change', async () => {
+    if (!scCb.checked) return clearSc();
+    try { await db.setting(SOUND_CHECK, true); } catch { /* no db: the box shows the choice for this visit */ }
+    paint();
+    import('./soundcheck.js').then(m => m.preload(), () => {});   // warm it up now (0.5 MB, once); it is fetched at no other moment
   });
   return [
     h('label', { class: 'chkrow', for: 'myturn-on' }, turnCb, h('span', {}, 'My turn: the learner records themselves')),

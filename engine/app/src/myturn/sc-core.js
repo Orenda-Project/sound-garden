@@ -1,5 +1,5 @@
 // The round-2 sound checker, as plain functions with no browser in them (so node tests can run them and the worker can import them).
-//   front end : makeFeaturizer(cfg) is a line-for-line port of plan/falou-gauntlet/spike-checker/export2/featurize.cjs (the file the parity proof, repro_200.py, ran).
+//   front end : makeFeaturizer(cfg) is a line-for-line port of tests/js/sc-ref/featurize.cjs (a copy of export2/featurize.cjs) (the file the parity proof, repro_200.py, ran).
 //               Do not change a step: parity with training depends on all of them. sc-core.test.js runs it against that file's saved output.
 //   trim      : trimClip(pcm) is what the browser does BEFORE the front end (INTEGRATION.md step 4: trim leading and trailing silence, no check under 100 ms).
 //               The scorer never saw this step: its clips were forced-aligner cuts. tests/js/sc-preprocess.test.js measures what it changes.

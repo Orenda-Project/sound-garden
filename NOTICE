@@ -18,7 +18,12 @@ Listening (optional, off by default; kept in public/whistle/, loaded only after 
 Sound checker (optional, off by default; kept in public/soundcheck/, loaded only after a grown-up turns on listening and "I heard it")
 
   sound_checker.onnx  (494,839 bytes)  mel_config.json  (47,611 bytes)
-    A small sound recogniser (122,587 parameters) made for Sound Garden, distilled from a larger teacher model and trained on speechocean762
-    (expert-scored English read by Mandarin-speaking children and adults; CC BY 4.0). It runs in this site's own JavaScript (engine/app/src/myturn/sc-core.js).
-    Evidence and limits: plan/falou-gauntlet/spike-checker/ROUND-2.md. Training data and teacher licences are to be confirmed before this is switched on for anyone.
+    A small sound recogniser (122,587 parameters) made for Sound Garden, distilled from a larger teacher model and trained on speechocean762.
+    It runs in this site's own JavaScript (engine/app/src/myturn/sc-core.js).
+    Training data: speechocean762, Junbo Zhang, Zhiwen Zhang, Yongqing Wang, Zhiyong Yan, Qiong Song, Yukai Huang, Ke Li, Daniel Povey, Yujun Wang,
+    "speechocean762: An Open-Source Non-native English Speech Corpus For Pronunciation Assessment", Interspeech 2021. https://www.openslr.org/101
+    Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes made: the recordings were cut into single sounds with a forced aligner and used to train
+    a derived model; no corpus audio is distributed here, only the trained weights.
+    Evidence and limits: docs/sound-checker/ROUND-2.md (with INTEGRATION.md and CRITIC-1.md). The licence of the teacher model is NOT confirmed, and the
+    weights are served publicly from this site: confirm before this is switched on for anyone or merged.
   Each file's size and SHA-256 are in engine/app/src/myturn/sc-files.json; tools/check_whistle.py fails if a file differs.

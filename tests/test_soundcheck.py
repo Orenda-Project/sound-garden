@@ -140,6 +140,14 @@ def test_the_grown_up_box_is_off_by_default_hidden_without_listening_and_warms_t
     pg.click('label[for=soundcheck-on]')
     wait_until(lambda: get_setting(pg, 'myTurnSoundCheck') is False, 10, 'stored off')
     assert '0.5 MB' not in pg.inner_text('.priv-notdo')
+    wait_until(lambda: SCCACHE not in cache_names(pg), 10, 'unticking deletes the kept files')
+    # tick again, then turn LISTENING off: the sound check goes off with it, its files go, and re-ticking listening does not bring it back
+    pg.click('label[for=soundcheck-on]'); wait_until(lambda: SCCACHE in cache_names(pg), 30, 'kept again')
+    pg.click('label[for=listen-on]')
+    wait_until(lambda: get_setting(pg, 'myTurnSoundCheck') is False, 10, 'cleared with listening')
+    wait_until(lambda: SCCACHE not in cache_names(pg), 10, 'files deleted with listening')
+    pg.click('label[for=listen-on]')
+    assert not pg.locator('#soundcheck-on').is_checked(), 're-ticking listening must not bring the sound check back'
     # without listening the box is not offered
     app2 = make('y', flags='listen=0')
     pg2 = app2.open(); pg2.evaluate("window.__engine.app.home()"); pg2.wait_for_selector('.home')
