@@ -12,7 +12,7 @@ import { teacher } from '../teacher.js';
 export const INSTRUMENT = [
   { id: 'letters', title: 'Letter sounds', pass: 28, items: 'a b c d e f g h i j k l m n o p qu r s t u v w x y z ck ff ll ss zz'.split(' ') },
   { id: 'real', title: 'Real words', pass: 18, items: 'sat pin mad dog sock cut hen fib bell hats jog van wig box yak zip quiz big dip mess'.split(' ') },
-  { id: 'pseudo', title: 'Alien words', pass: 9, items: 'taf nid gof sok rup haz vin quob fex dut'.split(' ') },
+  { id: 'pseudo', title: 'Alien words', pass: 9, items: 'taf nid gof kig rup haz vin quob fex dut'.split(' ') },
   { id: 'heart', title: 'Tricky words', pass: 22, items: 'a I the is to of and was said you are he she we me be do what they one have go no so'.split(' ') },
   { id: 'context', title: 'Tricky words in a sentence', pass: 5, items: [['The', 'The dog ran.'], ['They', 'They are at the dock.'], ['What', 'What did you get?'], ['Have', 'Have you got a map?'], ['Go', 'Go to the dock.'], ['said', 'I said so.']] },
   { id: 'dictation', title: 'Spelling', pass: 9, items: 'hat bug fox jazz sock dog pig sat in mud'.split(' ') },   // 5 words + the sentence "The dog and the pig sat in the mud." (its 5 decodable words)

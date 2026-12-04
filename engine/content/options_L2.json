@@ -3834,16 +3834,16 @@
   },
   "stress": 1
  },
- "hink": {
+ "yink": {
   "target": {
-   "w": "hink",
+   "w": "yink",
    "p": [
-    "hh",
+    "y",
     "ih",
     "ng",
     "k"
    ],
-   "ipa": "hˈɪŋk",
+   "ipa": "jˈɪŋk",
    "cell": "target"
   },
   "foils": [
@@ -3859,14 +3859,14 @@
     "cell": "onset"
    },
    {
-    "w": "hoonk",
+    "w": "yoonk",
     "p": [
-     "hh",
+     "y",
      "uw",
      "ng",
      "k"
     ],
-    "ipa": "hˈuŋk",
+    "ipa": "jˈuŋk",
     "cell": "vowel"
    },
    {

@@ -55,8 +55,8 @@
   "pseudo": [
    "tas",
    "nas",
-   "pas",
-   "tis",
+   "nin",
+   "tist",
    "nis"
   ],
   "dictation": [
@@ -249,8 +249,8 @@
     "pseudo": [
      "tas",
      "nas",
-     "pas",
-     "tis",
+     "nin",
+     "tist",
      "nis"
     ]
    },
@@ -305,8 +305,8 @@
   "pseudo": [
    "tas",
    "nas",
-   "pas",
-   "tis",
+   "nin",
+   "tist",
    "nis"
   ]
  },

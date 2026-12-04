@@ -1679,7 +1679,7 @@
   },
   "foils": [
    {
-    "w": "pas",
+    "w": "paz",
     "p": [
      "p",
      "aa",
@@ -4847,16 +4847,16 @@
   },
   "stress": 1
  },
- "farb": {
+ "marb": {
   "target": {
-   "w": "farb",
+   "w": "marb",
    "p": [
-    "f",
+    "m",
     "aa",
     "r",
     "b"
    ],
-   "ipa": "fˈɑɹb",
+   "ipa": "mˈɑɹb",
    "cell": "target"
   },
   "foils": [
@@ -4872,14 +4872,14 @@
     "cell": "onset"
    },
    {
-    "w": "foorb",
+    "w": "moorb",
     "p": [
-     "f",
+     "m",
      "uh",
      "r",
      "b"
     ],
-    "ipa": "fˈʊɹb",
+    "ipa": "mˈʊɹb",
     "cell": "vowel"
    },
    {
@@ -9357,26 +9357,26 @@
   },
   "stress": 1
  },
- "knop": {
+ "knup": {
   "target": {
-   "w": "knop",
+   "w": "knup",
    "p": [
     "n",
-    "aa",
+    "ah",
     "p"
    ],
-   "ipa": "nˈɑp",
+   "ipa": "nˈʌp",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "zop",
+    "w": "zup",
     "p": [
      "z",
-     "aa",
+     "ah",
      "p"
     ],
-    "ipa": "zˈɑp",
+    "ipa": "zˈʌp",
     "cell": "onset"
    },
    {
@@ -15483,50 +15483,50 @@
   },
   "stress": 2
  },
- "snape": {
+ "snabe": {
   "target": {
-   "w": "snape",
+   "w": "snabe",
    "p": [
     "s",
     "n",
     "ey",
-    "p"
+    "b"
    ],
-   "ipa": "snˈeɪp",
+   "ipa": "snˈeɪb",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "smayp",
+    "w": "smayb",
     "p": [
      "s",
      "m",
      "ey",
-     "p"
+     "b"
     ],
-    "ipa": "smˈeɪp",
+    "ipa": "smˈeɪb",
     "cell": "onset"
    },
    {
-    "w": "sneep",
+    "w": "sneeb",
     "p": [
      "s",
      "n",
      "iy",
-     "p"
+     "b"
     ],
-    "ipa": "snˈip",
+    "ipa": "snˈib",
     "cell": "vowel"
    },
    {
-    "w": "smeep",
+    "w": "smeeb",
     "p": [
      "s",
      "m",
      "iy",
-     "p"
+     "b"
     ],
-    "ipa": "smˈip",
+    "ipa": "smˈib",
     "cell": "onset+vowel"
    }
   ],

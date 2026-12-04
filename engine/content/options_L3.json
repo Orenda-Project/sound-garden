@@ -557,28 +557,28 @@
   },
   "stress": 2
  },
- "blight": {
+ "glight": {
   "target": {
-   "w": "blight",
+   "w": "glight",
    "p": [
-    "b",
+    "g",
     "l",
     "ay",
     "t"
    ],
-   "ipa": "blˈaɪt",
+   "ipa": "ɡlˈaɪt",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "blighl",
+    "w": "glighl",
     "p": [
-     "b",
+     "g",
      "l",
      "ay",
      "l"
     ],
-    "ipa": "blˈaɪl",
+    "ipa": "ɡlˈaɪl",
     "cell": "chain"
    },
    {
@@ -15958,50 +15958,50 @@
   },
   "stress": 2
  },
- "sneed": {
+ "sneem": {
   "target": {
-   "w": "sneed",
+   "w": "sneem",
    "p": [
     "s",
     "n",
     "iy",
-    "d"
+    "m"
    ],
-   "ipa": "snˈid",
+   "ipa": "snˈim",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "smeed",
+    "w": "smeem",
     "p": [
      "s",
      "m",
      "iy",
-     "d"
+     "m"
     ],
-    "ipa": "smˈid",
+    "ipa": "smˈim",
     "cell": "onset"
    },
    {
-    "w": "snood",
+    "w": "snoom",
     "p": [
      "s",
      "n",
      "uw",
-     "d"
+     "m"
     ],
-    "ipa": "snˈud",
+    "ipa": "snˈum",
     "cell": "vowel"
    },
    {
-    "w": "smood",
+    "w": "smoom",
     "p": [
      "s",
      "m",
      "uw",
-     "d"
+     "m"
     ],
-    "ipa": "smˈud",
+    "ipa": "smˈum",
     "cell": "onset+vowel"
    }
   ],
@@ -17845,42 +17845,42 @@
   "early": true,
   "stress": 3
  },
- "strine": {
+ "strime": {
   "target": {
-   "w": "strine",
+   "w": "strime",
    "p": [
     "s",
     "t",
     "r",
     "ay",
-    "n"
+    "m"
    ],
-   "ipa": "stɹˈaɪn",
+   "ipa": "stɹˈaɪm",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "strin",
+    "w": "strim",
     "p": [
      "s",
      "t",
      "r",
      "ih",
-     "n"
+     "m"
     ],
-    "ipa": "stɹˈɪn",
+    "ipa": "stɹˈɪm",
     "cell": "chain"
    },
    {
-    "w": "stroan",
+    "w": "stroam",
     "p": [
      "s",
      "t",
      "r",
      "ow",
-     "n"
+     "m"
     ],
-    "ipa": "stɹˈoʊn",
+    "ipa": "stɹˈoʊm",
     "cell": "chain"
    }
   ],
@@ -20550,50 +20550,54 @@
   },
   "stress": 1
  },
- "wince": {
+ "plince": {
   "target": {
-   "w": "wince",
+   "w": "plince",
    "p": [
-    "w",
+    "p",
+    "l",
     "ih",
     "n",
     "s"
    ],
-   "ipa": "wˈɪns",
+   "ipa": "plˈɪns",
    "cell": "target"
   },
   "foils": [
    {
-    "w": "vins",
+    "w": "blins",
     "p": [
-     "v",
+     "b",
+     "l",
      "ih",
      "n",
      "s"
     ],
-    "ipa": "vˈɪns",
+    "ipa": "blˈɪns",
     "cell": "onset"
    },
    {
-    "w": "wayns",
+    "w": "playns",
     "p": [
-     "w",
+     "p",
+     "l",
      "ey",
      "n",
      "s"
     ],
-    "ipa": "wˈeɪns",
+    "ipa": "plˈeɪns",
     "cell": "vowel"
    },
    {
-    "w": "vayns",
+    "w": "blayns",
     "p": [
-     "v",
+     "b",
+     "l",
      "ey",
      "n",
      "s"
     ],
-    "ipa": "vˈeɪns",
+    "ipa": "blˈeɪns",
     "cell": "onset+vowel"
    }
   ],
@@ -21336,5 +21340,48 @@
    "vowel": 1
   },
   "stress": 1
+ },
+ "grame": {
+  "target": {
+   "w": "grame",
+   "p": [
+    "g",
+    "r",
+    "ey",
+    "m"
+   ],
+   "ipa": "ɡɹˈeɪm",
+   "cell": "target"
+  },
+  "foils": [
+   {
+    "w": "graze",
+    "p": [
+     "g",
+     "r",
+     "ey",
+     "z"
+    ],
+    "ipa": "ɡɹˈeɪz",
+    "cell": "chain"
+   },
+   {
+    "w": "praise",
+    "p": [
+     "p",
+     "r",
+     "ey",
+     "z"
+    ],
+    "ipa": "pɹˈeɪz",
+    "cell": "chain"
+   }
+  ],
+  "kind": "pseudo",
+  "via": "early chain",
+  "lesson": "L3.04",
+  "axes": [],
+  "early": true,
+  "stress": 2
  }
 }

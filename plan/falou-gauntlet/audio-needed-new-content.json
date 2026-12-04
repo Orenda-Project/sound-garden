@@ -7167,5 +7167,439 @@
     "L4.13.2"
    ]
   }
- ]
+ ],
+ "replacementClips": {
+  "note": "Clips the LIVE lessons (L1-L4) need for the made-up words that replaced real English words (see plan/madeup-allow.txt, git history). Kept apart from `clips` because those belong to not-yet-listed lessons; tools/build_pending.py does not produce this list, so keep it if that file is regenerated. Nothing is rendered; the owner approves each clip by ear. A word marked `replaces` is the made-up target; the rest are its option-set foils.",
+  "counts": {
+   "made-up-word": 14,
+   "option-foil": 27,
+   "total": 41
+  },
+  "clips": [
+   {
+    "key": "w:nin",
+    "kind": "made-up-word",
+    "text": "nin",
+    "ipa": "nˈɪn",
+    "lessons": [
+     "L1.03"
+    ],
+    "replaces": "pas",
+    "note": "made-up word replacing the real word \"pas\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:zˈɪn",
+    "kind": "option-foil",
+    "text": "zin",
+    "ipa": "zˈɪn",
+    "lessons": [
+     "L1.03"
+    ],
+    "note": "made-up foil for the option set of \"nin\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:nˈoʊn",
+    "kind": "option-foil",
+    "text": "noan",
+    "ipa": "nˈoʊn",
+    "lessons": [
+     "L1.03"
+    ],
+    "note": "made-up foil for the option set of \"nin\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:zˈoʊn",
+    "kind": "option-foil",
+    "text": "zoan",
+    "ipa": "zˈoʊn",
+    "lessons": [
+     "L1.03"
+    ],
+    "note": "made-up foil for the option set of \"nin\": check by ASR and by ear"
+   },
+   {
+    "key": "w:tist",
+    "kind": "made-up-word",
+    "text": "tist",
+    "ipa": "tˈɪst",
+    "lessons": [
+     "L1.03"
+    ],
+    "replaces": "tis",
+    "note": "made-up word replacing the real word \"tis\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:zˈɪst",
+    "kind": "option-foil",
+    "text": "zist",
+    "ipa": "zˈɪst",
+    "lessons": [
+     "L1.03"
+    ],
+    "note": "made-up foil for the option set of \"tist\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:tˈæst",
+    "kind": "option-foil",
+    "text": "tast",
+    "ipa": "tˈæst",
+    "lessons": [
+     "L1.03"
+    ],
+    "note": "made-up foil for the option set of \"tist\": check by ASR and by ear"
+   },
+   {
+    "key": "w:gom",
+    "kind": "made-up-word",
+    "text": "gom",
+    "ipa": "ɡˈɑm",
+    "lessons": [
+     "L1.05"
+    ],
+    "replaces": "pog",
+    "note": "made-up word replacing the real word \"pog\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:ɡˈim",
+    "kind": "option-foil",
+    "text": "geem",
+    "ipa": "ɡˈim",
+    "lessons": [
+     "L1.05"
+    ],
+    "note": "made-up foil for the option set of \"gom\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:zˈim",
+    "kind": "option-foil",
+    "text": "zeem",
+    "ipa": "zˈim",
+    "lessons": [
+     "L1.05"
+    ],
+    "note": "made-up foil for the option set of \"gom\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:wˈɪd",
+    "kind": "option-foil",
+    "text": "wid",
+    "ipa": "wˈɪd",
+    "lessons": [
+     "L1.05"
+    ],
+    "note": "made-up foil for the option set of \"gid\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:wˈʌd",
+    "kind": "option-foil",
+    "text": "wud",
+    "ipa": "wˈʌd",
+    "lessons": [
+     "L1.05"
+    ],
+    "note": "made-up foil for the option set of \"gid\": check by ASR and by ear"
+   },
+   {
+    "key": "w:kig",
+    "kind": "made-up-word",
+    "text": "kig",
+    "ipa": "kˈɪɡ",
+    "lessons": [
+     "L1.06"
+    ],
+    "replaces": "sok",
+    "note": "made-up word replacing the real word \"sok\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:kˈɪb",
+    "kind": "option-foil",
+    "text": "kib",
+    "ipa": "kˈɪb",
+    "lessons": [
+     "L1.06"
+    ],
+    "note": "made-up foil for the option set of \"kig\": check by ASR and by ear"
+   },
+   {
+    "key": "w:dess",
+    "kind": "made-up-word",
+    "text": "dess",
+    "ipa": "dˈɛs",
+    "lessons": [
+     "L1.10"
+    ],
+    "replaces": "fess",
+    "note": "made-up word replacing the real word \"fess\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:dˈɛf",
+    "kind": "option-foil",
+    "text": "deff",
+    "ipa": "dˈɛf",
+    "lessons": [
+     "L1.10"
+    ],
+    "note": "made-up foil for the option set of \"dess\": check by ASR and by ear"
+   },
+   {
+    "key": "w:zam",
+    "kind": "made-up-word",
+    "text": "zam",
+    "ipa": "zˈæm",
+    "lessons": [
+     "L1.12"
+    ],
+    "replaces": "zag",
+    "note": "made-up word replacing the real word \"zag\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:vˈæm",
+    "kind": "option-foil",
+    "text": "vam",
+    "ipa": "vˈæm",
+    "lessons": [
+     "L1.12"
+    ],
+    "note": "made-up foil for the option set of \"zam\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:vˈɛm",
+    "kind": "option-foil",
+    "text": "vem",
+    "ipa": "vˈɛm",
+    "lessons": [
+     "L1.12"
+    ],
+    "note": "made-up foil for the option set of \"zam\": check by ASR and by ear"
+   },
+   {
+    "key": "w:yink",
+    "kind": "made-up-word",
+    "text": "yink",
+    "ipa": "jˈɪŋk",
+    "lessons": [
+     "L2.05"
+    ],
+    "replaces": "hink",
+    "note": "made-up word replacing the real word \"hink\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:jˈuŋk",
+    "kind": "option-foil",
+    "text": "yoonk",
+    "ipa": "jˈuŋk",
+    "lessons": [
+     "L2.05"
+    ],
+    "note": "made-up foil for the option set of \"yink\": check by ASR and by ear"
+   },
+   {
+    "key": "w:grame",
+    "kind": "made-up-word",
+    "text": "grame",
+    "ipa": "ɡɹˈeɪm",
+    "lessons": [
+     "L3.04"
+    ],
+    "replaces": "grape",
+    "note": "made-up word replacing the real word \"grape\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "w:plince",
+    "kind": "made-up-word",
+    "text": "plince",
+    "ipa": "plˈɪns",
+    "lessons": [
+     "L3.07"
+    ],
+    "replaces": "wince",
+    "note": "made-up word replacing the real word \"wince\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:blˈɪns",
+    "kind": "option-foil",
+    "text": "blins",
+    "ipa": "blˈɪns",
+    "lessons": [
+     "L3.07"
+    ],
+    "note": "made-up foil for the option set of \"plince\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:plˈeɪns",
+    "kind": "option-foil",
+    "text": "playns",
+    "ipa": "plˈeɪns",
+    "lessons": [
+     "L3.07"
+    ],
+    "note": "made-up foil for the option set of \"plince\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:blˈeɪns",
+    "kind": "option-foil",
+    "text": "blayns",
+    "ipa": "blˈeɪns",
+    "lessons": [
+     "L3.07"
+    ],
+    "note": "made-up foil for the option set of \"plince\": check by ASR and by ear"
+   },
+   {
+    "key": "w:sneem",
+    "kind": "made-up-word",
+    "text": "sneem",
+    "ipa": "snˈim",
+    "lessons": [
+     "L3.11"
+    ],
+    "replaces": "sneed",
+    "note": "made-up word replacing the real word \"sneed\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:smˈim",
+    "kind": "option-foil",
+    "text": "smeem",
+    "ipa": "smˈim",
+    "lessons": [
+     "L3.11"
+    ],
+    "note": "made-up foil for the option set of \"sneem\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:snˈum",
+    "kind": "option-foil",
+    "text": "snoom",
+    "ipa": "snˈum",
+    "lessons": [
+     "L3.11"
+    ],
+    "note": "made-up foil for the option set of \"sneem\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:smˈum",
+    "kind": "option-foil",
+    "text": "smoom",
+    "ipa": "smˈum",
+    "lessons": [
+     "L3.11"
+    ],
+    "note": "made-up foil for the option set of \"sneem\": check by ASR and by ear"
+   },
+   {
+    "key": "w:glight",
+    "kind": "made-up-word",
+    "text": "glight",
+    "ipa": "ɡlˈaɪt",
+    "lessons": [
+     "L3.17"
+    ],
+    "replaces": "blight",
+    "note": "made-up word replacing the real word \"blight\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:ɡlˈaɪl",
+    "kind": "option-foil",
+    "text": "glighl",
+    "ipa": "ɡlˈaɪl",
+    "lessons": [
+     "L3.17"
+    ],
+    "note": "made-up foil for the option set of \"glight\": check by ASR and by ear"
+   },
+   {
+    "key": "w:strime",
+    "kind": "made-up-word",
+    "text": "strime",
+    "ipa": "stɹˈaɪm",
+    "lessons": [
+     "L3.17"
+    ],
+    "replaces": "strine",
+    "note": "made-up word replacing the real word \"strine\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:stɹˈɪm",
+    "kind": "option-foil",
+    "text": "strim",
+    "ipa": "stɹˈɪm",
+    "lessons": [
+     "L3.17"
+    ],
+    "note": "made-up foil for the option set of \"strime\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:stɹˈoʊm",
+    "kind": "option-foil",
+    "text": "stroam",
+    "ipa": "stɹˈoʊm",
+    "lessons": [
+     "L3.17"
+    ],
+    "note": "made-up foil for the option set of \"strime\": check by ASR and by ear"
+   },
+   {
+    "key": "w:marb",
+    "kind": "made-up-word",
+    "text": "marb",
+    "ipa": "mˈɑɹb",
+    "lessons": [
+     "L4.01"
+    ],
+    "replaces": "farb",
+    "note": "made-up word replacing the real word \"farb\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:mˈʊɹb",
+    "kind": "option-foil",
+    "text": "moorb",
+    "ipa": "mˈʊɹb",
+    "lessons": [
+     "L4.01"
+    ],
+    "note": "made-up foil for the option set of \"marb\": check by ASR and by ear"
+   },
+   {
+    "key": "w:knup",
+    "kind": "made-up-word",
+    "text": "knup",
+    "ipa": "nˈʌp",
+    "lessons": [
+     "L4.08"
+    ],
+    "replaces": "knop",
+    "note": "made-up word replacing the real word \"knop\": check the render by ASR and by ear; it must not sound like a real word"
+   },
+   {
+    "key": "ipa:smˈeɪb",
+    "kind": "option-foil",
+    "text": "smayb",
+    "ipa": "smˈeɪb",
+    "lessons": [
+     "L4.13"
+    ],
+    "note": "made-up foil for the option set of \"snabe\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:snˈib",
+    "kind": "option-foil",
+    "text": "sneeb",
+    "ipa": "snˈib",
+    "lessons": [
+     "L4.13"
+    ],
+    "note": "made-up foil for the option set of \"snabe\": check by ASR and by ear"
+   },
+   {
+    "key": "ipa:smˈib",
+    "kind": "option-foil",
+    "text": "smeeb",
+    "ipa": "smˈib",
+    "lessons": [
+     "L4.13"
+    ],
+    "note": "made-up foil for the option set of \"snabe\": check by ASR and by ear"
+   }
+  ]
+ }
 }

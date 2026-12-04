@@ -57,7 +57,7 @@
    "nad",
    "dap",
    "tid",
-   "nam"
+   "mip"
   ],
   "dictation": [
    "dam"
@@ -202,7 +202,7 @@
      "nad",
      "dap",
      "tid",
-     "nam"
+     "mip"
     ]
    },
    "spell": {
@@ -258,7 +258,7 @@
    "nad",
    "dap",
    "tid",
-   "nam"
+   "mip"
   ]
  },
  "blocksFound": [
