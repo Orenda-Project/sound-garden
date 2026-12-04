@@ -13,6 +13,7 @@ import * as rec from './rec.js';
 
 const MAX_MS = { sound: 4000, word: 5000 };
 const TRIES = 2;   // a word: the first go and one more
+const HEARD_GRACE_MS = 400;   // after the learner's own voice has played, how much longer a sound check may take. Past it the turn goes on exactly as if there were no checker
 const ASK_MS = 12000;   // how long to wait for the browser's microphone prompt before giving the self-tap back
 
 const NOTE = {
@@ -21,7 +22,8 @@ const NOTE = {
   error: 'The microphone did not start. That is fine: say it out loud, then tap.',
 };
 
-// opts: { kind: 'sound'|'word', track, word (for a word), teach(), repair() (word), confirm() (word), ack(), fallback: [elements to show again when there is no microphone] }
+// opts: { kind: 'sound'|'word', track, word (for a word), teach(), repair() (word), confirm() (word), ack(), fallback: [elements to show again when there is no microphone],
+//         check(take) (sound only, optional): resolves true when the sound checker "heard it", anything else (null, a rejection, too slow) means nothing happened }
 // returns { el, done: Promise<{outcome, heard?}>, dispose() }
 export function turn(opts) {
   const { kind, track, word } = opts;
@@ -86,10 +88,14 @@ export function turn(opts) {
     if (!t.size) return fallback('error');
     const t0 = performance.now();
     const heard = machine ? hear.analyse(t, word) : Promise.resolve({ heard: 'skipped', why: hear ? 'sound' : 'nomodel' });
+    // a sound check (switch on, one of the ten sounds) runs beside the playback; its only possible result is "I heard that one"
+    const checked = kind === 'sound' && opts.check ? Promise.resolve().then(() => opts.check(t)).then(v => v === true, () => false) : null;
     // the teacher's clip, then the learner's own voice right after it
     await opts.teach();
     await wait(250);
     await t.play();
+    if (closed) return;
+    const soundHeard = checked ? await Promise.race([checked, new Promise(res => setTimeout(() => res(false), HEARD_GRACE_MS))]) : false;
     if (closed) return;
     // the answer is waited for only up to the device's time limit (counted from the end of the take)
     const lim = machine ? hear.limit() : 0;
@@ -115,7 +121,9 @@ export function turn(opts) {
       show(...(tries < TRIES ? [again, right] : [right]));
       again.querySelector('.bl').textContent = 'Try again';
     } else {
-      set('choose', 'Did you say it right?'); show(right, again);
+      // the same two buttons either way. A heard sound only adds a quiet line; a miss looks exactly like the checker being off
+      if (soundHeard) el.dataset.heard = 'sound';
+      set('choose', soundHeard ? 'I heard that one. Did you say it right?' : 'Did you say it right?'); show(right, again);
       again.querySelector('.bl').textContent = 'Again';
     }
     mark('my-turn', { step: 'choose', kind, word, tries });
@@ -123,7 +131,7 @@ export function turn(opts) {
 
   mic.addEventListener('click', press);
   stopBtn.addEventListener('click', endTake);
-  again.addEventListener('click', () => { if (state !== 'choose') return; drop(); set('ready', ''); show(mic); mark('my-turn', { step: 'again', kind, word, tries }); });
+  again.addEventListener('click', () => { if (state !== 'choose') return; drop(); delete el.dataset.heard; set('ready', ''); show(mic); mark('my-turn', { step: 'again', kind, word, tries }); });
   right.addEventListener('click', async () => {
     if (state !== 'choose') return;
     set('self', ''); show(); right.hidden = true;

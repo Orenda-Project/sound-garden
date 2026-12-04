@@ -7,6 +7,8 @@
      is a sound-garden-... name that is neither sg-v1 nor sound-garden-code-*
   5. the service worker leaves /whistle/ alone (the page keeps those files in their own cache)
   6. the listening model is off by default (flag.js reads a stored setting that is missing on a fresh device); My turn is on by default; the lesson screens only load myturn/ after turnOn(); and only hear.js (the model's side) may import model.js / listen.js / match.js, and it is only loaded when listen is on
+  7. the round-2 sound checker (myturn/sc-*.js, soundcheck.js, public/soundcheck/): files match sc-files.json, own cache name, the service worker leaves /soundcheck/ alone,
+     off by default and only on with listening, loaded only behind canCheck(pid) and soundCheckOn(), and only for the ten ROUND-2 sounds
 Exit 1 on a problem."""
 import hashlib, json, pathlib, re, sys
 
@@ -64,6 +66,31 @@ for rel in ('engine/app/src/screens/meetsound.js', 'engine/app/src/screens/blend
         before = t[max(0, m.start() - 160):m.start()]
         if 'turnOn()' not in before: bad.append(f'{rel}: myturn/index.js is loaded without asking turnOn() first')
     if re.search(r"^import .* from '\.\./myturn/(?!flag)", t, re.M): bad.append(f'{rel}: a static import of myturn/ other than flag.js')
+
+# ---- 7. the round-2 sound checker
+scf = json.loads((src / 'sc-files.json').read_text()); SC = R / 'public/soundcheck'
+for f in scf['files']:
+    p = SC / f['name']
+    if not p.exists(): bad.append(f"missing: public/soundcheck/{f['name']}"); continue
+    b = p.read_bytes()
+    if len(b) != f['size']: bad.append(f"size: soundcheck/{f['name']} is {len(b)}, sc-files.json says {f['size']}")
+    if hashlib.sha256(b).hexdigest() != f['sha256']: bad.append(f"sha256: soundcheck/{f['name']} differs from sc-files.json")
+for p in SC.iterdir():
+    if p.name not in {f['name'] for f in scf['files']} and not p.name.startswith('LICENSE'): bad.append(f'not in sc-files.json: public/soundcheck/{p.name}')
+if sum(p.stat().st_size for p in SC.iterdir()) > 2 * 1024 * 1024: bad.append('public/soundcheck is over 2 MB')
+if not scf['cache'].startswith('sound-garden-') or scf['cache'] in ('sg-v1', files['cache']) or scf['cache'].startswith('sound-garden-code-'): bad.append(f"sound checker cache name {scf['cache']!r} breaks the naming rules")
+if "startsWith(new URL('soundcheck/', self.registration.scope).pathname)" not in sw: bad.append("public/sw.js does not leave its own soundcheck/ folder alone")
+if "includes('/soundcheck/')" in sw: bad.append('public/sw.js matches any path containing /soundcheck/')
+if not re.search(r"export async function soundCheckOn\(\) \{\s*if \(!\(await listenOn\(\)\)\) return false;", flag) or "return !!(await db.setting(SOUND_CHECK))" not in flag: bad.append('flag.js: the sound check is not off by default, or no longer needs listening on')
+for f in sorted(src.glob('*.js')):
+    if f.name.endswith('.test.js') or f.name == 'soundcheck.js': continue
+    for n, line in enumerate(f.read_text().split('\n'), 1):
+        if re.search(r"from '\./(soundcheck|sc-core|sc-worker)\.js'", line) and f.name != 'sc-worker.js': bad.append(f'myturn/{f.name}:{n} imports the sound checker statically')
+        if re.search(r"import\('\./soundcheck\.js'\)", line) and f.name not in ('index.js', 'toggle.js'): bad.append(f'myturn/{f.name}:{n} loads the sound checker')
+if not re.search(r"canCheck\(pid\) && \(await soundCheckOn\(\)\) \? \(await import\('\./soundcheck\.js'\)\)", idx): bad.append('myturn/index.js loads soundcheck.js without canCheck(pid) and soundCheckOn() first')
+if re.findall(r"CHECKABLE = Object\.freeze\(\[([^\]]*)\]\)", (src / 'sc-sounds.js').read_text()) != ["'ey', 'ay', 'aw', 'sh', 'v', 'h', 'b', 'p', 'w', 'y'"]: bad.append('sc-sounds.js: the checkable list is not the ten ROUND-2 sounds')
+for rel in ('engine/app/src/screens/meetsound.js', 'engine/app/src/screens/blend.js'):
+    if re.search(r"soundcheck|sc-core|sc-worker", (R / rel).read_text()): bad.append(f'{rel} reaches the sound checker directly; only myturn/index.js may')
 
 for b in bad: print('HIT', b)
 print('WHISTLE GATE', 'RED' if bad else 'GREEN', len(bad)); sys.exit(1 if bad else 0)
