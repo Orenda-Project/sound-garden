@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice bake-off: 9 new teacher sounds</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--mut:#566074;--line:#d3d8e2;--acc:#1f5fbf;--accbg:#e8f0fc;--ok:#0b6b4f;--okbg:#e3f4ec;--warn:#fff4d6;--card:#f6f8fb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e8ebf2;--mut:#a9b1c3;--line:#343a49;--acc:#8ab6ff;--accbg:#1c2c47;--ok:#6fdcb0;--okbg:#14302a;--warn:#3a321a;--card:#1b1f2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:1.4rem;margin:.4em 0}h2{font-size:1.1rem;margin:0}p{margin:.4em 0}.mut{color:var(--mut);font-size:.9rem}
+.box{background:var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}
+section{border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;background:var(--card)}
+.ipa{font-family:"Noto Sans","DejaVu Sans",serif;font-size:1.1rem}
+.head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.lbl{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:10px;border:2px solid var(--acc);background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.play{flex:1 1 130px;display:flex;align-items:center;justify-content:center;gap:8px}
+.play.on{background:var(--accbg)}
+.ref .play{border-style:dashed;border-color:var(--mut)}
+.cand{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0;align-items:stretch}
+.cand .play{justify-content:flex-start}
+.pick{min-width:84px}
+.pick[aria-pressed=true],.none[aria-pressed=true]{background:var(--acc);color:var(--bg);font-weight:700}
+.none{margin-top:4px;width:100%}
+textarea{width:100%;min-height:64px;margin-top:10px;font:15px system-ui;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.tag{display:inline-block;font-size:.8rem;background:var(--warn);border-radius:6px;padding:1px 8px;margin-left:6px}
+#out{font:14px ui-monospace,monospace;min-height:260px}
+.copy{background:var(--acc);color:var(--bg);font-weight:700;width:100%;margin:8px 0}
+#st{font-size:.9rem;color:var(--ok)}
+.sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 14px;margin:0 -14px}
+</style></head><body><main>
+<h1>Pick the voice for 9 new sounds, by ear</h1>
+<p class="mut">Each box has two real teacher sounds (River, dashed buttons) so you hear the target style, then 3 unlabeled free-voice takes in random order. Press the big button to play, then Pick the one you like best, or "None of these". Works offline; open this file from its folder.</p>
+<div class="box"><b>Cost note.</b> The teacher voice, ElevenLabs River, is paid per character (about $0.08 per 1,000 characters). The 9 sounds are about 100 to 300 characters in all, so one take each costs about $0.01 to $0.03, and about $0.12 to $0.25 with retries. Nothing here was bought and no paid service was called. The free takes below were made on the spark GPU box.</div>
+<div class="box">Nobody has listened to these takes. A machine ranked them (the right word or sound heard by a speech model, loudness set to -18 LUFS, closeness to the River voice), then kept the top 3 per sound. Boxes marked "machine unsure" had no take that the checker liked. A lone <i>zh</i> and a lone <i>oo-r</i> are hard for every free voice.</div>
+<div id="app"></div>
+<section><h2>Your picks</h2><p class="mut">Plain text. Tap Copy and paste it into the chat.</p><textarea id="out" readonly></textarea><div class="sticky"><button class="copy" id="cp">Copy my picks</button><div id="st" aria-live="polite"></div></div></section>
+<script>
+const DATA=[{"id": "ih-r-anchor", "text": "near", "ipa": "ɪɹ", "desc": "the word near", "kind": "anchor", "refs": [{"f": "audio/ref_eh-r_anchor.mp3", "label": "eh-r"}, {"f": "audio/ref_er_anchor.mp3", "label": "er"}], "cands": [{"f": "audio/6b6ef2f1.mp3", "model": "Qwen3-TTS clone of River", "score": 0.89, "heard": "near."}, {"f": "audio/4cde61f5.mp3", "model": "Orpheus (tara)", "score": 0.81, "heard": "near."}, {"f": "audio/55a91f83.mp3", "model": "Piper en_US-lessac-medium", "score": 0.91, "heard": "near."}], "weak": false}, {"id": "ih-r-pure", "text": "ear (near: i then r)", "ipa": "ɪɹ", "desc": "the sound i-r alone", "kind": "pure", "refs": [{"f": "audio/ref_eh-r_pure.mp3", "label": "eh-r"}, {"f": "audio/ref_er_pure.mp3", "label": "er"}], "cands": [{"f": "audio/d8292670.mp3", "model": "Orpheus (tara)", "score": 0.86, "heard": "iː ɹ"}, {"f": "audio/f1ac4386.mp3", "model": "Piper en_US-lessac-medium", "score": 0.72, "heard": "j iː r"}, {"f": "audio/767b3576.mp3", "model": "Qwen3-TTS clone of River", "score": 0.47, "heard": "iː"}], "weak": false}, {"id": "uh-r-anchor", "text": "tour", "ipa": "ʊɹ", "desc": "the word tour", "kind": "anchor", "refs": [{"f": "audio/ref_eh-r_anchor.mp3", "label": "eh-r"}, {"f": "audio/ref_er_anchor.mp3", "label": "er"}], "cands": [{"f": "audio/31265c9b.mp3", "model": "Qwen3-TTS clone of River", "score": 0.89, "heard": "tour."}, {"f": "audio/4a8869ee.mp3", "model": "Chatterbox clone of River", "score": 0.92, "heard": "tour."}, {"f": "audio/8f3ae9c3.mp3", "model": "Piper en_US-ljspeech-high", "score": 0.9, "heard": "tour"}], "weak": false}, {"id": "uh-r-pure", "text": "ure (tour: short oo then r)", "ipa": "ʊɹ", "desc": "the sound oo-r alone", "kind": "pure", "refs": [{"f": "audio/ref_eh-r_pure.mp3", "label": "eh-r"}, {"f": "audio/ref_er_pure.mp3", "label": "er"}], "cands": [{"f": "audio/b348570c.mp3", "model": "Kokoro (af_river) af_river", "score": 0.29, "heard": "w uː ɹ ʌ"}, {"f": "audio/aa0f681e.mp3", "model": "Piper en_US-ljspeech-high", "score": 0.3, "heard": "ɔ"}, {"f": "audio/c35c1c1e.mp3", "model": "Chatterbox clone of River", "score": 0.33, "heard": "t ɑu5 w uo5"}], "weak": true}, {"id": "zh-anchor", "text": "measure", "ipa": "ʒ", "desc": "the word measure", "kind": "anchor", "refs": [{"f": "audio/ref_sh_anchor.mp3", "label": "sh"}, {"f": "audio/ref_z_anchor.mp3", "label": "z"}], "cands": [{"f": "audio/76044178.mp3", "model": "Piper en_US-lessac-medium", "score": 0.92, "heard": "measure."}, {"f": "audio/3264f598.mp3", "model": "Chatterbox clone of River", "score": 0.86, "heard": "measure."}, {"f": "audio/b859b8e8.mp3", "model": "StyleTTS2", "score": 0.84, "heard": "measure"}], "weak": false}, {"id": "zh-pure", "text": "zh", "ipa": "ʒ", "desc": "the sound zh alone, like the middle of measure", "kind": "pure", "refs": [{"f": "audio/ref_sh_pure.mp3", "label": "sh"}, {"f": "audio/ref_z_pure.mp3", "label": "z"}], "cands": [{"f": "audio/9518b072.mp3", "model": "Kokoro (af_river) af_river", "score": 0.27, "heard": "e̞ t aɪ e̞"}, {"f": "audio/87a55600.mp3", "model": "F5-TTS clone of River", "score": 0.34, "heard": "dʒ aː h h a"}, {"f": "audio/5e2949d1.mp3", "model": "Chatterbox clone of River", "score": 0.58, "heard": "ʒ a"}], "weak": true}, {"id": "zh-stretch", "text": "vision", "ipa": "ʒ", "desc": "the word vision, held on zh", "kind": "stretch", "refs": [{"f": "audio/ref_sh_stretch.mp3", "label": "sh"}, {"f": "audio/ref_z_stretch.mp3", "label": "z"}], "cands": [{"f": "audio/b3d9b098.mp3", "model": "Chatterbox clone of River", "score": 0.9, "heard": "vision."}, {"f": "audio/871eb4e7.mp3", "model": "StyleTTS2", "score": 0.89, "heard": "vision."}, {"f": "audio/8ce9aabb.mp3", "model": "Qwen3-TTS clone of River", "score": 0.89, "heard": "vision."}], "weak": false}, {"id": "ax-anchor", "text": "about", "ipa": "ə", "desc": "the word about", "kind": "anchor", "refs": [{"f": "audio/ref_u_anchor.mp3", "label": "u"}, {"f": "audio/ref_uh_anchor.mp3", "label": "uh"}], "cands": [{"f": "audio/527141d6.mp3", "model": "Orpheus (tara)", "score": 0.94, "heard": "about."}, {"f": "audio/22edfce3.mp3", "model": "Kokoro (af_river) af_river", "score": 0.94, "heard": "about..."}, {"f": "audio/1c045d2e.mp3", "model": "Piper en_US-ljspeech-high", "score": 0.94, "heard": "about"}], "weak": false}, {"id": "ax-pure", "text": "uh (weak, very short, quiet)", "ipa": "ə", "desc": "the weak sound alone", "kind": "pure", "refs": [{"f": "audio/ref_u_pure.mp3", "label": "u"}, {"f": "audio/ref_uh_pure.mp3", "label": "uh"}], "cands": [{"f": "audio/5bb7f6df.mp3", "model": "Kokoro (af_river) af_river", "score": 0.88, "heard": "aː"}, {"f": "audio/b062edbc.mp3", "model": "F5-TTS clone of River", "score": 0.94, "heard": "aː"}, {"f": "audio/8161ae9c.mp3", "model": "sound cut out of a word by F5-TTS clone of River", "score": 0.92, "heard": "a"}], "weak": false}];
+const KEY="voice-bakeoff-v1";let S=JSON.parse(localStorage.getItem(KEY)||"{}");
+const au=new Audio();let curBtn=null;
+function play(btn,src){if(curBtn)curBtn.classList.remove("on");if(curBtn===btn&&!au.paused){au.pause();curBtn=null;return}au.src=src;au.currentTime=0;au.play();curBtn=btn;btn.classList.add("on")}
+au.onended=()=>{if(curBtn)curBtn.classList.remove("on")};
+const L=n=>String.fromCharCode(65+n);
+const app=document.getElementById("app");
+DATA.forEach((d,si)=>{
+ const s=document.createElement("section");
+ s.innerHTML=`<div class="head"><h2>${si+1}. ${d.text}</h2><span class="ipa">/${d.ipa}/</span>${d.weak?'<span class="tag">machine unsure</span>':''}</div><p class="mut">${d.desc}</p><div class="lbl">Reference: real teacher sounds</div><div class="row ref"></div><div class="lbl">Free-voice takes</div><div class="cands"></div>`;
+ const rr=s.querySelector(".ref");
+ d.refs.forEach(r=>{const b=document.createElement("button");b.className="play";b.textContent="▶ River: "+r.label;b.onclick=()=>play(b,r.f);rr.appendChild(b)});
+ const cw=s.querySelector(".cands");
+ d.cands.forEach((c,i)=>{const w=document.createElement("div");w.className="cand";
+  const p=document.createElement("button");p.className="play";p.textContent="▶ Take "+L(i);p.onclick=()=>play(p,c.f);
+  const k=document.createElement("button");k.className="pick";k.textContent="Pick "+L(i);k.setAttribute("aria-pressed","false");k.dataset.i=i;
+  k.onclick=()=>{(S[d.id]=S[d.id]||{}).pick=i;save()};
+  w.append(p,k);cw.appendChild(w)});
+ const n=document.createElement("button");n.className="none";n.textContent="None of these";n.setAttribute("aria-pressed","false");n.onclick=()=>{(S[d.id]=S[d.id]||{}).pick=-1;save()};cw.appendChild(n);
+ const t=document.createElement("textarea");t.placeholder="Note (optional): what you heard, what to fix";t.value=(S[d.id]||{}).note||"";t.oninput=()=>{(S[d.id]=S[d.id]||{}).note=t.value;save(true)};s.appendChild(t);
+ s.dataset.id=d.id;app.appendChild(s)});
+function save(q){localStorage.setItem(KEY,JSON.stringify(S));if(!q)paint();text()}
+function paint(){document.querySelectorAll("section[data-id]").forEach(s=>{const p=(S[s.dataset.id]||{}).pick;s.querySelectorAll(".pick").forEach(k=>k.setAttribute("aria-pressed",String(+k.dataset.i===p)));s.querySelector(".none").setAttribute("aria-pressed",String(p===-1))})}
+function text(){const o=[];o.push("Voice bake-off picks (free voices for the 9 new sounds)");DATA.forEach((d,i)=>{const e=S[d.id]||{};let r="not chosen";if(e.pick===-1)r="NONE of these";else if(e.pick!=null){const c=d.cands[e.pick];r="Take "+L(e.pick)+" = "+c.model+" ["+c.f+"]"}o.push((i+1)+". "+d.id+" ("+d.text+"): "+r+(e.note?"  | note: "+e.note.replace(/\n/g," "):""))});document.getElementById("out").value=o.join("\n")}
+document.getElementById("cp").onclick=async()=>{const t=document.getElementById("out");text();try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand("copy")}const st=document.getElementById("st");st.textContent="Copied.";setTimeout(()=>st.textContent="",2500)};
+paint();text();
+</script></main></body></html>
