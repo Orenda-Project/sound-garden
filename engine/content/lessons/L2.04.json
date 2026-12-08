@@ -7,12 +7,10 @@
  "goal": "Read and spell words that start with `wh`.",
  "newToday": "`wh` (usually the plain /w/ sound; a few speakers/dialects say a puff-of-air /hw/ — either is acceptable)",
  "review": "`sh, ch, tch, th`; Level 1 letters",
- "heartLine": "come, some",
+ "heartLine": "come, some, when, which, then",
  "time": "20–25 min",
  "blendList": {
   "real": [
-   "when",
-   "which",
    "whip",
    "whiz",
    "wham",
@@ -20,7 +18,6 @@
    "whack",
    "chip",
    "shop",
-   "this",
    "bath",
    "much"
   ],
@@ -48,6 +45,18 @@
   {
    "word": "some",
    "note": "same heart pattern as \"come\": `s` is regular, `om` sounds like short-u + m, final `e` silent. Point out \"come\" and \"some\" rhyme and share the same irregular spelling pattern — one memory, two words."
+  },
+  {
+   "word": "when",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "which",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "then",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
   }
  ],
  "read": {
@@ -68,8 +77,8 @@
  },
  "check": {
   "real": [
-   "when",
-   "which",
+   "wham",
+   "whiff",
    "whip",
    "whiz",
    "whack"

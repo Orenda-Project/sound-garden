@@ -43727,14 +43727,6 @@
    "dur": 1.82,
    "src": "v5/v3_1"
   },
-  "ph:dh:anchor": {
-   "id": "12b15d1a4ddc",
-   "dur": 2.8
-  },
-  "ph:dh:stretch": {
-   "id": "b97e4545833b",
-   "dur": 1.4
-  },
   "ph:h:pure": {
    "id": "58a3803cdd0d",
    "dur": 2.42,
@@ -44160,6 +44152,14 @@
   "ph:eh-r:anchor": {
    "id": "a45c0a87785e",
    "dur": 2.82
+  },
+  "hf-parked:ph:dh:anchor:this": {
+   "id": "12b15d1a4ddc",
+   "dur": 2.8
+  },
+  "hf-parked:ph:dh:stretch:this": {
+   "id": "b97e4545833b",
+   "dur": 1.4
   }
  },
  "missing": [],
@@ -44186,9 +44186,9 @@
    "stretchWord": "thin"
   },
   "dh": {
-   "word": "this",
+   "word": "feather",
    "cls": "held_voiced",
-   "stretchWord": "this"
+   "stretchWord": "feather"
   },
   "h": {
    "word": "horse",

@@ -7,7 +7,7 @@
  "goal": "Read and spell words with the diphthong **ou** and **ow** (/ow/ as in *out* and *cow* — a different sound from the /ō/ ow the learner already knows from *snow*).",
  "newToday": "ou, ow (/ow/)",
  "review": "oi, oy, ar, or, ore, er, ir, ur, air, are, ear, eer, war, wor",
- "heartLine": "none new — review *because, would*",
+ "heartLine": "about, how, their (review *because, would*)",
  "time": "25 min",
  "blendList": {
   "real": [
@@ -24,14 +24,12 @@
    "count",
    "south",
    "shout",
-   "about",
    "proud",
    "ouch",
    "pound",
    "hound",
    "county",
    "cow",
-   "how",
    "now",
    "down",
    "town",
@@ -120,5 +118,19 @@
   "trackB",
   "tier2"
  ],
- "appSittings": null
+ "appSittings": null,
+ "heart": [
+  {
+   "word": "about",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "how",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "their",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  }
+ ]
 }

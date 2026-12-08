@@ -7,7 +7,7 @@
  "goal": "Read and spell words ending in `ng` and `nk`.",
  "newToday": "`ng` /ŋ/, `nk` /ŋk/ (both are single sound-units at the end of a syllable, right after a vowel)",
  "review": "`sh, ch, tch, th, wh`; Level 1 letters",
- "heartLine": "done, want",
+ "heartLine": "done, want, them, than",
  "time": "20–25 min",
  "blendList": {
   "real": [
@@ -51,6 +51,14 @@
   {
    "word": "want",
    "note": "heart part: `a` says an unexpected sound (closer to short o than short a); mark only the `a` as heart, `w`, `n`, and `t` are fully regular and already known."
+  },
+  {
+   "word": "them",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "than",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
   }
  ],
  "read": {

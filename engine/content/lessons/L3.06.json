@@ -7,7 +7,7 @@
  "goal": "Read words where final **y** acts as a vowel: /ē/ in multisyllable words (happy, funny) and /ī/ in one-syllable words (my, fly, cry).",
  "newToday": "y = /ē/ (end of longer words), y = /ī/ (end of one-syllable words)",
  "review": "open syllables",
- "heartLine": "walk, talk (review: water, laugh)",
+ "heartLine": "walk, talk, why (review: water, laugh)",
  "time": "25–30 min",
  "blendList": {
   "real": [
@@ -17,7 +17,6 @@
    "cry",
    "try",
    "sky",
-   "why",
    "spry",
    "shy",
    "happy",
@@ -95,6 +94,10 @@
   {
    "word": "talk",
    "note": null
+  },
+  {
+   "word": "why",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
   }
  ],
  "read": {

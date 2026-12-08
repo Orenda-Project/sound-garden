@@ -1,0 +1,37 @@
+{
+ "note": "Clips that the high-frequency-words-out-of-phonics change needs and that do not exist in engine/content/audio_index.json. NOTHING is rendered: the owner approves every clip by ear. Same voice as the course (see audio_index.json). `text` is exactly what the voice must say. Every replacement word in the lists already has a clip and a tap-gate options entry, so the only gap is the sound card of the voiced th, which used the word 'this'. Its old clips are parked under the keys hf-parked:ph:dh:anchor:this and hf-parked:ph:dh:stretch:this (same ids, still shipped) and the sound card falls back to the plain 'hear the sound' screen until the new clips are put in under the real keys.",
+ "counts": {
+  "total": 2,
+  "new-sound-anchor": 1,
+  "new-sound-stretch": 1
+ },
+ "clips": [
+  {
+   "key": "ph:dh:anchor",
+   "kind": "new-sound-anchor",
+   "text": "th, as in feather",
+   "note": "mirror the existing ph:th:anchor line (the unvoiced th) with the word feather",
+   "lessons": [
+    "L2.03"
+   ]
+  },
+  {
+   "key": "ph:dh:stretch",
+   "kind": "new-sound-stretch",
+   "text": "thhhh-eather (the voiced th held, then the word)",
+   "note": "the voiced sound held at the start of the word feather, as ph:th:stretch does for thin",
+   "lessons": [
+    "L2.03"
+   ]
+  }
+ ],
+ "optional": {
+  "note": "Not used anywhere yet. Voiced-th words that a learner could decode at L2.03 do not exist apart from the high-frequency ones (thus is the one candidate), so the voiced sitting leans on the sound card and the made-up words. If the owner wants a decodable voiced-th word later: thus (L2.03), bathe and clothe (after L3.01 split digraph), smooth (after oo, L3.14).",
+  "words": [
+   "thus",
+   "bathe",
+   "clothe",
+   "smooth"
+  ]
+ }
+}
