@@ -11,7 +11,6 @@
  "time": "25 min",
  "blendList": {
   "real": [
-   "for",
    "fork",
    "corn",
    "horn",
@@ -30,7 +29,6 @@
    "shore",
    "snore",
    "score",
-   "before",
    "story",
    "morning",
    "forget",
@@ -63,7 +61,7 @@
    "corn",
    "short",
    "store",
-   "before"
+   "form"
   ],
   "sentence": "The corn is short before the storm."
  },
@@ -86,7 +84,7 @@
   "real": [
    "fork",
    "store",
-   "before",
+   "form",
    "work"
   ],
   "pseudo": [

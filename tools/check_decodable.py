@@ -79,4 +79,32 @@ for w in real_hits: print(f"REAL WORD USED AS MADE-UP '{w}' (replace it, or add 
 for w in stale: print(f"note: '{w}' is in plan/madeup-allow.txt but is no longer a made-up word in the course; remove it")
 print(f'{len(made_up)} made-up words checked against {len(REAL)} English words; {len(real_hits)} real words used as made-up ({len(ALLOW)} allow-listed)')
 if real_hits and '--warn' not in sys.argv: sys.exit(1)
+
+# --- high-frequency words are heart words, never decoded --------------------------------------------------------------------------------
+# plan/hf-words.txt lists them (one per line, '#' lines are not active). An active word must not be a blend, spell, check or example word in
+# any lesson, nor the example word of a sound (audio_index soundsV2, src/ui/sounds.json). Heart lists, heart components, stories, sentences,
+# listen passages and the spoken-only foil options are exempt. Delete a line's word from the active set (put a '#' in front) to let it back in.
+HF = _words(ROOT / 'plan/hf-words.txt') if (ROOT / 'plan/hf-words.txt').exists() else set()
+hf_hits = []
+def _hf(where, ws):
+    for w in ws:
+        if isinstance(w, str) and w.lower() in HF: hf_hits.append(f'{where}: {w}')
+for l in lessons:
+    i = l['id']
+    for k in ('real', 'pseudo'): _hf(f'{i} blendList.{k}', (l.get('blendList') or {}).get(k, []))
+    _hf(f'{i} spell.words', (l.get('spell') or {}).get('words', []))
+    c = l.get('check') or {}
+    for k in ('real', 'pseudo', 'dictation'): _hf(f'{i} check.{k}', c.get(k, []))
+    for comp in c.get('components', []):
+        if comp.get('kind') != 'heart': _hf(f"{i} check.{comp['id']}", comp.get('items', []))
+    for s in l.get('sittings') or []:
+        for k in ('real', 'pseudo'): _hf(f"{i}:{s['id']} blend.{k}", (s.get('blend') or {}).get(k, []))
+        _hf(f"{i}:{s['id']} spell", (s.get('spell') or {}).get('words', []))
+    _hf(f'{i} units.example', [u.get('example') for u in l.get('units') or []])
+    _hf(f'{i} rule.examples', (l.get('rule') or {}).get('examples') or [])
+_hf('audio_index soundsV2 example word', [v.get(k) for v in json.load(open(C / 'audio_index.json'))['soundsV2'].values() for k in ('word', 'stretchWord')])
+_hf('src/ui/sounds.json example word', [r[2] for r in json.load(open(ROOT / 'src/ui/sounds.json'))])
+for h in hf_hits: print('HIGH-FREQUENCY WORD USED FOR DECODING', h, '(plan/hf-words.txt)')
+print(f'{len(HF)} high-frequency words active; {len(hf_hits)} used for decoding')
+if hf_hits and '--warn' not in sys.argv: sys.exit(1)
 sys.exit(1 if new and '--warn' not in sys.argv else 0)

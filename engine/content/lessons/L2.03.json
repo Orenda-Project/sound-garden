@@ -4,10 +4,10 @@
  "contentVersion": "2026.10.proto",
  "source": "course/level-2/lessons/L2.03-th.md",
  "title": "th (voiced and unvoiced)",
- "goal": "Read and spell words with `th`, in both its sounds: unvoiced /θ/ (think, bath) and voiced /ð/ (this, then).",
+ "goal": "Read and spell words with `th`, in both its sounds: unvoiced /θ/ (think, bath) and voiced /ð/ (as in feather).",
  "newToday": "`th` — one spelling, two sounds",
  "review": "`sh`, `ch`, `tch`; Level 1 letters",
- "heartLine": "were, from",
+ "heartLine": "were, from, this, that, with",
  "time": "25–30 min (this lesson carries the most important Urdu-speaker content in the level — don't rush it)",
  "blendList": {
   "real": [
@@ -19,14 +19,7 @@
    "math",
    "bath",
    "path",
-   "this",
-   "that",
-   "then",
-   "them",
-   "with",
-   "than",
    "myth",
-   "use",
    "thump"
   ],
   "pseudo": [
@@ -40,7 +33,7 @@
  "spell": {
   "words": [
    "bath",
-   "this",
+   "moth",
    "path"
   ],
   "sentence": "This bath is not on that path."
@@ -53,6 +46,18 @@
   {
    "word": "from",
    "note": "heart part: irregular for now (the `o` says an unexpected short-u-like sound, and it sits right after `fr`, a blend not formally taught until L2.06); mark the whole word as heart, note it pairs naturally with \"to\" (a Level 1 heart word) — \"from here to there.\""
+  },
+  {
+   "word": "this",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "that",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  },
+  {
+   "word": "with",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
   }
  ],
  "read": {
@@ -74,9 +79,9 @@
  "check": {
   "real": [
    "think",
-   "this",
+   "thin",
    "bath",
-   "that",
+   "thud",
    "moth"
   ],
   "pseudo": [

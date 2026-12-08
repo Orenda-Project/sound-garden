@@ -5,9 +5,9 @@
  "source": "course/level-3/lessons/L3.03-o_e-u_e-e_e.md",
  "title": "o_e, u_e, e_e (VCe with o, u, e)",
  "goal": "Complete the VCe set — read and spell words with o_e (/ō/), u_e (/o͞o/ or /ū/), and e_e (rare, /ē/).",
- "newToday": "o_e (home, rope), u_e — two sounds: /o͞o/ (rule, June) and /ū/ (cute, mule); e_e (these, Steve — rare, flag it)",
+ "newToday": "o_e (home, rope), u_e — two sounds: /o͞o/ (rule, June) and /ū/ (cute, mule); e_e (theme, Steve — rare, flag it)",
  "review": "a_e, i_e",
- "heartLine": "great, eye (review: very, every)",
+ "heartLine": "great, eye, these (review: very, every)",
  "time": "30 min (slightly longer — three patterns today)",
  "blendList": {
   "real": [
@@ -30,7 +30,6 @@
    "flute",
    "tube",
    "prune",
-   "these",
    "theme"
   ],
   "pseudo": [
@@ -97,6 +96,10 @@
   {
    "word": "eye",
    "note": null
+  },
+  {
+   "word": "these",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
   }
  ],
  "read": {

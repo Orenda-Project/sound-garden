@@ -7,11 +7,11 @@
  "goal": "Read and spell words with r-controlled **or** (for, corn, short) and **ore** (more, store, before).",
  "newToday": "or, ore",
  "review": "ar",
- "heartLine": "none new — all 16 Level 3 heart words were completed at L3.08; today is decoding-only.",
+ "heartLine": "before (the other 16 Level 3 heart words were completed at L3.08)",
  "time": "25–30 min",
  "blendList": {
   "real": [
-   "for",
+   "fort",
    "corn",
    "fork",
    "horse",
@@ -23,7 +23,6 @@
    "torn",
    "more",
    "store",
-   "before",
    "wore",
    "tore",
    "core",
@@ -42,7 +41,7 @@
  },
  "spell": {
   "words": [
-   "for",
+   "fort",
    "store",
    "short"
   ],
@@ -65,7 +64,7 @@
  },
  "check": {
   "real": [
-   "for",
+   "fort",
    "store",
    "short",
    "horse",
@@ -106,5 +105,11 @@
   "trackB",
   "tier2"
  ],
- "appSittings": null
+ "appSittings": null,
+ "heart": [
+  {
+   "word": "before",
+   "note": "heart word: learn it whole, by sight. It is very common, so we remember it instead of sounding it out (the teacher's rule: high-frequency words are not decoded)."
+  }
+ ]
 }

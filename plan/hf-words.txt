@@ -1,0 +1,83 @@
+# High-frequency words: learned by HEART (sight words), never decoded.
+#
+# Rule (the course teacher, relayed by Kamal, 2026-12-08): high-frequency words are NOT part of the phonics teaching. A child learns them by
+# heart. They must not appear as words to blend, spell, pick or read as a sound example. They stay only as heart (sight) words.
+#
+# Source of the word pool: the Dolch 220 service words (Dolch 1936-48) and the Fry first 200 instant words (Fry 1957, revised 1980), union below.
+#
+# HOW THIS FILE WORKS (it is the single switch)
+#   A line with a word and no '#' in front is ACTIVE: tools/check_decodable.py fails the build if that word is a blend, spell, check or
+#   example word in any lesson (stories, sentences, listen passages and heart lists are exempt: a heart word may sit there).
+#   A line starting with '#' is a pool word that is NOT active. To keep a word out of phonics, delete the '#'. To let it back in, add one.
+#   Delete every active line and the gate does nothing; the course data then needs to be put back from git history (PR for this change).
+#
+# WHY NOT EVERY POOL WORD IS ACTIVE (a judgement call: flip any of them)
+#   The pool also holds short CVC and pattern-example words (at, sit, big, run, can, red, play, blue, home, he, we, my ...). They are the
+#   examples of the sound or pattern a lesson teaches (the L1 lessons, open syllables, y as a vowel, vowel teams). Removing them would leave
+#   those lessons with nothing to decode, so they are left commented. 'think' is also left in on purpose (it is the th lesson's first word).
+#
+# Standard phonics treats this/that/when/which/with as decodable (th, wh). They are out here only because of the teacher's rule.
+
+# ---- ACTIVE: out of phonics, heart words only -------------------------------------------------
+
+# Question words
+what
+when
+which
+where
+who
+why
+how
+
+# th words (voiced th: this, that, then ... )
+this
+that
+these
+those
+them
+then
+than
+they
+their
+there
+with
+
+# Irregular or opaque spellings (learned whole)
+were
+was
+said
+have
+from
+would
+could
+should
+your
+some
+come
+done
+does
+goes
+want
+any
+many
+again
+because
+use
+
+# Small function words that show up as examples of a pattern
+for
+before
+about
+her
+
+# ---- NOT ACTIVE: rest of the Dolch 220 + Fry 200 pool (kept in phonics as pattern or CVC examples) -----
+# a away big blue can down find funny go help here I in is it jump little look make me my not one play red run see the three to
+# two up we yellow you all am are at ate be black brown but came did do eat four get good he into like must new no now on our out
+# please pretty ran ride saw say she so soon too under well went white will yes after an as ask by every fly give going had has
+# him his just know let live may of old once open over put round stop take thank think walk always around been best both buy call
+# cold don't fast first five found gave green its made off or pull read right sing sit sleep tell upon us use very wash wish work
+# write better bring carry clean cut draw drink eight fall far full got grow hold hot hurt if keep kind laugh light long much
+# myself never only own pick seven shall show six small start ten today together try warm and word each other time more number way
+# people water oil day part sound place year back most thing name sentence man great through line mean same boy follow also form
+# set end another large even such turn men need land different home move hand picture change spell air animal house point page
+# letter mother answer study still learn America world
