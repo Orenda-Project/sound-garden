@@ -36,6 +36,7 @@ export function make(dep = {}, files = FILES) {
   // which files are already kept (a file counts only if its stored size and SHA-256 headers match files.json)
   async function have() {
     if (!d.caches) return [];
+    if (d.caches.has && !(await d.caches.has(files.cache))) return [];   // looking must not create the cache: after "Delete the download" an empty one would reappear at once
     const c = await open(), out = [];
     for (const f of files.files) {
       const r = await c.match(abs(f.name, d.base));
