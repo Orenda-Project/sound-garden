@@ -7,6 +7,8 @@ import { micSupport } from './rec.js';
 import { entry } from '../content.js';
 import { play, wait, mark, has } from '../audio.js';
 import { teacher } from '../teacher.js';
+import { soundCheckOn } from './flag.js';
+import { canCheck } from './sc-sounds.js';
 
 // every finished My turn goes into the weakness record through ctx.log (PR 7's event path), never waiting and never blocking the lesson:
 //   a word the listener confirmed -> a 'heard' event with src 'machine' (positive evidence; learner.js does not take it as proof of "knows it")
@@ -28,11 +30,15 @@ function usableMic(ctx, kind) {
   return s.ok;
 }
 
-// single sounds (meetsound.js, the "Your turn" beat): record, hear the teacher's clip then yourself, choose. No machine judgement.
+// single sounds (meetsound.js, the "Your turn" beat): record, hear the teacher's clip then yourself, choose. No machine judgement, with ONE optional exception:
+//   for ten sounds (sc-sounds.js), and only when a grown-up ticked listening AND "I heard it" (flag.js soundCheckOn(), default off), the round-2 sound checker
+//   (soundcheck.js, loaded only then) may add a quiet "I heard that one". It never says "wrong", never blocks a button, and is not written to the learner's record.
 //   pill and row are the screen's own "say it" pill and its tick / again buttons; they are put back (row) if there is no microphone.
 export function mountSound(ctx, s, { pid, pill, row, teach }) {
   if (!usableMic(ctx, 'sound')) return null;
-  const t = turn({ kind: 'sound', track: ctx.track, pid, teach, ack: () => teacher.ack('sound'), fallback: [row] });
+  // asked after the take exists; an unlisted sound or a switch that is off never reaches import('./soundcheck.js')
+  const check = async take => (canCheck(pid) && (await soundCheckOn()) ? (await import('./soundcheck.js')).check(take, pid) : null);
+  const t = turn({ kind: 'sound', track: ctx.track, pid, teach, check, ack: () => teacher.ack('sound'), fallback: [row] });
   s.querySelectorAll('.sm-wave:not(.mt-wave)').forEach(w => { w.hidden = true; });
   logResult(ctx, t, { pid });
   pill.replaceWith(t.el); row.hidden = true;

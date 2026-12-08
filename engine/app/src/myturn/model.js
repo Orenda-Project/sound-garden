@@ -9,7 +9,7 @@ export const CACHE = FILES.cache;
 export const TOTAL = FILES.files.reduce((n, f) => n + f.size, 0);
 export const mb = n => (n / 1048576).toFixed(1);
 
-const abs = (name, base) => new URL(`${base}${FILES.folder}${name}`, location.href).href;
+const absIn = (name, base, files) => new URL(`${base}${files.folder}${name}`, location.href).href;
 const defaults = () => ({ caches: globalThis.caches, fetch: globalThis.fetch.bind(globalThis), base: import.meta.env.BASE_URL || './' });
 
 export class ModelError extends Error {
@@ -27,21 +27,24 @@ export const WHY = {
   aborted: 'The download was stopped.',
 };
 
-export function make(dep = {}) {
+// `files` is the list this store keeps: the listening files by default; soundcheck.js passes sc-files.json (its own cache, its own folder)
+export function make(dep = {}, files = FILES) {
   const d = { ...defaults(), ...dep };
-  const open = () => d.caches.open(CACHE);
+  const abs = (name, base) => absIn(name, base, files);
+  const open = () => d.caches.open(files.cache);
 
   // which files are already kept (a file counts only if its stored size and SHA-256 headers match files.json)
   async function have() {
     if (!d.caches) return [];
+    if (d.caches.has && !(await d.caches.has(files.cache))) return [];   // looking must not create the cache: after "Delete the download" an empty one would reappear at once
     const c = await open(), out = [];
-    for (const f of FILES.files) {
+    for (const f of files.files) {
       const r = await c.match(abs(f.name, d.base));
       if (r && r.headers.get('x-sg-sha256') === f.sha256 && Number(r.headers.get('x-sg-size')) === f.size) out.push(f.name);
     }
     return out;
   }
-  const installed = async () => (await have()).length === FILES.files.length;
+  const installed = async () => (await have()).length === files.files.length;
 
   async function sha256(buf) {
     const subtle = globalThis.crypto && globalThis.crypto.subtle;
@@ -73,7 +76,7 @@ export function make(dep = {}) {
   async function install({ onProgress = () => {}, signal } = {}) {
     if (!d.caches) throw new ModelError('unsupported');
     const have0 = new Set(await have());
-    const todo = FILES.files.filter(f => !have0.has(f.name));
+    const todo = files.files.filter(f => !have0.has(f.name));
     const total = todo.reduce((n, f) => n + f.size, 0);
     let loaded = 0;
     onProgress({ loaded, total, file: null });
@@ -95,9 +98,17 @@ export function make(dep = {}) {
     return { js, wasm, cact };
   }
 
-  async function remove() { if (d.caches) await d.caches.delete(CACHE); }
+  // every file this store keeps, as bytes: { [name]: ArrayBuffer } (the sound checker's two files; read() above is the listener's three)
+  async function readAll() {
+    if (!(await installed())) throw new ModelError('missing');
+    const c = await open(), out = {};
+    for (const f of files.files) out[f.name] = await (await c.match(abs(f.name, d.base))).arrayBuffer();
+    return out;
+  }
 
-  return { have, installed, install, read, remove };
+  async function remove() { if (d.caches) await d.caches.delete(files.cache); }
+
+  return { have, installed, install, read, readAll, remove };
 }
 
 export const model = make();

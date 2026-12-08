@@ -17,7 +17,8 @@ function fakeCaches() {
     const m = stores.get(name);
     return { put: async (u, r) => { m.set(u, r.clone()); }, match: async u => (m.has(u) ? m.get(u).clone() : undefined), keys: async () => [...m.keys()] };
   };
-  return { open: async n => cache(n), delete: async n => stores.delete(n), stores };
+  const opened = [];
+  return { open: async n => { opened.push(n); return cache(n); }, has: async n => stores.has(n), delete: async n => stores.delete(n), stores, opened };
 }
 const ok = f => new Response(body[f]);
 const fetchOf = (over = {}) => vi.fn(async (url) => {
@@ -121,4 +122,15 @@ describe('read and remove', () => {
     expect([...caches.stores.keys()]).toEqual(['sg-v1']);
   });
   it('sha helper matches node', () => { expect(sha(body['cactus.js'])).toHaveLength(64); });
+});
+
+describe('looking never creates the cache', () => {
+  it('installed() and have() on a device that holds nothing do not open (so do not create) the cache; after remove() the cache stays gone', async () => {
+    const m = make({ caches, fetch: fetchOf(), base: './' });
+    expect(await m.installed()).toBe(false); expect(await m.have()).toEqual([]);
+    expect(caches.opened).toEqual([]); expect(caches.stores.has(CACHE)).toBe(false);
+    await m.install(); expect(caches.stores.has(CACHE)).toBe(true);
+    await m.remove(); expect(await m.installed()).toBe(false);
+    expect(caches.stores.has(CACHE)).toBe(false);   // the old code reopened it here, so "Delete the download" left an empty cache behind
+  });
 });
