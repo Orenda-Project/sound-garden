@@ -12,7 +12,8 @@ import play
 
 TODAY = time.strftime('%Y-%m-%d')
 A, T, S, I = 'a:a', 't:t', 's:s', 'i:i'
-DAYS = ['2026-11-26', '2026-11-27', '2026-11-28']
+# three days that are always 4 to 6 days back (they were fixed dates, 2026-11-26..28, so the report tests failed once the real date moved on: the report only counts recent days)
+DAYS = [time.strftime('%Y-%m-%d', time.localtime(time.time() - n * 86400)) for n in (6, 5, 4)]
 PASSED = ['L1.02:A:A', 'L1.02:A:B', 'L1.02:A:C', 'L1.02:A:D', 'L1.03:A:A', 'L1.03:A:B']   # teaches s a t p i
 
 SEED = """async ({ events, passed, settings }) => {
