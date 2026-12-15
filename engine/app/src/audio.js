@@ -9,8 +9,8 @@ let current = null;
 const BASE = import.meta.env.BASE_URL;
 
 export function mark(type, data = {}) { so.trace.push({ t: performance.now(), type, ...data }); }
-// v2 isolated sounds: ph:<x>:pure | :anchor | :stretch (tools/wire_sounds_v2.py). A missing v2 clip falls back to the v1 ph:<x> clip, so nothing goes silent.
-export const v1Fallback = key => { const m = /^(ph:[^:]+):(pure|anchor|stretch)$/.exec(key); return m ? m[1] : null; };
+// v2 isolated sounds: ph:<x>:pure | :anchor | :stretch | :lone (the new sound clip, same file as :pure, for screens that present one sound alone; the bare ph:<x> stays the short blend clip) (tools/wire_sounds_v2.py). A missing v2 clip falls back to the v1 ph:<x> clip, so nothing goes silent.
+export const v1Fallback = key => { const m = /^(ph:[^:]+):(pure|anchor|stretch|lone)$/.exec(key); return m ? m[1] : null; };
 export const resolveKey = key => (audioIndex.clips[key] ? key : (v1Fallback(key) && audioIndex.clips[v1Fallback(key)] ? v1Fallback(key) : key));
 export const has = key => !!audioIndex.clips[resolveKey(key)] || isComing(key);
 export const dur = key => audioIndex.clips[resolveKey(key)]?.dur || 0;

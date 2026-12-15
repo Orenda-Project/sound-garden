@@ -59,7 +59,7 @@ Only transforms and opacity move; big art is static and the swaying parts are ti
 
 ## What is in it
 
-* Levels 1-7 (108 lessons), 43 isolated sounds in a teacher's voice (long or repeated, played once) with the 5-step meet-a-sound flow, 7,869 voiced clips (about 62 MB, one request per clip, cached as played).
+* Levels 1-7 (108 lessons), 43 isolated sounds in a teacher's voice (long or repeated, played once) with the 5-step meet-a-sound flow, 7,909 voiced clips (about 62 MB, one request per clip, cached as played).
 * Teaching flow: sound, blend, words, sentences. A failed check is not a pass: the lesson is taught again first.
 * Track A (a child, with Sprig) and Track B (a grown-up learner, calm, no mascot).
 * Sound it out (build a word, split it into sounds, say it), a Practice area (hear and trace sounds, replay words), helper mode.
@@ -95,7 +95,7 @@ python3 tools/motion_strip.py OUT && python3 tools/hatch_strip.py OUT && python3
 ## Deploy
 
 `npm run build` writes a static site to `dist/`. It uses relative URLs and hash routes (`#/play`, `#/teach`), so it works at any path and needs no server rewrites.
-`dist/` is about 105 MB because it carries the 7,869 voice clips (62 MB) and the printable PDFs; the home page itself loads about 97 KB before any audio.
+`dist/` is about 105 MB because it carries the 7,909 voice clips (62 MB) and the printable PDFs; the home page itself loads about 97 KB before any audio.
 
 * **GitHub Pages**: push to `master`; `.github/workflows/pages.yml` builds and uploads `dist/`. In the repository settings choose Pages, source "GitHub Actions".
   (Without the workflow: `npm run build`, then publish the `dist/` folder with any Pages action or the `gh-pages` branch.)

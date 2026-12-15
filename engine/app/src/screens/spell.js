@@ -14,7 +14,7 @@ export async function spellLetter(ctx, letter, known) {
   const s = ctx.stage();
   const pid = g2p[letter];
   const pool = shuffle([letter, ...foilsFor(letter, known)]);
-  s.append(h('h2', {}, 'Which letter makes this sound?'), speaker(`ph:${pid}`, { big: true, label: 'Hear the sound' }));
+  s.append(h('h2', {}, 'Which letter makes this sound?'), speaker(`ph:${pid}:lone`, { big: true, label: 'Hear the sound' }));
   const tray = h('div', { class: 'tray' });
   let first = null, tries = 0, resolve; const done = new Promise(r => { resolve = r; });
   const picks = []; let tReady = null;   // weakness record: every pick with its position and time
@@ -27,12 +27,12 @@ export async function spellLetter(ctx, letter, known) {
       mark('spell-letter', { letter, pick: l, correct: ok });
       b.classList.add(ok ? 'right' : 'wrong');
       if (ok) { await teacher.right({ kind: 'spell', tries: tries ? 2 : 1 }); resolve(); }
-      else await teacher.wrong({ first: tries++ === 0, carrier: 'ui:thisLetterSays', model: [`ph:${pid}`] });
+      else await teacher.wrong({ first: tries++ === 0, carrier: 'ui:thisLetterSays', model: [`ph:${pid}:lone`] });
     });
     tray.append(b);
   }
   s.append(tray);
-  await ctx.instruct('ui:spellLetter', { stim: () => play(`ph:${pid}`), nudge: 'ui:idlePick', hint: () => teacher.point(tray.querySelector(`.tilebtn[data-letter='${letter}']`)) });
+  await ctx.instruct('ui:spellLetter', { stim: () => play(`ph:${pid}:lone`), nudge: 'ui:idlePick', hint: () => teacher.point(tray.querySelector(`.tilebtn[data-letter='${letter}']`)) });
   tReady = performance.now();
   await done;
   const hint = teacher.hinted();

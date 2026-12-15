@@ -16,7 +16,7 @@ export async function warmLetter(ctx, letter, known, only = null) {   // only: t
   const picks = []; let tReady = null;   // weakness record: every pick with its position and time
   pool.forEach((l, i) => {
     const card = h('div', { class: 'opt', 'data-sound': l },
-      speaker(`ph:${g2p[l]}`, { label: `Sound ${i + 1}` }),
+      speaker(`ph:${g2p[l]}:lone`, { label: `Sound ${i + 1}` }),
       btn('This one', 'check', { class: 'opt-pick', say: 'ui:thisOne' }));
     card.querySelector('.opt-pick').addEventListener('click', async () => {
       const ok = l === letter; if (first === null) first = ok;
@@ -24,13 +24,13 @@ export async function warmLetter(ctx, letter, known, only = null) {   // only: t
       mark('warm-pick', { letter, pick: l, correct: ok });
       card.classList.add(ok ? 'right' : 'wrong');
       if (ok) { await teacher.right({ kind: 'pick', tries: tries ? 2 : 1 }); resolve(); }
-      else await teacher.wrong({ first: tries++ === 0, carrier: 'ui:thisLetterSays', model: [`ph:${g2p[letter]}`] });   // "Not quite. This letter says /s/. Now you try."
+      else await teacher.wrong({ first: tries++ === 0, carrier: 'ui:thisLetterSays', model: [`ph:${g2p[letter]}:lone`] });   // "Not quite. This letter says /s/. Now you try."
     });
     row.append(card);
   });
   s.append(row);
   const cardOf = l => row.querySelector(`.opt[data-sound='${l}'] .opt-pick`);
-  const hearAll = async () => { for (const l of pool) { if ((await play(`ph:${g2p[l]}`)) === false) return false; } return true; };
+  const hearAll = async () => { for (const l of pool) { if ((await play(`ph:${g2p[l]}:lone`)) === false) return false; } return true; };
   await ctx.instruct('ui:warmIntro', { stim: hearAll, nudge: 'ui:idlePick', hint: () => teacher.point(cardOf(letter)) });
   tReady = performance.now();
   await done;

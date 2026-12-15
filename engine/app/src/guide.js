@@ -58,7 +58,7 @@ const RENDER = {
 };
 // a speaker beside a single-letter sound, when the app has that clip (so an adult can hear the sound before saying it)
 function soundButton(sound) {
-  const key = g2p[sound] && `ph:${g2p[sound]}`;
+  const key = g2p[sound] && `ph:${g2p[sound]}:lone`;
   if (!key || !has(key)) return null;
   return h('button', { class: 'speaker gd-sp', type: 'button', 'aria-label': `Hear the sound ${sound}`, onclick: () => play(key) }, icon('speaker'));
 }

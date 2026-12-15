@@ -153,7 +153,7 @@ function meetFav(app, p) {
       b.addEventListener('click', async () => {
         row.querySelectorAll('.favcard').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         p.buddyFav = f.id; await db.put('profiles', p); mark('onboard', { step: 'fav', id: f.id });
-        bubble.querySelector('.mb').textContent = `I love ${f.id.repeat(3)}!`; buddy.emote('celebrating', `ph:${f.id}`, 1800); play(`ph:${f.id}`);
+        bubble.querySelector('.mb').textContent = `I love ${f.id.repeat(3)}!`; buddy.emote('celebrating', `ph:${f.id}:lone`, 1800); play(`ph:${f.id}:lone`);
         next.hidden = false; next.classList.add('up');
       });
       row.append(b);
@@ -198,8 +198,8 @@ async function miniLesson(app, p) {
     if (track === 'A' && i === 0) { const slot = h('div', { class: 'buddy-slot' }); const box = h('div', { class: 'beat' }, slot); s.append(box); buddy.beat(slot, box, avatarById(p.avatar) ? `Hello, ${avatarById(p.avatar).name}! Let's play!` : "Let's play!"); root.classList.add('has-beat'); beat = true; }
     const pic = safePicture(r.word, { n: i });
     s.append(h('h2', {}, 'What sound does it start with?'), ...(pic ? [h('div', { class: 'pics one' }, pic)] : []));
-    const cards = shuffle([r.sound, ...r.others]).map(ph => ({ key: `ph:${ph}`, ok: ph === r.sound, id: ph }));
-    const c = choice(s, cards, { cls: cards.length === 2 ? 'two' : 'three', model: [`ph:${r.sound}`] });
+    const cards = shuffle([r.sound, ...r.others]).map(ph => ({ key: `ph:${ph}:lone`, ok: ph === r.sound, id: ph }));
+    const c = choice(s, cards, { cls: cards.length === 2 ? 'two' : 'three', model: [`ph:${r.sound}:lone`] });
     const row = s.querySelector('.options');
     const rightPill = () => row.querySelector('.opt[data-ok] .opt-pick');
     // a miss: the right card glows at once (and Sprig still says "not quite ... <the sound> ... now you try")
@@ -209,7 +209,7 @@ async function miniLesson(app, p) {
     });
     if (beat && root.getBoundingClientRect().height > window.innerHeight + 1) endBeat();   // a full screen has no room for a big Sprig
     const prompt = i === 0
-      ? teacher.prompt(['ui:letsDoOne'], { stim: async () => { if ((await play(`w:${r.word}`)) === false) return false; await wait(300); if ((await play(`ph:${r.sound}`)) === false) return false; await wait(200); return teacher.say('ui:yourTurn'); }, nudge: 'ui:idlePick' })
+      ? teacher.prompt(['ui:letsDoOne'], { stim: async () => { if ((await play(`w:${r.word}`)) === false) return false; await wait(300); if ((await play(`ph:${r.sound}:lone`)) === false) return false; await wait(200); return teacher.say('ui:yourTurn'); }, nudge: 'ui:idlePick' })
       : teacher.prompt(['ui:l1OralFirst'], { stim: () => play(`w:${r.word}`), nudge: 'ui:idlePick' });
     await prompt;
     // round 1 has a free nudge: nothing tapped for 5 s and the right card glows, whatever the idle ladder is doing
@@ -244,7 +244,7 @@ async function finish(app, p, { skipped = false }) {
     app.mount(s); buddy.dock(s.querySelector('.buddy-slot')); buddy.pin('celebrating'); buddy.arrive();
     const cele = celebrate(s, { stars: 3 });
     s.append(h('p', { class: 'cele-line' }, 'We heard sss, aaa and ttt together!'), h('div', { class: 'sticker land', 'aria-label': 'Our first sticker' }, sticker), h('p', { class: 'muted' }, 'Our first sticker!'));
-    teacher.prompt(['ui:miniPass', 'ph:s', 'ph:a', 'ph:t', 'ui:sticker'], { nudge: 'ui:keepGoing', hint: () => teacher.point(go), replay: () => teacher.seq(['ui:miniPass', 'ph:s', 'ph:a', 'ph:t', 'ui:sticker']) });
+    teacher.prompt(['ui:miniPass', 'ph:s:lone', 'ph:a:lone', 'ph:t:lone', 'ui:sticker'], { nudge: 'ui:keepGoing', hint: () => teacher.point(go), replay: () => teacher.seq(['ui:miniPass', 'ph:s:lone', 'ph:a:lone', 'ph:t:lone', 'ui:sticker']) });
     cele.done.then(() => { go.classList.add('up'); s.append(h('div', { class: 'row' }, go)); });
   } else {
     const n = h('span', { class: 'count' }, '0');
