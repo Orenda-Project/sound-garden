@@ -1,0 +1,50 @@
+{
+ "ay": {
+  "key": "ph:ay:pure",
+  "old_clip": "6a0d8f1a74ab",
+  "old_src": "v5/v4_0",
+  "old_dur": 2.08,
+  "new_clip": "8e4e76f56174",
+  "new_src": "refresh-2026-12/kaggle/seedA/new",
+  "new_dur": 0.66,
+  "new_bytes": 2029,
+  "new_sha256": "e173a1d907146c4f29e3127a3fc3dce3088ade05d05649fc63e0a528442f3273",
+  "gpl_kaggle": true
+ },
+ "ow": {
+  "key": "ph:ow:pure",
+  "old_clip": "ed93e3db9ae7",
+  "old_src": "v5/v4_0",
+  "old_dur": 2.16,
+  "new_clip": "6b8a7e0b83cf",
+  "new_src": "refresh-2026-12/kaggle/seedA/new",
+  "new_dur": 0.47,
+  "new_bytes": 1478,
+  "new_sha256": "331b89b89930d555d68c15039788deb8a67f644add118d826f337bd9239e4eaf",
+  "gpl_kaggle": true
+ },
+ "oy": {
+  "key": "ph:oy:pure",
+  "old_clip": "9c4a6cef9cd5",
+  "old_src": "v5/v3_0",
+  "old_dur": 1.44,
+  "new_clip": "8201ea8908d6",
+  "new_src": "refresh-2026-12/kaggle/seedA/new",
+  "new_dur": 0.89,
+  "new_bytes": 2649,
+  "new_sha256": "ffeb665d79365dd8a26d8de87fc4d842fadf934979dcb96264ef92b8e8506f6d",
+  "gpl_kaggle": true
+ },
+ "uh": {
+  "key": "ph:uh:pure",
+  "old_clip": "d424b2a745c7",
+  "old_src": "v5/v4_1",
+  "old_dur": 2.31,
+  "new_clip": "db29a3b1101b",
+  "new_src": "refresh-2026-12/new2 (owner choice 2026-12-15)",
+  "new_dur": 0.87,
+  "new_bytes": 2450,
+  "new_sha256": "e25054a5bb0c5f026ee3f8fbe38a5e8b78226365af3289a5b5d226d8e499f6ee",
+  "gpl_kaggle": true
+ }
+}
