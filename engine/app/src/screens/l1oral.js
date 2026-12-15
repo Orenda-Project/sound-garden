@@ -35,7 +35,7 @@ async function firstSound(ctx, w, i) {
   s.append(h('h2', {}, 'What sound does it start with?'), ...(pic(w, i) ? [h('div', { class: 'pics one' }, pic(w, i))] : []), speaker(`w:${w}`, { big: true, label: 'Hear the word' }));
   const t = entry(w).p[0];
   const others = shuffle(['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o'].filter(p => p !== t)).slice(0, 2);
-  const c = choice(s, shuffle([t, ...others]).map(p => ({ key: `ph:${p}`, ok: p === t, id: p })), { cls: 'three', model: [`ph:${t}`] });   // mounted hidden: no reflow when the voice ends
+  const c = choice(s, shuffle([t, ...others]).map(p => ({ key: `ph:${p}:lone`, ok: p === t, id: p })), { cls: 'three', model: [`ph:${t}:lone`] });   // mounted hidden: no reflow when the voice ends
   await ctx.instruct('ui:l1OralFirst', { stim: () => play(`w:${w}`), nudge: 'ui:idlePick' });
   const r = await c.start();
   await ctx.record(`oral:first:${w}`, 'oral', r);
@@ -114,9 +114,9 @@ async function worked(ctx, type) {
     await ctx.instruct(['ui:letsDoOne'], { stim: async () => { if ((await play(`w:${w}`)) === false) return false; await wait(300); for (let i = 0; i < n; i++) { dots.children[i].classList.add('on'); if ((await play(`ph:${entry(w).p[i]}`)) === false) return false; await wait(300); } return true; }, nudge: 'ui:idleTap' });
   } else if (type === 'first') {
     s.append(h('h2', {}, 'What sound does it start with?'), ...(pic('sock', 0) ? [h('div', { class: 'pics one' }, pic('sock', 0))] : []), speaker('w:sock', { big: true, label: 'Hear the word' }));
-    row = demoCards(s, shuffle(['s', 't', 'm']).map(p => ({ key: `ph:${p}`, ok: p === 's' })));   // s and two sounds the learner meets in the real items
+    row = demoCards(s, shuffle(['s', 't', 'm']).map(p => ({ key: `ph:${p}:lone`, ok: p === 's' })));   // s and two sounds the learner meets in the real items
     lockDemo(s); mark('oral-demo', { demo: type });
-    await ctx.instruct(['ui:letsDoOne', 'w:sock', 'ph:s'], { nudge: 'ui:idleTap' });
+    await ctx.instruct(['ui:letsDoOne', 'w:sock', 'ph:s:lone'], { nudge: 'ui:idleTap' });
   } else {
     s.append(h('h2', {}, 'Which word do the sounds make?'), speaker(null, { big: true, label: 'Hear the sounds', onplay: () => sounds(ph('dog')) }));
     const set = optionsFor('dog', BLEND.concat(FIRST));   // the demo's real option words
@@ -137,10 +137,10 @@ export async function oral(ctx) {
   // the only letters in L1.01: a preview of s and a (taught properly in L1.02)
   const s = stageFor(ctx, 'preview');
   let tapped = 0;
-  const card = l => { const b = h('button', { class: 'lettercard small', 'data-letter': l }, l); b.addEventListener('click', async () => { tapped++; await play(`ph:${g2p[l]}`); ctx.enableNext(); }); return b; };
+  const card = l => { const b = h('button', { class: 'lettercard small', 'data-letter': l }, l); b.addEventListener('click', async () => { tapped++; await play(`ph:${g2p[l]}:lone`); ctx.enableNext(); }); return b; };
   s.append(h('h2', {}, 'Two letters for next time'), h('div', { class: 'row' }, card('s'), card('a')),
     h('p', { class: 'muted' }, 'Tap a letter to hear its sound. You will learn them properly in the next lesson.'));
-  await ctx.instruct('ui:l1OralPreview', { stim: async () => { if ((await play('ph:s')) === false) return false; await wait(300); return play('ph:a'); }, nudge: 'ui:idleTap', hint: () => teacher.point(...s.querySelectorAll('button.lettercard')) });
+  await ctx.instruct('ui:l1OralPreview', { stim: async () => { if ((await play('ph:s:lone')) === false) return false; await wait(300); return play('ph:a:lone'); }, nudge: 'ui:idleTap', hint: () => teacher.point(...s.querySelectorAll('button.lettercard')) });
   await ctx.next({ disabledUntil: () => tapped > 0 });
 }
 

@@ -15,13 +15,13 @@ export async function hear(ctx, letter) {
   const hasCue = !!cue && ctx.hasClip(`ui:${cueKey}`);
   s.append(
     h('h2', {}, 'Listen to this sound'),
-    speaker(`ph:${pid}`, { big: true, label: 'Play the sound' }),
+    speaker(`ph:${pid}:lone`, { big: true, label: 'Play the sound' }),
     cue ? h('div', { class: 'cue' }, h('b', {}, 'Your mouth: '), cue) : null,
     hasEx ? h('div', { class: 'row' }, speaker(exKey, { label: 'Hear the example word' }), h('span', { class: 'muted' }, 'a word that starts with it')) : null,
   );
   // the sound twice, then "you can hear it at the start of this word": the ear button plays all of it again
   const model = async () => {
-    for (let i = 0; i < 2; i++) { if ((await play(`ph:${pid}`)) === false) return false; await wait(400); }
+    for (let i = 0; i < 2; i++) { if ((await play(`ph:${pid}:lone`)) === false) return false; await wait(400); }
     if (hasEx) {
       if ((await play('ui:hearExample')) === false) return false;
       if ((await play(exKey)) === false) return false;

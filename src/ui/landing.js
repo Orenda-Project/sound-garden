@@ -37,7 +37,7 @@ const RING = '<svg class="rings" viewBox="0 0 120 120" aria-hidden="true"><circl
 export function mount(el) {
   document.title = 'Sound Garden - learn to read English, free';
   const L = heroLayers();
-  const tiles = (arr) => arr.map(([p, g, w, id]) => `<button class="snd" type="button" data-id="${id}" data-g="${g}" data-w="${w}" aria-label="Hear the sound ${g}, as in ${w}"><b>${g}</b><i>${w}</i></button>`).join('');
+  const tiles = (arr) => arr.map(([p, g, w, old, pure, word]) => `<button class="snd" type="button" data-id="${pure || old}"${word ? ` data-word="${word}"` : ''} data-g="${g}" data-w="${w}" aria-label="Hear the sound ${g}, as in ${w}"><b>${g}</b><i>${w}</i></button>`).join('');
   el.innerHTML = `<div class="landing" id="top"><a class="skip" href="#/" data-go="main">Skip to content</a>
 <header class="nav" role="banner"><a class="brand" href="#/" data-go="top">${logoMark(34)}<span>Sound Garden</span></a>
   <nav aria-label="Sections"><a href="#/" data-go="how">How it works</a><a href="#/" data-go="see">See it</a><a href="#/" data-go="path">The course</a><a href="#/" data-go="sounds">Sounds</a><a href="#/teach">For grown-ups</a><a href="#/" data-go="faq">FAQ</a></nav>
@@ -70,7 +70,7 @@ export function mount(el) {
 <section class="sec how" id="how" aria-labelledby="how-h"><div class="wrap">
   <p class="kick rv">How it works</p><h2 id="how-h" class="rv">Three small steps, again and again</h2>
   <ol class="steps">
-    <li class="step rv" style="--d:0s"><div class="art art-hear"><button class="bigtile" type="button" data-id="${sounds[0][3]}" data-g="s" data-w="sun" aria-label="Hear the sound s">${RING}<b>s</b></button></div><h3><span>1</span> Hear</h3><p>Tap the speaker. A clear voice says one sound, then a word that has it. Tap the tile to try.</p></li>
+    <li class="step rv" style="--d:0s"><div class="art art-hear"><button class="bigtile" type="button" data-id="${sounds[0][4] || sounds[0][3]}" data-word="${sounds[0][5] || ''}" data-g="s" data-w="sun" aria-label="Hear the sound s">${RING}<b>s</b></button></div><h3><span>1</span> Hear</h3><p>Tap the speaker. A clear voice says one sound, then a word that has it. Tap the tile to try.</p></li>
     <li class="step rv" style="--d:.12s"><div class="art art-say"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="52" ry="7" fill="#12330F" opacity=".14"/><g class="mouthg"><path d="M22 58C40 28 120 28 138 58 124 92 36 92 22 58Z" fill="#F29B73" stroke="#A8643A" stroke-width="5" stroke-linejoin="round"/><ellipse class="mouth" cx="80" cy="60" rx="34" ry="12" fill="#7A2E1B"/><path d="M52 52h56" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g><g class="say-waves" fill="none" stroke="#2F7D32" stroke-width="5" stroke-linecap="round"><path d="M148 38q10 20 0 40"/><path d="M158 28q16 30 0 60" opacity=".6"/></g></svg></div><h3><span>2</span> Say</h3><p>Say it back. Sounds come first, never letter names, so reading starts to make sense.</p></li>
     <li class="step rv" style="--d:.24s"><div class="art art-read"><div class="slide"><b class="t1">s</b><b class="t2">a</b><b class="t3">t</b></div><div class="word" aria-hidden="true">sat</div></div><h3><span>3</span> Read</h3><p>Slide the sounds together into a word, then into a short sentence. The whole word is always said.</p></li>
   </ol></div></section>
@@ -178,13 +178,18 @@ function wire(el) {
   // sounds: one shared audio element, the tile bounces and the "now playing" line shows the sound and its word
   const au = new Audio(); au.preload = 'none'; let curBtn = null;
   const nowp = root.querySelector('#nowp');
+  // a tile plays the sound alone (data-id), then the word clip when the tile has one (data-word)
+  let wordNext = false;
   const playSound = (b) => {
-    au.pause(); curBtn?.classList.remove('on'); curBtn = b; b.classList.add('on');
+    au.pause(); curBtn?.classList.remove('on'); curBtn = b; b.classList.add('on'); wordNext = !!b.dataset.word;
     au.src = `./audio/${b.dataset.id}.ogg`; au.currentTime = 0; au.play().catch(() => {});
     nowp.textContent = `${b.dataset.g}  as in  ${b.dataset.w}`; bump(b, 0.18); bump(b, 0.18);
     heroSprig?.setState('speaking');
   };
-  au.addEventListener('ended', () => { curBtn?.classList.remove('on'); heroSprig?.setState('idle'); });
+  au.addEventListener('ended', () => {
+    if (wordNext && curBtn?.dataset.word) { const b = curBtn; wordNext = false; setTimeout(() => { if (curBtn !== b) return; au.src = `./audio/${b.dataset.word}.ogg`; au.play().catch(() => {}); }, 250); return; }
+    curBtn?.classList.remove('on'); heroSprig?.setState('idle');
+  });
   root.querySelectorAll('.snd, .bigtile').forEach((b) => b.addEventListener('click', () => playSound(b)));
 
   // reveal on scroll: cards spring in (translateY + scale), 85 ms apart when several arrive together; level plants grow with a spring; one observer

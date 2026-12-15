@@ -6,7 +6,7 @@ import { choose, shuffle } from './l1steps.js';
 import { teacher } from '../teacher.js';
 
 const ALL = 'abcdefghijklmnopqrstuvwxyz'.split('');
-const soundOf = l => `ph:${g2p[l] || g2p[l + 'u']}`;           // q -> /kw/ (qu)
+const soundOf = l => `ph:${g2p[l] || g2p[l + 'u']}:lone`;           // q -> /kw/ (qu)
 
 function stageFor(ctx, step) { ctx.step = step; mark('step', { key: ctx.sitting.key, step }); return ctx.stage(); }
 
@@ -24,7 +24,7 @@ export async function names(ctx) {
     await ctx.instruct('ui:l1Names', { nudge: 'ui:idleTap', stim: async () => {
       if ((await play(`name:${l}`)) === false) return false; await wait(350);
       if ((await play(soundOf(l))) === false) return false; await wait(300);
-      if (l === 'q') return teacher.seq(['ui:qNote', 'ph:kw'], 150);
+      if (l === 'q') return teacher.seq(['ui:qNote', 'ph:kw:lone'], 150);
       return teacher.say('ui:nameSoundNote');
     } });
     await ctx.next({ disabledUntil: () => true });

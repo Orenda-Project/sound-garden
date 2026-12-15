@@ -36,7 +36,7 @@ async function letterSound(ctx, g) {
   const others = shuffle([...new Set(Object.values(g2p))].filter(x => x !== p)).slice(0, 2);
   s.append(h('h2', {}, 'What does it say?'), h('div', { class: 'lettercard small' }, g));
   await ctx.instruct('ui:warmIntro');
-  return choose(s, shuffle([p, ...others]).map(x => ({ key: `ph:${x}`, ok: x === p, id: x })), { test: true, cls: 'three' });
+  return choose(s, shuffle([p, ...others]).map(x => ({ key: `ph:${x}:lone`, ok: x === p, id: x })), { test: true, cls: 'three' });
 }
 
 async function heartWord(ctx, w, sentence) {

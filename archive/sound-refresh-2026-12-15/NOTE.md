@@ -63,3 +63,8 @@ CC BY-SA 3.0 Wikimedia Commons: th, dh. CC BY 4.0 Chaski: ch, j.
 | w | 43f42768e5d8 | 4630e1faf9b2 | port | teacher recording, voice-converted |
 | y | 48ede4e01e54 | 03e5dec8c277 | port | teacher recording, voice-converted |
 | z | caf78c4e4b6e | c1b3f5a88413 | port | Sound Garden's own old clip, voice-converted to River |
+
+## Follow-up: where the new sound clips play (PR after #13)
+New key `ph:<id>:lone` = the new clip (same file as `ph:<id>:pure`) for the 40 ported sounds (maps in `lone_keys.json`, GPL four in `lone_keys_gpl.json`). The bare `ph:<id>` is the short blend clip and was NOT changed.
+Play the new clip (one sound presented alone): Sounds chart and Hear tile on the landing page (sound, then the word clip), first-run flow, meet-a-sound, warm, spell, hear, teach, guide, L1 oral preview and choice cards, L1 mastery, L1 review, practice sound chip, helper, home plant.
+Still on the old short blend clips, new-voice short versions not made yet: blend, read, tricky, gate, attack, sayit and sayit-split, L1 oral segmenting, My turn word walk.

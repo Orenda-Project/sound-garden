@@ -8,7 +8,8 @@ const so = (window.__engine = window.__engine || { trace: [], missing: [] });
 so.coming = so.coming || [];
 let toast = null, hideT = null;
 
-export const isComing = key => key === 'ph:_' || COMING.has(key);
+const bare = key => key.endsWith(':lone') ? key.slice(0, -5) : key;   // ph:<x>:lone has no clip of its own for a sound without one: it is as missing as ph:<x>
+export const isComing = key => bare(key) === 'ph:_' || COMING.has(bare(key));
 
 function label(key) {
   if (!toast) {
@@ -24,6 +25,7 @@ function label(key) {
 }
 
 export function comingPlay(key) {
+  key = bare(key);
   if (key === 'ph:_') return Promise.resolve();
   so.coming.push(key);
   label(key);

@@ -27,11 +27,11 @@ async function example(s, w, g) {
 async function one(ctx, u) {
   const s = ctx.stage();
   let tapped = 0;
-  const say = () => u.pid ? play(`ph:${u.pid}`) : Promise.resolve();
+  const say = () => u.pid ? play(`ph:${u.pid}:lone`) : Promise.resolve();
   s.append(...[h('h2', {}, u.kind === 'suffix' ? 'A new ending' : 'A new spelling'),
     card(u, async () => { tapped++; mark('teach-tap', { unit: u.g }); await say(); ctx.enableNext(); }),
     u.label ? h('p', { class: 'unitlabel' }, u.label) : null,
-    u.pid ? h('div', { class: 'row small' }, speaker(`ph:${u.pid}`, { label: 'Hear its sound' }), h('span', { class: 'muted' }, 'one sound')) : null].filter(Boolean));
+    u.pid ? h('div', { class: 'row small' }, speaker(`ph:${u.pid}:lone`, { label: 'Hear its sound' }), h('span', { class: 'muted' }, 'one sound')) : null].filter(Boolean));
   await ctx.instruct(u.kind === 'suffix' ? 'ui:teachSuffix' : 'ui:teachIntro', { stim: async () => { await say(); await wait(300); }, nudge: 'ui:idleTap', hint: () => teacher.point(s.querySelector('.unitcard')) });
   if (u.example) await example(s, u.example, u.g.replace(/^-/, ''));
   await ctx.next({ disabledUntil: () => tapped > 0 });
@@ -44,7 +44,7 @@ async function grid(ctx, us, title, instr) {
   for (const u of us) {
     g.append(card(u, async () => {
       seen.add(u.g); ctx.enableNext(); mark('teach-tap', { unit: u.g });
-      for (const l of u.letters || []) { const e = entry(l); if (e) await play(`ph:${e.p[0]}`); await wait(120); }
+      for (const l of u.letters || []) { const e = entry(l); if (e) await play(`ph:${e.p[0]}:lone`); await wait(120); }
       if (u.example) await play(`w:${u.example}`);
     }));
   }
