@@ -1,0 +1,26 @@
+{
+ "ay": {
+  "key": "ph:ay:lone",
+  "clip": "8e4e76f56174",
+  "dur": 0.66,
+  "gpl_kaggle": true
+ },
+ "ow": {
+  "key": "ph:ow:lone",
+  "clip": "6b8a7e0b83cf",
+  "dur": 0.47,
+  "gpl_kaggle": true
+ },
+ "oy": {
+  "key": "ph:oy:lone",
+  "clip": "8201ea8908d6",
+  "dur": 0.89,
+  "gpl_kaggle": true
+ },
+ "uh": {
+  "key": "ph:uh:lone",
+  "clip": "db29a3b1101b",
+  "dur": 0.87,
+  "gpl_kaggle": true
+ }
+}

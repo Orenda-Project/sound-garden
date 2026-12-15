@@ -44416,6 +44416,30 @@
    "dur": 1.46,
    "src": "refresh-2026-12/round5/old-clip-to-River/t1 (ear-correct 2026-12-15)",
    "refreshed": true
+  },
+  "ph:ay:lone": {
+   "id": "8e4e76f56174",
+   "dur": 0.66,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
+  },
+  "ph:ow:lone": {
+   "id": "6b8a7e0b83cf",
+   "dur": 0.47,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
+  },
+  "ph:oy:lone": {
+   "id": "8201ea8908d6",
+   "dur": 0.89,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
+  },
+  "ph:uh:lone": {
+   "id": "db29a3b1101b",
+   "dur": 0.87,
+   "src": "refresh-2026-12/new2 (owner choice 2026-12-15)",
+   "refreshed": true
   }
  },
  "missing": [],
