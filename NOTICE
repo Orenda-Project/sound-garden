@@ -14,3 +14,10 @@ Listening (optional, off by default; kept in public/whistle/, loaded only after 
     Source: https://huggingface.co/Cactus-Compute/cactus  (releases/4.2.2/wasm/), unmodified. Project: https://github.com/cactus-compute/cactus
 
   Each file's size and SHA-256 are in engine/app/src/myturn/files.json; tools/check_whistle.py fails if a file differs.
+
+Letter-sound clips (public/audio, ph:<sound>:pure). Each is a speech-to-speech conversion into the app's voice of a source recording; the source's licence is named here.
+
+  th, dh: source recordings from Wikimedia Commons (IPA sound clips). Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The converted clips are adapted material and are shared under the same licence. Author names are on each Commons file page.
+  ch, j: source recordings from the Chaski speech corpus. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted; credit to the Chaski corpus authors.
+  ay, ow, oy, uh: source recordings from the Kaggle "phoneme sound collection" set. Licence stated there: GPL-3.0; original author unknown. Converted. These four clips are in one commit (6c4a0a7) and can be reverted together.
+  Details and old-to-new clip map: archive/sound-refresh-2026-12-15/.
