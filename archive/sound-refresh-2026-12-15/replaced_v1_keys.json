@@ -1,0 +1,326 @@
+{
+ "a": {
+  "key": "ph:a",
+  "old_clip": "fea1cdd8d548",
+  "old_dur": 0.5,
+  "old_src": null,
+  "new_clip": "519279125e9d",
+  "new_dur": 0.54,
+  "gpl_kaggle": false
+ },
+ "aw": {
+  "key": "ph:aw",
+  "old_clip": "036fd78fd415",
+  "old_dur": 0.799,
+  "old_src": "elevenlabs",
+  "new_clip": "f335bf320ecd",
+  "new_dur": 1.52,
+  "gpl_kaggle": false
+ },
+ "b": {
+  "key": "ph:b",
+  "old_clip": "01402738c817",
+  "old_dur": 0.19,
+  "old_src": null,
+  "new_clip": "449ddab9c474",
+  "new_dur": 0.43,
+  "gpl_kaggle": false
+ },
+ "ch": {
+  "key": "ph:ch",
+  "old_clip": "a9511dacd393",
+  "old_dur": 0.617,
+  "old_src": "elevenlabs",
+  "new_clip": "ee96238828fe",
+  "new_dur": 0.62,
+  "gpl_kaggle": false
+ },
+ "d": {
+  "key": "ph:d",
+  "old_clip": "2d43ed042a70",
+  "old_dur": 0.19,
+  "old_src": null,
+  "new_clip": "d1b69d845fa4",
+  "new_dur": 0.52,
+  "gpl_kaggle": false
+ },
+ "dh": {
+  "key": "ph:dh",
+  "old_clip": "5b31a7d57995",
+  "old_dur": 0.82,
+  "old_src": "elevenlabs",
+  "new_clip": "5690208b2fd9",
+  "new_dur": 0.98,
+  "gpl_kaggle": false
+ },
+ "e": {
+  "key": "ph:e",
+  "old_clip": "816ec7eabc98",
+  "old_dur": 0.48,
+  "old_src": null,
+  "new_clip": "41fda83f0d72",
+  "new_dur": 0.45,
+  "gpl_kaggle": false
+ },
+ "eh-r": {
+  "key": "ph:eh-r",
+  "old_clip": "7b8ce8fc217b",
+  "old_dur": 0.575,
+  "old_src": "elevenlabs",
+  "new_clip": "e8b274d64a2c",
+  "new_dur": 2.01,
+  "gpl_kaggle": false
+ },
+ "er": {
+  "key": "ph:er",
+  "old_clip": "02f2d39e3160",
+  "old_dur": 0.616,
+  "old_src": "elevenlabs",
+  "new_clip": "f326c0d89af7",
+  "new_dur": 1.69,
+  "gpl_kaggle": false
+ },
+ "ey": {
+  "key": "ph:ey",
+  "old_clip": "831f2e09ba13",
+  "old_dur": 0.605,
+  "old_src": "elevenlabs",
+  "new_clip": "d55d4f743147",
+  "new_dur": 1.75,
+  "gpl_kaggle": false
+ },
+ "g": {
+  "key": "ph:g",
+  "old_clip": "6ee84c42063c",
+  "old_dur": 0.19,
+  "old_src": null,
+  "new_clip": "acc78f57d211",
+  "new_dur": 0.47,
+  "gpl_kaggle": false
+ },
+ "h": {
+  "key": "ph:h",
+  "old_clip": "663153b9e476",
+  "old_dur": 0.54,
+  "old_src": null,
+  "new_clip": "421990bf70f4",
+  "new_dur": 0.61,
+  "gpl_kaggle": false
+ },
+ "i": {
+  "key": "ph:i",
+  "old_clip": "cc8637db6ead",
+  "old_dur": 0.5,
+  "old_src": null,
+  "new_clip": "3a2284076934",
+  "new_dur": 0.37,
+  "gpl_kaggle": false
+ },
+ "iy": {
+  "key": "ph:iy",
+  "old_clip": "69afb67296c8",
+  "old_dur": 0.82,
+  "old_src": "elevenlabs",
+  "new_clip": "a428f354f6d7",
+  "new_dur": 2.2,
+  "gpl_kaggle": false
+ },
+ "j": {
+  "key": "ph:j",
+  "old_clip": "e31a64ce4e53",
+  "old_dur": 0.19,
+  "old_src": null,
+  "new_clip": "912c6c217dc3",
+  "new_dur": 0.51,
+  "gpl_kaggle": false
+ },
+ "k": {
+  "key": "ph:k",
+  "old_clip": "8da0e6d72d11",
+  "old_dur": 0.34,
+  "old_src": null,
+  "new_clip": "fa3a7ddb3b7d",
+  "new_dur": 0.45,
+  "gpl_kaggle": false
+ },
+ "ks": {
+  "key": "ph:ks",
+  "old_clip": "082e1875f838",
+  "old_dur": 0.34,
+  "old_src": null,
+  "new_clip": "258f328c2ed3",
+  "new_dur": 0.72,
+  "gpl_kaggle": false
+ },
+ "kw": {
+  "key": "ph:kw",
+  "old_clip": "35dfa6ef5107",
+  "old_dur": 0.34,
+  "old_src": null,
+  "new_clip": "ccafb977a328",
+  "new_dur": 2.31,
+  "gpl_kaggle": false
+ },
+ "l": {
+  "key": "ph:l",
+  "old_clip": "37d4a84e0aac",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "1d1cf9855e48",
+  "new_dur": 0.76,
+  "gpl_kaggle": false
+ },
+ "m": {
+  "key": "ph:m",
+  "old_clip": "b7e0003165bd",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "766fd4b3b8f9",
+  "new_dur": 0.86,
+  "gpl_kaggle": false
+ },
+ "n": {
+  "key": "ph:n",
+  "old_clip": "41a0c12fd854",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "30c12cb9f68f",
+  "new_dur": 0.86,
+  "gpl_kaggle": false
+ },
+ "ng-k": {
+  "key": "ph:ng-k",
+  "old_clip": "c38ae862abdc",
+  "old_dur": 0.617,
+  "old_src": "elevenlabs",
+  "new_clip": "20a602710dba",
+  "new_dur": 2.09,
+  "gpl_kaggle": false
+ },
+ "ng": {
+  "key": "ph:ng",
+  "old_clip": "3cd537101ca0",
+  "old_dur": 0.616,
+  "old_src": "elevenlabs",
+  "new_clip": "dd38750709c7",
+  "new_dur": 1.64,
+  "gpl_kaggle": false
+ },
+ "o": {
+  "key": "ph:o",
+  "old_clip": "16c5cb115b95",
+  "old_dur": 0.5,
+  "old_src": null,
+  "new_clip": "b00411dbc8c0",
+  "new_dur": 0.48,
+  "gpl_kaggle": false
+ },
+ "p": {
+  "key": "ph:p",
+  "old_clip": "a48512c0abf4",
+  "old_dur": 0.34,
+  "old_src": null,
+  "new_clip": "57bd0b75a07b",
+  "new_dur": 1.59,
+  "gpl_kaggle": false
+ },
+ "r": {
+  "key": "ph:r",
+  "old_clip": "97a66ea83da9",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "63f5c4e7adca",
+  "new_dur": 0.61,
+  "gpl_kaggle": false
+ },
+ "s": {
+  "key": "ph:s",
+  "old_clip": "b0fa636ab32c",
+  "old_dur": 0.54,
+  "old_src": null,
+  "new_clip": "96fda6b33785",
+  "new_dur": 0.95,
+  "gpl_kaggle": false
+ },
+ "sh": {
+  "key": "ph:sh",
+  "old_clip": "3b00396a465e",
+  "old_dur": 0.615,
+  "old_src": "elevenlabs",
+  "new_clip": "7fca20810827",
+  "new_dur": 1.28,
+  "gpl_kaggle": false
+ },
+ "t": {
+  "key": "ph:t",
+  "old_clip": "7140a2bcce79",
+  "old_dur": 0.34,
+  "old_src": null,
+  "new_clip": "21a6e8855109",
+  "new_dur": 0.56,
+  "gpl_kaggle": false
+ },
+ "th": {
+  "key": "ph:th",
+  "old_clip": "c1a52cce0f66",
+  "old_dur": 0.489,
+  "old_src": "elevenlabs",
+  "new_clip": "43f7fcd6bb5d",
+  "new_dur": 1.0,
+  "gpl_kaggle": false
+ },
+ "u": {
+  "key": "ph:u",
+  "old_clip": "141441350897",
+  "old_dur": 0.5,
+  "old_src": null,
+  "new_clip": "ec2cf9cba868",
+  "new_dur": 0.63,
+  "gpl_kaggle": false
+ },
+ "uw": {
+  "key": "ph:uw",
+  "old_clip": "89e8a3a4ed1c",
+  "old_dur": 0.775,
+  "old_src": "elevenlabs",
+  "new_clip": "7ef8d6db0dcb",
+  "new_dur": 0.62,
+  "gpl_kaggle": false
+ },
+ "v": {
+  "key": "ph:v",
+  "old_clip": "178a35f0a158",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "1aecf28d4884",
+  "new_dur": 2.67,
+  "gpl_kaggle": false
+ },
+ "w": {
+  "key": "ph:w",
+  "old_clip": "73ffaba21d1b",
+  "old_dur": 0.26,
+  "old_src": null,
+  "new_clip": "4630e1faf9b2",
+  "new_dur": 0.6,
+  "gpl_kaggle": false
+ },
+ "y": {
+  "key": "ph:y",
+  "old_clip": "6391338e032c",
+  "old_dur": 0.25,
+  "old_src": null,
+  "new_clip": "03e5dec8c277",
+  "new_dur": 0.6,
+  "gpl_kaggle": false
+ },
+ "z": {
+  "key": "ph:z",
+  "old_clip": "3313f04cfb4a",
+  "old_dur": 0.43,
+  "old_src": null,
+  "new_clip": "c1b3f5a88413",
+  "new_dur": 1.46,
+  "gpl_kaggle": false
+ }
+}
