@@ -5373,9 +5373,10 @@
    "refreshed": true
   },
   "ph:uh": {
-   "id": "5c1ba0ef9e77",
-   "dur": 0.504,
-   "src": "elevenlabs"
+   "id": "db29a3b1101b",
+   "dur": 0.87,
+   "src": "refresh-2026-12/new2 (owner choice 2026-12-15)",
+   "refreshed": true
   },
   "ph:dh": {
    "id": "5690208b2fd9",
@@ -5472,9 +5473,10 @@
    "src": "elevenlabs"
   },
   "ph:ow": {
-   "id": "03020bdeabe8",
-   "dur": 0.643,
-   "src": "elevenlabs"
+   "id": "6b8a7e0b83cf",
+   "dur": 0.47,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
   },
   "ph:ah-n-t": {
    "id": "29b26d4f6548",
@@ -5482,9 +5484,10 @@
    "src": "elevenlabs"
   },
   "ph:ay": {
-   "id": "c6742c67a16d",
-   "dur": 0.633,
-   "src": "elevenlabs"
+   "id": "8e4e76f56174",
+   "dur": 0.66,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
   },
   "ph:ah-l": {
    "id": "202cb4aa01ef",
@@ -7584,9 +7587,10 @@
    "src": "elevenlabs"
   },
   "ph:oy": {
-   "id": "d9a34b910a3c",
-   "dur": 0.677,
-   "src": "elevenlabs"
+   "id": "8201ea8908d6",
+   "dur": 0.89,
+   "src": "refresh-2026-12/kaggle/seedA/new",
+   "refreshed": true
   },
   "ph:aw-er": {
    "id": "955f7af61beb",
